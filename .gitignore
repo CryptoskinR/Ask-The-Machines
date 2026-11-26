@@ -1,0 +1,51 @@
+# --- Staging area for anything not yet reviewed for personal data ---
+_private/
+tools/pii_terms.local.txt
+
+# --- Screenshots and images (often show account names, e-mails, chat titles, paths) ---
+# Add reviewed, cropped figures under docs/figures/ and they will be tracked.
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.bmp
+*.heic
+!docs/figures/
+!docs/figures/**
+
+# --- Browser / network captures and exports that may hold cookies or tokens ---
+*.har
+*.cookies
+cookies.txt
+
+# --- Secrets and local config ---
+.env
+.env.*
+*.key
+*.pem
+*.p12
+secrets.*
+credentials*.json
+auth.json
+opencode.json
+.opencode/
+
+# --- Archives and bundles (the repo should not contain copies of itself) ---
+*.zip
+*.7z
+*.tar
+*.tar.gz
+
+# --- Editor, OS and tool noise ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc
+*.log
+*.tmp
+*.swp
+node_modules/

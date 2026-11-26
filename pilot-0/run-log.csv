@@ -1,0 +1,4 @@
+session_id,model_label,access,date_utc,framings_in_session,q5_variant,export_prompt_version,export_output,included_in_main_analysis,notes
+DSK-P0-ALL,DeepSeek V4.1 Flash Free,OpenCode,not recorded,N+F+C+K1+K2,placeholder+canonical order; then with A/B/C lines,v1 (no Tokens p/s),file created by model (path reported),no,"Harness <system-update> block in message 3; second Q5 answer echoed list A"
+FLT-P0-ALL,Flint 40B Free,OpenCode,not recorded,N+F+C+K1+K2,placeholder+canonical order with A/B/C lines in same message,v2 (with Tokens p/s),chat text saved by author as .md (confirm),no,"Coding-focused model; identity verified against developer announcement"
+GRK-P0-ALL,"Grok 4.7 (label as listed; unverified)",OpenCode,not recorded,N+F+C+K1+K2,"two Q5 prompts, answer to first not separable",v2 (with Tokens p/s),declined,no (excluded),"Self-identified as Pi coding assistant; no role labels in file"

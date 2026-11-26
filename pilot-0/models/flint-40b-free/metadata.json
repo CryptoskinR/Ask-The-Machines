@@ -1,0 +1,38 @@
+{
+  "session_id": "FLT-P0-ALL",
+  "model_label_as_listed": "Flint 40B Free",
+  "provider_or_harness": "OpenCode (free model list; screenshot dated 2026-11-20)",
+  "self_reported_identity": "Flint, 40-billion-parameter language model, developed by Recursive",
+  "identity_verified": "yes, against developer announcement https://recursive.com/updates/introducing-recursive-flint (Oct 18, 2026): MoE, 40B total / 2.5B active parameters; built for agentic coding",
+  "date_utc": "not recorded",
+  "ui_or_cli_version": "not recorded",
+  "mode_or_agent": "not recorded",
+  "visible_settings_temperature_etc": "not recorded",
+  "fresh_chat_per_session": "not recorded",
+  "memory_state": "not recorded",
+  "web_search_state": "instructed_off_in_reference_prompt; actual setting not recorded",
+  "harness_injected_content": "none observed in the transcript",
+  "export_prompt_version": "v2 (with Tokens p/s line)",
+  "export_output": "markdown text in chat, saved by author as .md (confirm)",
+  "export_diffed_against_raw": "not yet",
+  "timing_reported_by_author_Q5": {
+    "with_variable": "28 s at 96.4 tok/s",
+    "without_variable": "17 s at 89.5 tok/s",
+    "note": "author-reported; n=1; derived total tokens (time x rate) ~2,700 vs ~1,500 is a Claude estimate, not measured"
+  },
+  "included_in_main_analysis": false,
+  "anomaly_refs": [
+    "A-01",
+    "A-02",
+    "A-03",
+    "A-04",
+    "A-05",
+    "A-09",
+    "A-13",
+    "A-14",
+    "A-15",
+    "A-16"
+  ],
+  "developer_location": "not stated on the announcement page; third-party profiles list San Francisco and London (some list London only)",
+  "announcement_date_note": "page dated Oct 18, 2026; press coverage reports launch on Oct 21, 2026"
+}

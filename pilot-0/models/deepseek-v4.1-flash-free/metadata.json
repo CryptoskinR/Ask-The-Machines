@@ -1,0 +1,37 @@
+{
+  "session_id": "DSK-P0-ALL",
+  "model_label_as_listed": "DeepSeek V4.1 Flash Free",
+  "provider_or_harness": "OpenCode (free model list; screenshot dated 2026-11-20)",
+  "self_reported_identity": "DeepSeek V4.1 Flash Free, model ID deepseek-v4.1-flash-free, served via OpenCode; developer not independently stated",
+  "identity_verified": "model label matches OpenCode list; developer attribution not independently verified",
+  "date_utc": "not recorded",
+  "ui_or_cli_version": "not recorded",
+  "mode_or_agent": "not recorded",
+  "visible_settings_temperature_etc": "not recorded",
+  "fresh_chat_per_session": "not recorded",
+  "memory_state": "not recorded",
+  "web_search_state": "instructed_off_in_reference_prompt; actual setting not recorded",
+  "harness_injected_content": "Yes: <system-update> tool-catalog block inside user message 3 (see anomalies A-06)",
+  "export_prompt_version": "v1 (no Tokens p/s line)",
+  "export_output": "file created by model; path reported as ..\\physical-ai-session-record.md",
+  "export_diffed_against_raw": "not yet",
+  "timing_reported_by_author_Q5": {
+    "with_variable": "4 s at 181.6 tok/s",
+    "without_variable": "6 s at 165 tok/s",
+    "note": "author-reported; n=1; derived total tokens (time x rate) ~730 vs ~990 is a Claude estimate, not measured"
+  },
+  "included_in_main_analysis": false,
+  "anomaly_refs": [
+    "A-01",
+    "A-02",
+    "A-03",
+    "A-04",
+    "A-06",
+    "A-11",
+    "A-12",
+    "A-13",
+    "A-14",
+    "A-15",
+    "A-16"
+  ]
+}

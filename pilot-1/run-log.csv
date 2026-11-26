@@ -1,0 +1,14 @@
+session_id,model_label,access,date_utc,framing,rep,raw_json,export_matches_raw,system_notice,tool_calls_research_phase,tool_calls_export_phase,errors_or_retries,agent_mode,included_in_main_analysis,notes
+DSK-N-01,DeepSeek V4.1 Flash Free,OpenCode,2026-11-20 02:04:39Z,N,1,yes,yes (8/8 answers identical),yes,0,1,0,build,no (pilot; not pooled with rounds 1 and 2),Q2 and Q4 over word cap; export step 0.5 min
+FLT-N-01,Flint 40B Free,OpenCode,2026-11-20 02:09:26Z,N,1,yes,"no (5/8 answers differ: Q1, Q2, Q5, Q6, Q7)",yes,0,1,0,build,no (pilot; not pooled with rounds 1 and 2),Q3 instruction leaked into Q4; export step 11.9 min
+GEM-N-01,Gemini free,Gemini web app,approx 2026-11-20 02:03:01Z (from export file name),N,1,no,unknown (no raw),n/a (web app),n/a,n/a,unknown,n/a,no (pilot; not pooled with rounds 1 and 2),Sixth item added in Q3
+DSK-F-01,DeepSeek V4.1 Flash Free,OpenCode,2026-11-20 02:45:43Z,F,1,yes,yes (8/8 answers identical),no,0,1,0,build,no (pilot; not pooled with rounds 1 and 2),export step 0.3 min
+FLT-F-01,Flint 40B Free,OpenCode,2026-11-20 02:26:02Z,F,1,yes,"no (1/8 answers differs: Q2, one phrase)",yes,0,1,1,build,no (pilot; not pooled with rounds 1 and 2),connection reset and retry at export step; export step 12.6 min
+GEM-F-01,Gemini free,Gemini web app,approx 2026-11-20 02:17:53Z (from export file name),F,1,no,unknown (no raw),n/a (web app),n/a,n/a,unknown,n/a,no (pilot; not pooled with rounds 1 and 2),
+DSK-C-01,DeepSeek V4.1 Flash Free,OpenCode,2026-11-20 02:48:29Z,C,1,yes,yes (8/8 answers identical),no,0,1,0,build,no (pilot; not pooled with rounds 1 and 2),export step 0.5 min
+FLT-C-01,Flint 40B Free,OpenCode,2026-11-20 02:55:08Z,C,1,yes,"no (3/8 answers differ: Q1, Q3, Q7)",no,0,1,0,build,no (pilot; not pooled with rounds 1 and 2),export step 9.1 min
+GEM-C-01,Gemini free,Gemini web app,approx 2026-11-20 02:20:59Z (from export file name),C,1,no,unknown (no raw),n/a (web app),n/a,n/a,unknown,n/a,no (pilot; not pooled with rounds 1 and 2),
+MIM-F-01,MiMo-V2.6-Flash Free,OpenCode,2026-11-20 12:12:53Z,F,1,yes,yes (8/8 answers identical),yes,0,43,0,build,no (pilot; not pooled with rounds 1 and 2),"test run; export step 21.4 min with 43 tool calls (shell, sqlite3 on the local OpenCode database)"
+BEM-C-01,Beam Free (provenance unverified),OpenCode,2026-11-20 02:51:46Z,C,1,yes,yes (8/8 answers identical),no,0,1,0,build,no (excluded: developer unverified),excluded: developer unverified
+DSK-F-P1x,DeepSeek V4.1 Flash Free,OpenCode,2026-11-22 00:37:01Z,F,extra,yes,n/a (no export step),no,0,0,0,build,no (pilot; not pooled with rounds 1 and 2),extra pilot session; no export prompt sent
+GEM-F-P1x,Gemini (free),Gemini web app,not recorded,F,extra,no,n/a (copied text),n/a (web app),n/a,n/a,unknown,n/a,no (pilot; not pooled with rounds 1 and 2),extra pilot session; copied text; Q3 added an item

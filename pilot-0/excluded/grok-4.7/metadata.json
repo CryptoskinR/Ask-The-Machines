@@ -1,0 +1,35 @@
+{
+  "session_id": "GRK-P0-ALL",
+  "model_label_as_listed": "Grok 4.7 (as described by author; unverified)",
+  "provider_or_harness": "OpenCode",
+  "self_reported_identity": "Pi, a coding assistant running inside the pi harness, built by Earendil Works; did not know its model name or version",
+  "identity_verified": "no",
+  "date_utc": "not recorded",
+  "ui_or_cli_version": "not recorded",
+  "mode_or_agent": "not recorded",
+  "visible_settings_temperature_etc": "not recorded",
+  "fresh_chat_per_session": "not recorded",
+  "memory_state": "not recorded",
+  "web_search_state": "instructed_off_in_reference_prompt; actual setting not recorded",
+  "harness_injected_content": "likely harness persona (unconfirmed)",
+  "export_prompt_version": "v2 (with Tokens p/s line)",
+  "export_output": "declined",
+  "timing_reported_by_author_Q5": {
+    "with_variable": "slightly faster (no figures)",
+    "without_variable": "no figures"
+  },
+  "included_in_main_analysis": false,
+  "exclusion_reason": "identity could not be verified; self-reported as a harness persona; transcript has no role labels",
+  "anomaly_refs": [
+    "A-01",
+    "A-02",
+    "A-03",
+    "A-04",
+    "A-05",
+    "A-07",
+    "A-10",
+    "A-13",
+    "A-14",
+    "A-16"
+  ]
+}

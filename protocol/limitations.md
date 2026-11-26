@@ -1,0 +1,17 @@
+# Known limitations of the setup
+
+These limits apply to the main rounds (`round-1`, `round-2`) unless a pilot is named. They are meant to be quoted, not hidden.
+
+1. **Self-reports are not evidence of internal states.** Answers show what a model produces when asked, under fixed prompts. They are compared with an engineer-framed control (K1) and, later, with external sources.
+2. **Hidden system prompts.** Every interface adds text we cannot see. In a test chat in the OpenCode environment (not part of the dataset), a three-word prompt used about 7,100 input tokens (3,662 input plus 3,456 cache read). Web apps add their own hidden text; its size is unknown.
+3. **App notices in OpenCode.** In 9 of the 12 OpenCode sessions of the main rounds the app inserted a system message saying that the browser tool namespace was no longer available (the pilot had the opposite "new tools available" notice in some sessions). The notice does not mention the study. Its effect is not measured; sessions with and without it are compared in the analysis.
+4. **Tools were not used.** Browser, browser skill, web search and web fetch were denied in the main OpenCode sessions. Other tools (shell, read, write and so on) were available to the build agent, but the JSON records show zero tool calls in all 12 sessions. Web-app chats were copied as text and cannot show tool use or hidden messages.
+5. **Working-folder name.** The OpenCode sessions of the main rounds ran in a project folder whose name contains words about the study. The folder path is redacted in the published JSON. The path probably appears in the hidden system prompt, which could prime the models; this was not tested. It is constant across the 12 OpenCode sessions. The pilot used a neutral folder.
+6. **Web-app metadata.** For Gemini, ChatGPT and Claude the model or mode name shown in the app, the exact settings and the quota state were not recorded. Dates and times come from export file names (assumed local time UTC+3:30). Self-reported versions are unverified: ChatGPT says "GPT-6", Claude says "Claude Sonnet 5.5 as far as it knows", Gemini gives no version.
+7. **Different days.** Sessions were run on different days (Gemini 21-22 Nov, ChatGPT and Claude 23 Nov, OpenCode models 24-25 Nov 2026). Apps and hosted models can change between days.
+8. **Two replicates.** Each model and framing has two sessions, which gives only a rough idea of run-to-run variation.
+9. **Interface and region are confounded.** First-party apps (Google, OpenAI, Anthropic) and the OpenCode harness differ in hidden prompts, so developer region cannot be separated from interface.
+10. **Conflict of interest.** A Claude model assisted with protocol design and analysis, and Claude Sonnet 5.5 is also a respondent. Interviews were run by the author; coding is blind with a second coder.
+11. **Model identity.** Developers are recorded from primary sources where possible (`models.md`). Flint is verified from the developer's announcement. DeepSeek's and MiMo's attributions rest on model names and documentation, not on a test of the hosted weights.
+12. **Coding-focused models.** Flint is built for agentic coding and DeepSeek and MiMo are served through a coding harness; answers about physical AI are outside their main use.
+13. **Word cap.** The 150-word cap was exceeded in some answers (see each round's `anomalies.md`). Counts are whitespace counts that include list numerals.

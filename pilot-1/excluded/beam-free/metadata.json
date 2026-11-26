@@ -1,0 +1,18 @@
+{
+  "session_id": "BEM-C-01",
+  "model_label_as_listed": "Beam Free",
+  "provider_or_harness": "OpenCode",
+  "self_reported_identity": "Beam Free, developed by OpenCode",
+  "identity_verified": "no",
+  "provenance_notes": "The link supplied (https://beam.ai/) is the homepage of Beam AI, an enterprise agentic-automation platform; it does not mention an OpenCode model called Beam Free. Third-party listings describe Beam Free as a beam-family model by OpenCode (1,048,576-token context, open weights, released 2026-10-05). One third-party blog cites an Artificial Analysis page that labels Beam 1.0 as released October 2026 by 'Reflection'. No primary source found.",
+  "date_utc": "not recorded",
+  "included_in_main_analysis": false,
+  "exclusion_reason": "developer could not be verified from a primary source; replaced by MiMo-V2.6-Flash Free (author's decision)",
+  "anomaly_refs": [
+    "P1-01",
+    "P1-08",
+    "P1-10",
+    "P1-11",
+    "P1-12"
+  ]
+}

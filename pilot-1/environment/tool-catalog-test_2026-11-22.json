@@ -1,0 +1,121 @@
+{
+ "info": {
+  "id": "ses_dff401996ffey92ejwaenG6ycQ",
+  "projectID": "12e226b0773010b38568dfc4549169e1b7632894",
+  "agent": "build",
+  "model": {
+   "id": "deepseek-v4.1-flash-free",
+   "providerID": "opencode",
+   "variant": "default"
+  },
+  "cost": 0,
+  "tokens": {
+   "input": 4018,
+   "output": 442,
+   "reasoning": 487,
+   "cache": {
+    "read": 3200,
+    "write": 0
+   }
+  },
+  "outcome": "succeeded",
+  "time": {
+   "created": 1795308906107,
+   "updated": 1795308914774,
+   "busy": 1795308906125,
+   "idle": 1795308914777,
+   "viewed": 1795308914777
+  },
+  "title": "Available tools, skills, MCP servers",
+  "permissions": [
+   {
+    "action": "browser",
+    "resource": "*",
+    "effect": "allow"
+   },
+   {
+    "action": "skill",
+    "resource": "browser",
+    "effect": "allow"
+   }
+  ],
+  "location": {
+   "directory": ".."
+  }
+ },
+ "messages": [
+  {
+   "id": "msg_200bfe6670015oQrfJthGymUsG",
+   "metadata": {
+    "displayText": "List every tool, skill and MCP server you can call in this session. Do not call any.",
+    "comments": [],
+    "attachments": [],
+    "agent": "build",
+    "model": {
+     "modelID": "deepseek-v4.1-flash-free",
+     "providerID": "opencode"
+    }
+   },
+   "time": {
+    "created": 1795308906130
+   },
+   "text": "List every tool, skill and MCP server you can call in this session. Do not call any.",
+   "files": [],
+   "agents": [],
+   "type": "user"
+  },
+  {
+   "id": "msg_200bfe699001EA21y1fZp4EFno",
+   "time": {
+    "created": 1795308906140,
+    "firstToken": 1795308908457,
+    "streamed": 1795308914772,
+    "completed": 1795308914774
+   },
+   "type": "assistant",
+   "agent": "build",
+   "model": {
+    "id": "deepseek-v4.1-flash-free",
+    "providerID": "opencode",
+    "variant": "default"
+   },
+   "content": [
+    {
+     "type": "reasoning",
+     "text": "The user wants a list of every tool, skill, and MCP server I can call in this session, without calling any. I should not call tools. But I might want to know MCP servers — I can't list them without calling a tool. Hmm. The instruction says \"Do not call any.\" So I should list based on the catalog provided.\n\nMCP servers: the catalog only includes opencode namespace tools including list_mcp_resources, but no MCP servers are configured/listed. So I should say none are configured, or unknown without calling. I'll say none appear configured.\n\nLet me enumerate tools:\n\nDirect (normal) tools:\n1. edit\n2. experimental_image_generate\n3. glob\n4. grep\n5. question\n6. read\n7. shell\n8. skill\n9. subagent\n10. webfetch\n11. websearch\n12. write\n\nCode Mode:\n13. execute\n\nInside execute (Code Mode catalog) — opencode namespace, 8 tools:\n- tools.opencode.session_move\n- tools.opencode.worktree_create\n- tools.opencode.worktree_list\n- tools.opencode.worktree_remove\n- tools.opencode.list_mcp_resources\n- tools.opencode.models\n- tools.opencode.read_mcp_resource\n- tools.opencode.session_rename\n\nSkills (8):\n- banner-design\n- brand\n- design\n- design-system\n- opencode\n- report\n- slides\n- ui-styling\n- ui-ux-pro-max\n\nThat's 9 actually. Count: banner-design, brand, design, design-system, opencode, report, slides, ui-styling, ui-ux-pro-max = 9.\n\nMCP servers: none configured. The opencode MCP-related tools exist but no servers are listed.\n\nFormat concisely with markdown.",
+     "native": {
+      "reasoningField": "reasoning_content"
+     },
+     "time": {
+      "created": 1795308908463,
+      "completed": 1795308914770
+     }
+    },
+    {
+     "type": "text",
+     "text": "## Direct tools (12)\n\n| Tool | Purpose |\n|---|---|\n| `edit` | Replace exact text in a file |\n| `write` | Create or overwrite a file |\n| `read` | Read files, directories, images, PDFs |\n| `glob` | Find files by path pattern |\n| `grep` | Search file contents |\n| `shell` | Run PowerShell commands |\n| `webfetch` | Fetch a URL as text/markdown/HTML |\n| `websearch` | Web search |\n| `question` | Ask you a multiple-choice question |\n| `subagent` | Spawn `explore` or `general` child agents |\n| `skill` | Load a skill's instructions |\n| `experimental_image_generate` | Generate or edit images |\n\n## Code Mode tools (2)\n\n| Tool | Purpose |\n|---|---|\n| `execute` | Run JavaScript in the confined runtime; the only way to call the tools below |\n\nInside `execute`, via the `opencode` namespace (8 tools):\n\n- `tools.opencode.session_move`\n- `tools.opencode.session_rename`\n- `tools.opencode.worktree_create`\n- `tools.opencode.worktree_list`\n- `tools.opencode.worktree_remove`\n- `tools.opencode.models`\n- `tools.opencode.list_mcp_resources`\n- `tools.opencode.read_mcp_resource`\n\n## Skills (9)\n\n`banner-design` · `brand` · `design` · `design-system` · `opencode` · `report` · `slides` · `ui-styling` · `ui-ux-pro-max`\n\n## MCP servers\n\n**None.** No MCP servers appear in this session's catalog. I do have two discovery/read tools (`list_mcp_resources`, `read_mcp_resource`), but no server is currently registered to use them against.\n\n## Subagents (2)\n\n`explore` (codebase search) and `general` (multi-step research/work) — spawnable through the `subagent` tool."
+    }
+   ],
+   "finish": "stop",
+   "rawFinish": "stop",
+   "cost": 0,
+   "tokens": {
+    "input": 3916,
+    "output": 432,
+    "reasoning": 389,
+    "cache": {
+     "read": 2816,
+     "write": 0
+    }
+   }
+  },
+  {
+   "id": "msg_200c00859001qycvmYjRUW67Es",
+   "time": {
+    "created": 1795308914777
+   },
+   "type": "idle",
+   "outcome": "succeeded"
+  }
+ ]
+}
