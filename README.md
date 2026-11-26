@@ -131,6 +131,10 @@ code in tools/                  MIT         (tools/LICENSE)
 
 ---
 
+<div align="center">
+
+**[ SELF-REPORT IS DATA. NOT GROUND TRUTH. ]**
+
 <table align="center">
 <tr>
 <td>
@@ -142,10 +146,6 @@ code in tools/                  MIT         (tools/LICENSE)
 </td>
 </tr>
 </table>
-
-<div align="center">
-
-**[ SELF-REPORT IS DATA. NOT GROUND TRUTH. ]**
 
 Data and docs: [CC BY 4.0](LICENSE) &nbsp;|&nbsp; Code: [MIT](tools/LICENSE)
 
