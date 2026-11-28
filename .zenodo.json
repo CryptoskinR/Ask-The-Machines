@@ -1,0 +1,24 @@
+{
+  "title": "Ask the Machines: protocol, data and frozen codebook for interviewing AI models about what physical AI needs (pre-analysis release)",
+  "upload_type": "dataset",
+  "description": "<p>Fixed interview protocol, raw and derived session records from a pilot and two main rounds (several free-tier chat models), a codebook frozen before coding, two validation runs of the codebook with a second coder, the analysis plan and the selection criteria for external sources.</p><p><strong>This release contains no findings.</strong> The 24 main sessions have not been coded. The analysis plan, the frozen codebook (tag <code>codebook-v1.2-frozen</code>, see <code>analysis/FREEZE.md</code>) and the external-source criteria are deposited before coding so that later deviations can be seen.</p><p>Limitations are listed in <code>protocol/limitations.md</code> and <code>analysis/README.md</code>. In particular, the project's Claude assistant read the main sessions before the codebook was written (the codebook was written by a separate session from pilot data only), and Claude Sonnet 5.5 is also one of the respondents.</p><p>Licenses: data, protocol and documentation CC BY 4.0; code in <code>tools/</code> MIT.</p>",
+  "creators": [
+    {
+      "name": "Nazemi, Mohammad M.",
+      "orcid": "0000-0001-6718-915X"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng",
+  "version": "0.1.0",
+  "keywords": [
+    "physical AI",
+    "embodied AI",
+    "large language models",
+    "self-report",
+    "qualitative coding",
+    "research protocol",
+    "pre-analysis"
+  ]
+}

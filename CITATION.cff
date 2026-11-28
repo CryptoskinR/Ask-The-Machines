@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "Ask the Machines: protocol, data and frozen codebook for interviewing AI models about what physical AI needs (pre-analysis release)"
+type: dataset
+authors:
+  - family-names: Nazemi
+    given-names: "Mohammad M."
+    orcid: "https://orcid.org/0000-0001-6718-915X"
+repository-code: "https://github.com/CryptoskinR/Ask-The-Machines"
+license: CC-BY-4.0
+version: "0.1.0"
+date-released: "2026-11-28"
+keywords:
+  - physical AI
+  - embodied AI
+  - large language models
+  - self-report
+  - qualitative coding
+  - research protocol
+abstract: >-
+  Fixed interview protocol, raw and derived session records from pilot and two
+  main rounds (several free-tier chat models), a codebook frozen before coding
+  (analysis/FREEZE.md, tag codebook-v1.2-frozen), validation runs, the analysis
+  plan and the selection criteria for external sources. This release contains no
+  findings: the main sessions have not been coded. Data, protocol and
+  documentation are licensed CC BY 4.0; code in tools/ is MIT.
