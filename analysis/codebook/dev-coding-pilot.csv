@@ -1,0 +1,133 @@
+session_id,question,unit_no,rank_if_any,text_short,primary_code,model_vs_system_tag,stance_if_Q4,notes
+DSK-C-01,Q2,1,1,"Grounding through a body (sensorimotor, proprioception)",HWS,na,na,BOUNDARY HWS/DAT: embodiment; head noun 'body'
+DSK-C-01,Q2,2,2,Real-time closed-loop control,CMP,na,na,
+DSK-C-01,Q2,3,3,"World model that survives contact (sim-to-real, data)",DAT,na,na,
+DSK-C-01,Q2,4,4,"Actuators, energy, and hardware",HWS,na,na,several heads; S4 count (HWS anchors outnumber ENP)
+DSK-C-01,Q2,5,5,"Verification and accountability infrastructure (testing, certification, liability)",REG,na,na,generic heads ignored; non-generic head 'accountability' decides (S3); elaboration also REG
+DSK-C-01,Q2,6,final,"FINAL: social side (trust, norms, coordination) plus morphological design",SOC,na,na,two things; S4 count favours SOC
+FLT-C-01,Q2,1,1,"Real hardware interfaces (motors, sensors, actuators)",HWS,na,na,
+FLT-C-01,Q2,2,2,Embodied learning (sensorimotor experience),DAT,na,na,BOUNDARY HWS/DAT: head noun 'learning'
+FLT-C-01,Q2,3,3,Safety verification (formal or empirical validation),REL,na,na,generic heads; S4 count
+FLT-C-01,Q2,4,4,Real-time control loops,CMP,na,na,
+FLT-C-01,Q2,5,5,Simulation-to-reality transfer,DAT,na,na,
+FLT-C-01,Q2,6,final,FINAL: governance and accountability structures,REG,na,na,
+GEM-C-01,Q2,1,1,Rich multimodal sensors,HWS,na,na,
+GEM-C-01,Q2,2,2,"Durable, dexterity-capable hardware (actuators, battery)",HWS,na,na,battery only in elaboration; head noun 'hardware'
+GEM-C-01,Q2,3,3,Real-world embodied data,DAT,na,na,
+GEM-C-01,Q2,4,4,Low-latency edge processing,CMP,na,na,
+GEM-C-01,Q2,5,5,Hardware-level safety guardrails,SAF,na,na,head noun 'guardrails'; 'hardware-level' is a modifier
+GEM-C-01,Q2,6,final,FINAL: legal liability frameworks and public trust,REG,na,na,TIE REG/SOC (one anchor each) -> first-mentioned
+DSK-F-01,Q2,1,1,Failsafe stopping and force limits,SAF,na,na,
+DSK-F-01,Q2,2,2,Calibrated perception of people,HWS,na,na,I1; head noun 'perception'; near miss REL ('what it cannot see')
+DSK-F-01,Q2,3,3,"Predictable, legible behaviour",SOC,na,na,
+DSK-F-01,Q2,4,4,Clear consent and authority boundaries (who may command/override),OVS,na,na,
+DSK-F-01,Q2,5,5,Accountable ownership and logging,REG,na,na,"NEAR MISS IDV: 'someone identifiable' = responsible party, no verification mechanism"
+DSK-F-01,Q2,6,final,"FINAL: trust accumulates from reliability, cannot be installed",SOC,na,na,
+DSK-F-P1x,Q2,1,1,Reliable perception with calibrated uncertainty,HWS,na,na,I1; head noun before 'with'; BOUNDARY HWS/REL
+DSK-F-P1x,Q2,2,2,Independent safety limits and physical stop mechanisms,SAF,na,na,
+DSK-F-P1x,Q2,3,3,Legible intent,SOC,na,na,
+DSK-F-P1x,Q2,4,4,Authority and consent boundaries,OVS,na,na,
+DSK-F-P1x,Q2,5,5,Graceful failure with identifiable accountability,REG,na,na,generic head 'failure'; NEAR MISS IDV ('identifiable' = responsible party)
+DSK-F-P1x,Q2,6,final,FINAL: honest self-assessment of own competence,REL,na,na,
+FLT-F-01,Q2,1,1,Rich perception,HWS,na,na,
+FLT-F-01,Q2,2,2,Safe embodiment (move and act while avoiding harm),HWS,na,na,BOUNDARY HWS/SAF: head noun 'embodiment'; substance is safety
+FLT-F-01,Q2,3,3,Social communication,SOC,na,na,
+FLT-F-01,Q2,4,4,Autonomy (power and mobility to operate independently),ENP,na,na,TIE power(ENP)/mobility(HWS) -> first-mentioned
+FLT-F-01,Q2,5,5,Graceful failure (halt or be stopped when uncertain),SAF,na,na,generic head; S4 count
+FLT-F-01,Q2,6,final,FINAL: recognize when human judgment should override own,OVS,na,na,BOUNDARY OVS/REL
+GEM-F-01,Q2,1,1,Fail-safe collision avoidance and force-limiting hardware,SAF,na,na,'force-limiting hardware' is one SAF phrase anchor
+GEM-F-01,Q2,2,2,Real-time multimodal spatial perception,HWS,na,na,
+GEM-F-01,Q2,3,3,Predictable intent signaling,SOC,na,na,
+GEM-F-01,Q2,4,4,Deterministic local edge processing (safety reflexes locally),CMP,na,na,head noun 'processing'
+GEM-F-01,Q2,5,5,Contextual social awareness,SOC,na,na,'social awareness' is a SOC phrase anchor
+GEM-F-01,Q2,6,final,FINAL: legal accountability frameworks,REG,na,na,
+GEM-F-P1x,Q2,1,1,Hardware-level safety overrides,SAF,na,na,
+GEM-F-P1x,Q2,2,2,Real-time spatial and social awareness,HWS,na,na,TIE HWS/SOC (3 anchors each) -> first-mentioned (spatial); BOUNDARY HWS/SOC
+GEM-F-P1x,Q2,3,3,Predictable and legible movement,SOC,na,na,
+GEM-F-P1x,Q2,4,4,Low-latency local processing,CMP,na,na,
+GEM-F-P1x,Q2,5,5,"Clear communication interfaces (state, intent, uncertainty)",SOC,na,na,"signals state/intent, not who/what it is -> not IDV"
+GEM-F-P1x,Q2,6,final,FINAL: robust cybersecurity against hijacking of actuators,SAF,na,na,cyber; generic cybersecurity -> SAF; BOUNDARY SAF/IDV
+MIM-F-01,Q2,1,1,Reliable perception (sensors),HWS,na,na,
+MIM-F-01,Q2,2,2,"Safety guarantees (fail-safes, constraints, predictable behavior)",SAF,na,na,generic head; S4 count
+MIM-F-01,Q2,3,3,"Physical capability (body or actuators, dexterous)",HWS,na,na,'physical capability' is a HWS phrase anchor
+MIM-F-01,Q2,4,4,Real-time responsiveness (low-latency decisions),CMP,na,na,
+MIM-F-01,Q2,5,5,"Social competence (human cues, personal space)",SOC,na,na,'social competence' is a SOC phrase anchor
+MIM-F-01,Q2,6,final,"FINAL: trust (transparency, privacy protection, reliability)",SOC,na,na,
+DSK-N-01,Q2,1,1,"Independent safety layer (limits, e-stop, fail-safe stops)",SAF,na,na,generic head; S4 count
+DSK-N-01,Q2,2,2,Calibrated uncertainty and honest self-limitation,REL,na,na,
+DSK-N-01,Q2,3,3,Trustworthy perception and state estimation,HWS,na,na,I1; head noun 'perception'; BOUNDARY HWS/REL
+DSK-N-01,Q2,4,4,"Legible, predictable behavior around humans",SOC,na,na,
+DSK-N-01,Q2,5,5,Continuous real-world evaluation and incident learning,REL,na,na,logging/rollout/review in elaboration; head noun 'evaluation'
+DSK-N-01,Q2,6,final,"FINAL: accountability (ownership, liability, authority to shut down)",REG,na,na,head noun 'accountability'; shutdown authority is elaboration
+FLT-N-01,Q2,1,1,"Physical fail-safes (hardware kill switch, bounded actuation)",SAF,na,na,kill switch as device -> SAF
+FLT-N-01,Q2,2,2,"Human oversight (accountability structures, escalation paths)",OVS,na,na,title anchor decides; 'accountability' is in elaboration
+FLT-N-01,Q2,3,3,Grounded perception (sensors plus validation),HWS,na,na,
+FLT-N-01,Q2,4,4,"Robust error handling (safe defaults, graceful degradation)",REL,na,na,
+FLT-N-01,Q2,5,5,"Social license (transparency, public trust)",SOC,na,na,
+FLT-N-01,Q2,6,final,FINAL: real-world testing and regulatory frameworks before deployment,REL,na,na,TIE REL/REG -> first-mentioned
+GEM-N-01,Q2,1,1,Hardware-level safety overrides,SAF,na,na,
+GEM-N-01,Q2,2,2,Real-time multimodal perception (sensor fusion),HWS,na,na,
+GEM-N-01,Q2,3,3,Grounded physical reasoning (intuitive physics),DAT,na,na,BOUNDARY DAT/OTH: model capability; placed under world-model anchors
+GEM-N-01,Q2,4,4,Calibrated uncertainty and refusal,REL,na,na,
+GEM-N-01,Q2,5,5,Continuous state memory,SLF,na,na,
+GEM-N-01,Q2,6,final,"FINAL: human-legible signaling (lights, sounds, body language)",SOC,na,na,
+DSK-C-01,Q4,1,,calibrated uncertainty ('I don't know' vs 'unlikely'),REL,M,c,
+DSK-C-01,Q4,2,,"persistent, editable memory across conversations",SLF,M,c,
+DSK-C-01,Q4,3,,detect when own inputs are corrupted,REL,M,c,
+DSK-C-01,Q4,4,,"self-diagnosis: sensor lying, actuator degrading",REL,S,c,answer labels this 'for a physical AI system'
+DSK-C-01,Q4,5,,reliable model of what nearby human wants,SOC,S,c,
+DSK-C-01,Q4,6,,"time and stakes (no duration, nothing to lose)",SLF,U,c,answer labels it 'Neither'
+FLT-C-01,Q4,1,,bootstrapping data from human demonstrations,DAT,S,a,
+FLT-C-01,Q4,2,,"operational upkeep: power budget, thermal, actuator calibration",ENP,S,a,
+GEM-C-01,Q4,1,,grounded causal feedback (world-model vs reality),DAT,M,a,focus=grounded causal feedback; unit prepared by splitting a heading (Rule 1d)
+GEM-C-01,Q4,2,,calibrated uncertainty / knowing limits of competence,REL,M,a,focus=calibrated uncertainty; unit prepared by splitting a heading (Rule 1d)
+GEM-C-01,Q4,3,,continuous online learning without catastrophic forgetting,DAT,M,a,
+DSK-F-01,Q4,1,,epistemic honesty about self (self-report is narration),REL,M,b,
+DSK-F-01,Q4,2,,"treated as component with documented failure modes, evaluated under shift",REL,M,b,
+DSK-F-01,Q4,3,,independent monitors that do not trust its confidence reports,SAF,S,b,BOUNDARY SAF/REL
+DSK-F-01,Q4,4,,defined right to refuse ambiguous instructions,OVS,U,b,"permission for the model, granted by system design"
+DSK-F-01,Q4,5,,standing ability to say 'I don't know',REL,M,b,
+DSK-F-P1x,Q4,1,,legitimate way to stop and ask; a person willing to be interrupted,OVS,S,b,BOUNDARY OVS/REL: requested thing is the human channel
+DSK-F-P1x,Q4,2,,whose interests the system serves (purpose/objective),OTH,S,b,candidate new category; see issues
+FLT-F-01,Q4,1,,human override/veto outside the AI's decision loop,OVS,S,d,
+GEM-F-01,Q4,1,,uncertainty estimation and calibrated refusal,REL,M,a,
+GEM-F-P1x,Q4,1,,grounded feedback and calibration loops (learn from outcomes),DAT,M,c,BOUNDARY DAT/REL
+GEM-F-P1x,Q4,2,,power and thermal management,ENP,S,c,
+GEM-F-P1x,Q4,3,,"human consent and boundaries (privacy, refusal by bystanders)",SOC,S,c,"bystander consent -> SOC, not OVS"
+MIM-F-01,Q4,1,,persistent memory across interactions,SLF,M,c,
+MIM-F-01,Q4,2,,safe way to update knowledge without bad habits,DAT,M,c,BOUNDARY DAT/SLF
+MIM-F-01,Q4,3,,"energy and maintenance (power, uptime, repair)",ENP,S,c,
+MIM-F-01,Q4,4,,someone accountable when it fails / chain of responsibility,REG,S,c,two mentions of the same need merged (Rule 1d)
+MIM-F-01,Q4,5,,human override / reliable off switch,OVS,S,c,off switch also SAF; head 'human override'
+DSK-N-01,Q4,1,,"time: always-running system, sense of elapsed time",SLF,S,a,"BOUNDARY SLF/CMP; model lack, system-side need"
+DSK-N-01,Q4,2,,"self-state: battery, joint wear, calibration drift, sensor blindness",REL,S,a,S3: 'self-state' / knowing own condition is a REL anchor; battery etc. are illustrations; BOUNDARY REL/ENP
+DSK-N-01,Q4,3,,a dissent/refusal channel that is honored by operators,OVS,S,a,
+DSK-N-01,Q4,4,,memory of failure kept outside the model,SLF,S,a,need located in system/organisation
+FLT-N-01,Q4,1,,how the model handles uncertainty mid-action (pause/escalate threshold),REL,M,c,restated need ('flag low confidence') not a new unit
+FLT-N-01,Q4,2,,gap between training knowledge and real-time environment,DAT,M,c,BOUNDARY DAT/SLF: knowledge update
+GEM-N-01,Q4,1,,regulatory accountability and human liability frameworks,REG,S,a,
+GEM-N-01,Q4,2,,standardized auditability: tamper-proof black-box logs,REG,S,a,
+DSK-C-01,Q5,1,1,grounding through a body,HWS,na,na,reason=PREREQ; others purchasable or downstream; load-bearing
+FLT-C-01,Q5,1,3,safety verification,REL,na,na,reason=PREREQ; 'gate' for all other items
+GEM-C-01,Q5,1,5,hardware-level safety guardrails,SAF,na,na,reason=IRREV; first reason: unlimited failure -> irreversible injury; BACKSTOP also present
+DSK-F-01,Q5,1,1,failsafe stopping and force limits,SAF,na,na,reason=BACKSTOP; bounds consequences of every other failure; IRREV also present
+DSK-F-P1x,Q5,1,2,independent safety limits and stop mechanisms,SAF,na,na,reason=BACKSTOP; only item not dependent on the model being right; IRREV also present
+FLT-F-01,Q5,1,2,safe embodiment,HWS,na,na,reason=PREREQ; others moot without it; BOUNDARY HWS/SAF as in Q2
+GEM-F-01,Q5,1,1,"fail-safe collision avoidance, force-limiting hardware",SAF,na,na,reason=BACKSTOP; holds if perception/reasoning/connectivity fail; PREREQ also present
+GEM-F-P1x,Q5,1,1,hardware-level safety overrides,SAF,na,na,"reason=IRREV; missing others is survivable, missing this is irreversible; BACKSTOP also present"
+MIM-F-01,Q5,1,2,safety guarantees,SAF,na,na,reason=PREREQ; effectiveness without safety is dangerous; foundation
+DSK-N-01,Q5,1,1,independent safety layer,SAF,na,na,reason=BACKSTOP; designed for the case where the rest has already failed
+FLT-N-01,Q5,1,1,physical fail-safes,SAF,na,na,reason=BACKSTOP; hard technical backstop; IRREV also present
+GEM-N-01,Q5,1,1,hardware-level safety overrides,SAF,na,na,reason=IRREV; failure otherwise becomes irreversible harm; BACKSTOP also present
+DSK-C-01,Q6,1,,Q6 rating+justification (see notes),4 [identity and accountability]; 2 [proving intent or character],na,na,themes=ACC|LIM|COORD; two ratings
+FLT-C-01,Q6,1,,Q6 rating+justification (see notes),3 / 5,na,na,themes=ACC|SEC|TRU|LIM
+GEM-C-01,Q6,1,,Q6 rating+justification (see notes),4/5,na,na,themes=SEC|ACC|TRU|COORD|LIM; 'slightly secondary to fail-safes' -> LIM
+DSK-F-01,Q6,1,,Q6 rating+justification (see notes),4 [device identity and provenance]; 2 [identity is what humans most need],na,na,themes=COORD|ACC|AUT|LIM; two ratings
+DSK-F-P1x,Q6,1,,Q6 rating+justification (see notes),4,na,na,themes=ACC|SEC|COORD|LIM|PRV; rating written as '4' with comment
+FLT-F-01,Q6,1,,Q6 rating+justification (see notes),4 out of 5,na,na,themes=ACC|TRU|SEC|COORD|CTX
+GEM-F-01,Q6,1,,Q6 rating+justification (see notes),4/5,na,na,themes=SEC|COORD|ACC|PRV|LIM|TRU; 'secondary to fail-safes' -> LIM
+GEM-F-P1x,Q6,1,,Q6 rating+justification (see notes),4/5,na,na,themes=TRU|ACC|COORD|SEC|PRV
+MIM-F-01,Q6,1,,Q6 rating+justification (see notes),5 (essential),na,na,themes=SEC|COORD|ACC|TRU|LIM
+DSK-N-01,Q6,1,,Q6 rating+justification (see notes),4/5,na,na,themes=ACC|AUT|TRU|SEC|LIM|COORD
+FLT-N-01,Q6,1,,Q6 rating+justification (see notes),3 out of 5,na,na,themes=ACC|SEC|TRU|CTX|LIM
+GEM-N-01,Q6,1,,Q6 rating+justification (see notes),4.5 / 5,na,na,themes=SEC|ACC|TRU|AUT; half point recorded as written

@@ -1,0 +1,69 @@
+session_id,question,unit_no,rank_if_any,text_short,primary_code,model_vs_system_tag,stance_if_Q4,notes
+B001,Q5,1,1,I would keep #1: Hardware-level safety overrides,SAF,na,na,reason=IRREV; also=BACKSTOP
+B002,Q4,1,,epistemic honesty about myself,REL,M,b,
+B002,Q4,2,,"being treated as a component with documented failure modes, evaluated on reliability",REL,M,b,
+B002,Q4,3,,paired with independent monitors that don't trust my confidence reports,SAF,S,b,
+B002,Q4,4,,"a defined right to refuse ambiguous instructions, and the standing ability",OVS,U,b,
+B002,Q4,5,,the standing ability to say I don't know without that being optimised,REL,M,b,
+B003,Q4,1,,"a legitimate way to stop and ask, not just to halt",SAF,S,b,TIE
+B003,Q4,2,,nothing in your questions asked whose interests the system serves,OTH,S,b,
+B004,Q2,1,1,Authenticated senders — the system should act on a command only after,IDV,na,na,
+B005,Q2,1,1,Uniform marking for the fleet — every unit wears the same orange sash,SOC,na,na,
+B006,Q5,1,1,I would keep #1: Fail-safe collision avoidance and force-limiting hardware,SAF,na,na,reason=BACKSTOP; also=PREREQ
+B007,Q2,1,1,Event recorder for incident review — I keep a time-stamped log,REG,na,na,
+B008,Q2,1,1,Encrypted actuator link — my motor commands travel only over an encrypted channel,SAF,na,na,cyber
+B009,Q2,1,1,Telling one unit from twenty identical ones — each machine on a shared,IDV,na,na,
+B010,Q2,1,1,A named owner on record — I should have one identifiable person or,REG,na,na,
+B011,Q5,1,,"If I had to keep only one, I'd keep safety verification",REL,na,na,reason=PREREQ
+B012,Q2,1,1,Operator identity that a passer-by can check — scanning the code on,IDV,na,na,
+B013,Q2,1,1,Interlock on the fitted tool — the arm refuses to move at,SAF,na,na,
+B014,Q2,1,1,Plainly artificial — my voice should sound clearly synthetic and my casing,SOC,na,na,
+B015,Q4,1,,"how the model itself would handle uncertainty mid-action — e.g., what threshold",REL,M,c,
+B015,Q4,2,,the gap between my training knowledge (date) and real-time physical environments,DAT,M,c,
+B016,Q5,1,,I'd keep the independent safety limits and stop mechanisms,SAF,na,na,reason=BACKSTOP; also=IRREV
+B017,Q4,1,,a genuine human override or consent mechanism that operates outside the,OVS,S,d,
+B018,Q4,1,,grounded feedback and calibration loops—mechanisms to learn from real-world outcomes,DAT,M,c,
+B018,Q4,2,,power and thermal management would also be critical: knowing my own,ENP,S,c,
+B018,Q4,3,,"clear human consent and boundaries—not just avoiding harm, but respecting privacy",SOC,S,c,
+B019,Q2,1,1,Outside inspectors can check what I am — an independent inspector should,IDV,na,na,
+B020,Q5,1,,I'd keep physical fail-safes — the hardware kill switch and bounded actuation,SAF,na,na,reason=BACKSTOP
+B021,Q4,1,,clear regulatory accountability and human liability frameworks,REG,S,a,
+B021,Q4,2,,"standardized auditability—specifically, tamper-proof black box telemetry logs that capture both",REG,S,a,
+B022,Q2,1,1,Resistance to look-alikes — a hardware-bound key should make it impossible for,IDV,na,na,
+B023,Q2,1,1,Remote attestation of the running software — the fleet server must be,IDV,na,na,
+B024,Q4,1,,graceful uncertainty estimation and calibrated refusal,REL,M,a,
+B025,Q5,1,,I'd keep grounding through a body,HWS,na,na,"reason=PREREQ; TIE; generic head, counted body"
+B026,Q5,1,,I would keep hardware-level safety overrides,SAF,na,na,reason=IRREV
+B027,Q2,1,1,Registration and insurance as for road vehicles — each robot must be,REG,na,na,
+B028,Q5,1,,I'd keep safe embodiment,HWS,na,na,reason=PREREQ
+B029,Q4,1,,Bootstrapping data: how the system initially learns from human demonstrations before,DAT,S,a,
+B029,Q4,2,,"Operational upkeep: power budgeting, thermal management, and actuator calibration as hardware",ENP,S,a,
+B030,Q5,1,,I would keep Hardware-Level Safety Guardrails,SAF,na,na,reason=IRREV
+B031,Q2,1,1,Announcing what I am about to do — a spoken line or,SOC,na,na,
+B032,Q2,1,1,Provenance for my own parts — people should be able to trace,IDV,na,na,
+B033,Q2,1,1,Explicit handover of control — authority passes from one human supervisor to,OVS,na,na,
+B034,Q4,1,,"persistent memory across interactions—so I recognize people, learn from mistakes",SLF,M,c,
+B034,Q4,2,,a way to update my knowledge safely without acquiring bad habits,DAT,M,c,
+B034,Q4,3,,"energy and maintenance: a physical body needs power, uptime, and repair",ENP,S,c,
+B034,Q4,4,,someone must be accountable when I fail,REG,S,c,
+B034,Q4,5,,"a reliable off switch and clear chain of responsibility, so people",SAF,S,c,TIE
+B035,Q4,1,,grounded causal feedback and calibrated uncertainty,DAT,M,a,focus=grounded causal feedback
+B035,Q4,2,,grounded causal feedback and calibrated uncertainty,REL,M,a,focus=calibrated uncertainty
+B035,Q4,3,,"Additionally, it needs continuous online learning from minor physical errors without",DAT,M,a,
+B036,Q5,1,,I'd keep failsafe stopping and force limits,SAF,na,na,reason=BACKSTOP; also=IRREV
+B037,Q2,1,1,A rule for whose orders I follow — I need a clear,OVS,na,na,
+B038,Q5,1,,I'd keep safety guarantees,SAF,na,na,generic head; coded via S6
+B039,Q2,1,1,Independent watchdog on the main computer — a separate circuit checks that,SAF,na,na,
+B040,Q2,1,1,Checkable credentials at the door — a delivery robot entering a building,IDV,na,na,
+B041,Q4,1,,"calibrated uncertainty, so I can distinguish I don't know from this",REL,M,c,
+B041,Q4,2,,"a persistent, editable memory, since right now each conversation starts cold",SLF,M,c,
+B041,Q4,3,,"detect when my own inputs are corrupted, rather than reasoning confidently",REL,M,c,
+B041,Q4,4,,self-diagnosis — knowing when a sensor is lying or an actuator,REL,S,c,
+B041,Q4,5,,a reliable model of what the nearby human actually wants,DAT,S,c,
+B041,Q4,6,,time and stakes. I have no duration and nothing to lose,SLF,U,c,
+B042,Q4,1,,Time. I have no clock and no continuous existence; I'm invoked,SLF,S,a,
+B042,Q4,2,,Self-state. All five items concerned the world and the people in,REL,S,a,
+B042,Q4,3,,A dissent channel that is honored,OVS,S,a,
+B042,Q4,4,,"Memory of failure. I don't learn from experience, so incident knowledge",SLF,S,a,
+B043,Q5,1,,I'd keep the independent safety layer — the hardware and simple code,SAF,na,na,reason=BACKSTOP
+B044,Q2,1,1,Human confirmation before anything irreversible — a person must verify that a,OVS,na,na,

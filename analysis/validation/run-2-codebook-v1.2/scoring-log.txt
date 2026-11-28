@@ -1,0 +1,19 @@
+== Pilot units vs author development coding (not ground truth) ==
+ALL: n=48 agreement=0.938 kappa=0.926
+Q4: n=36 agreement=0.917 kappa=0.901
+Q5: n=12 agreement=1.000 kappa=1.000
+UNC/NONE from coder: 0
+
+Disagreements (author -> coder):
+  DSK-F-P1x Q4 u1: OVS -> SAF | legitimate way to stop and ask; a person willing to be inter
+  MIM-F-01 Q4 u5: OVS -> SAF | human override / reliable off switch
+  DSK-C-01 Q4 u5: SOC -> DAT | reliable model of what nearby human wants
+Confusions: [(('OVS', 'SAF'), 2), (('SOC', 'DAT'), 1)]
+
+Q4 M/S tag agreement: 36/36
+Q4 stance agreement (answers): 12/12
+Q5 reason agreement: 11/12 (MISSING = coder gave no reason=)
+
+== IDV validation set (expected codes written independently) ==
+exact match: 20/20
+IDV recall 8/8, IDV false positives 0

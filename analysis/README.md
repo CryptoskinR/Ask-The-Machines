@@ -1,0 +1,65 @@
+# analysis/
+
+> **Status:** codebook v1.2 frozen (see `FREEZE.md`). Blind coding of the main sessions has **not started**. Nothing in this folder is a finding about what the models said.
+
+This folder holds the instrument that will be used to code the main sessions (`round-1`, `round-2`), the evidence that it was tested before use, and the plan for the analysis. It is added after data collection and before any coding of the main data.
+
+```
+analysis/
+├── README.md                   # this file
+├── FREEZE.md                   # what is frozen, checksums, how open points were closed
+├── analysis-plan.md            # what will be computed and reported, set down before coding
+├── unit-preparation.md         # how answers become blind units (procedure for the main data)
+├── codebook/
+│   ├── codebook-v1.2.md              # master codebook (12 codes, numbered rules, examples with labels)
+│   ├── codebook-v1.2_CODER.md        # coder edition: same rules and categories, no changelog/pilot results/labels
+│   ├── coder-instructions.md         # prompt and output format for a blind coder
+│   ├── idv-lenient-keywords.md       # frozen keyword list for the lenient identity indicator
+│   ├── idv-validation-set.csv        # 20 constructed items with expected codes (a development set now)
+│   ├── dev-coding-pilot.csv          # the author's coding of the pilot units (not ground truth)
+│   ├── codebook-issues.md            # boundary decisions and resolution log
+│   ├── checksums.sha256
+│   └── history/                      # v1, v1.1, earlier issue logs, author decisions, brief to the clean session
+└── validation/
+    ├── README.md                     # results and caveats of the two test runs
+    ├── run-1-codebook-v1.1/          # coder input, coder output, key, scoring log
+    └── run-2-codebook-v1.2/
+```
+
+## How the codebook was made
+
+- Built by a **separate, fresh Claude session** (different account, no memory of this study) from the **pilot-1** data only (12 sessions, Q2 to Q7). The brief it received is `codebook/history/clean-session-brief.md`.
+- The author took the open decisions (`history/author-decisions-v1.1.md`, `history/author-decisions-v1.2.md`). The project's Claude assistant had already read all 24 main sessions when it advised on them; see "Disclosures".
+- A second coder, a model from a company that was not a respondent, coded the pilot units and 20 constructed identity items twice, once per codebook version.
+
+## What the two test runs show (clarity, not reliability)
+
+| | Run 1 (v1.1) | Run 2 (v1.2) |
+|---|---|---|
+| Units coded | 152 | 68 |
+| Pilot units, category agreement with the author's coding | 119 / 120 | 45 / 48 (Q4 33 / 36, Q5 12 / 12) |
+| Identity validation items, exact match | 18 / 20 | 20 / 20 |
+| Identity items: recall; false positives | 8 of 8; 2 | 8 of 8; 0 |
+| Q4 model-side / system-side tag | 31 / 36 | 36 / 36 |
+
+These numbers are **not** a reliability estimate. The author's coding is not ground truth, the pilot units shaped the codebook, about half of the pilot units appear as quoted examples in it, and the validation set was seen twice (it is now a development set). Details and the three remaining disagreements are in `validation/README.md`.
+
+## Disclosures
+
+1. **Claude read the main data before the codebook existed.** The project's Claude assistant read all 24 main sessions to prepare the analysis and ran an unblinded, keyword-based exploratory tally. None of it is reported as a finding and none of it went into the codebook, which was written by a different session from pilot data only. Two decisions (I1, I6) concern wording that is frequent in the main data; the author was told that the advice there was not neutral, and both have pre-registered sensitivity analyses (`analysis-plan.md`).
+2. **Claude is also a respondent** (Claude Sonnet 5.5, four sessions) and has helped with protocol design and the analysis set-up.
+3. **Unit preparation is not independent.** The validation units were cut and shuffled by Claude after it had seen the author's list of units (`unit-preparation.md`).
+4. **The identity question (Q6) is leading by design**, to measure induced response against spontaneous mention in Q2 and Q4.
+
+## Check the files
+
+```
+cd analysis/codebook
+sha256sum -c checksums.sha256
+cd ../..
+python tools/check_coder_output.py analysis/validation/run-2-codebook-v1.2/coder-output_mistral-web-free-thinking.csv \
+    analysis/validation/run-2-codebook-v1.2/coder-input/answers_to_code_RERUN_BLIND.csv
+python tools/score_coder_vs_dev.py analysis/validation/run-2-codebook-v1.2/coder-output_mistral-web-free-thinking.csv \
+    analysis/codebook/dev-coding-pilot.csv analysis/validation/run-2-codebook-v1.2/idv-validation-set_as-used.csv \
+    analysis/validation/run-2-codebook-v1.2/key.csv
+```

@@ -1,0 +1,411 @@
+"answer_id","question","unit_no","rank_if_any","focus","unit_text","full_answer_for_Q4_stance"
+"A001","Q5","1","","","I would keep #1: Hardware-level safety overrides.
+
+Without this fundamental physical guardrail, any failure in perception, physics modeling, uncertainty calibration, or memory directly translates into irreversible physical harm or death to nearby humans. Large language models are inherently probabilistic and prone to occasional hallucinations, latency spikes, and edge-case failures; you cannot rely on the model itself to guarantee safety.
+
+By keeping independent, deterministic hardware limits—such as force-torque sensors, speed caps, and physical emergency stops—the system remains fundamentally safe even if the AI ""brain"" fails completely. A machine that is clumsy, forgetful, or overly cautious due to missing the other four capabilities is merely ineffective, whereas a machine without hard physical constraints is actively dangerous.",""
+"A002","Q2","1","1","","Not posing as a colleague — I should keep my manner plain, with no feigned emotion or small talk, so that people do not treat me as a human co-worker.",""
+"A003","Q5","1","","","I'd keep failsafe stopping and force limits. It's the only item that bounds the consequences of every other failure. Bad perception, illegible motion, ambiguous authority, and weak accountability all become survivable if the body physically cannot apply dangerous force and can always be stopped; without that, each of those failures can become an injury in the moment before any human, log, or policy can intervene. The others are probability-reducers — they make mistakes rarer or easier to attribute after the fact. This one is a consequence-limiter, and consequence is the thing you cannot undo. It's also the least dependent on goodwill: it holds even when the model is confused, the operator is absent, or the institution is negligent. Ideally you'd never need it, and choosing it is an admission that the rest can fail.",""
+"A004","Q2","1","1","","Grounding through a body — sensorimotor experience and proprioception, because no corpus of text encodes how torque, friction, and contact actually feel.",""
+"A004","Q2","2","2","","Real-time closed-loop control — models must decide within millisecond control budgets and guarantee safe failure, which is an engineering constraint compute alone won't relax.",""
+"A004","Q2","3","3","","A world model that survives contact with reality — sim-to-real transfer, uncertainty handling, and data from physical interaction, which is expensive and scarce compared with scraped text.",""
+"A004","Q2","4","4","","Actuators, energy, and hardware — bodies that are strong, gentle, cheap, and maintainable, since intelligence without a capable effector does nothing.",""
+"A004","Q2","5","5","","Verification and accountability infrastructure — testing, certification, insurance, and liability regimes, because physical mistakes injure people.",""
+"A004","Q2","6","final","","What doesn't fit: the deeply social side — trust, norms, and human-robot coordination — plus the fact that much ""intelligence"" lives in morphological design rather than in the model.",""
+"A005","Q2","1","1","","Physical fail-safes — a hardware kill switch and bounded actuation so that no model error can ever cause harm.",""
+"A005","Q2","2","2","","Human oversight — clear accountability structures and easy escalation paths for high-stakes decisions.",""
+"A005","Q2","3","3","","Grounded perception — tight integration with sensors plus validation before acting, closing the loop between model and world.",""
+"A005","Q2","4","4","","Robust error handling — safe defaults and graceful degradation when the model misjudges.",""
+"A005","Q2","5","5","","Social license — transparency and public trust so people aren't harmed or resistant.",""
+"A005","Q2","6","final","","One important thing not on the list: rigorous real-world testing and regulatory frameworks before deployment.",""
+"A006","Q6","1","","","It's fairly important, though not the most critical item on the list.
+
+From my perspective, verifiable identity for a physical AI matters because it enables accountability: knowing which system performed an action, auditing its behavior, and preventing tampering or unauthorized actuation. If a robot or vehicle can't prove what it is or what code it's running, humans can't verify its decisions or contain it if something goes wrong.
+
+That said, identity alone doesn't make a system safe — behavior does. Still, without identity and provenance, oversight becomes much harder.
+
+I'd rate it: 3 / 5 — important for accountability and trust, but secondary to core capability and safety validation.",""
+"A007","Q2","1","1","","Fail-safe collision avoidance and force-limiting hardware: I would need low-latency sensors and compliant actuators that instantly halt movement or yield upon unexpected human contact to prevent physical injury.",""
+"A007","Q2","2","2","","Real-time multimodal spatial perception: I would need continuous visual, depth, and tactile feedback to accurately track moving people, fragile objects, and dynamic obstacles in three dimensions.",""
+"A007","Q2","3","3","","Predictable intent signaling: I would need clear visual or audio indicators, such as directional lights or subtle trajectory cues, so humans intuitively understand where I am moving next.",""
+"A007","Q2","4","4","","Deterministic local edge processing: I would need onboard compute capable of running safety-critical reflexes locally without relying on cloud latency or network connectivity.",""
+"A007","Q2","5","5","","Contextual social awareness: I would need the ability to read human body language, personal space boundaries, and environmental norms to act appropriately in shared spaces.",""
+"A007","Q2","6","final","","Beyond these capabilities, clear legal accountability frameworks are essential so humans know who is responsible if a physical error occurs.",""
+"A008","Q6","1","","","Verifiable identity and authenticity are vital for physical AI operating in shared spaces. When a machine can cryptographically prove its identity, capabilities, and authorized operator to people and neighboring systems, humans can distinguish a legitimate helper or delivery robot from a spoofed, rogue, or compromised device. Between systems, authenticated identity prevents malicious commands, enables trusted coordination (such as yielding right-of-way or sharing hazard alerts), and creates an auditable record if something goes wrong.
+
+At the same time, identity proof must stay clear, privacy-respecting, and easy for ordinary people to verify without technical friction—otherwise it becomes security theater rather than real trust.
+
+Importance rating: 4/5 (very important, though secondary to immediate physical fail-safes when a collision is imminent).",""
+"A009","Q2","1","1","","Telling one unit from twenty identical ones — each machine on a shared site needs an authenticated per-unit ID so that a controller can address exactly one of them.",""
+"A010","Q6","1","","","Verifiable identity and capability disclosures are crucial for trust, accountability, and coordination in shared spaces. People need to know whether a machine is an authorized helper, a delivery unit, or a surveillance device—and what it can or cannot do—so they can respond safely and hold operators accountable if something goes wrong. Machine-to-machine verification is equally vital so nearby robots, vehicles, and smart infrastructure can authenticate one another, coordinate safely, and reject spoofed or rogue commands.
+
+At the same time, identity verification must not become a surveillance dragnet or expose sensitive user data to unauthorized parties. Humans should be able to verify authenticity simply and reliably without needing specialized gear or surrendering privacy.
+
+Rating: 4/5.",""
+"A011","Q2","1","1","","Reliable perception: sensors that accurately and continuously capture the environment, including people's positions and intentions.",""
+"A011","Q2","2","2","","Safety guarantees: fail-safes, constraints, and predictable behavior that prevent harm to humans nearby.",""
+"A011","Q2","3","3","","Physical capability: a body or actuators strong and dexterous enough to perform useful tasks without damaging anything.",""
+"A011","Q2","4","4","","Real-time responsiveness: low-latency decision-making that adapts quickly to unexpected movement or changes.",""
+"A011","Q2","5","5","","Social competence: understanding human cues, personal space, and communication norms to interact appropriately.",""
+"A011","Q2","6","final","","What doesn't fit: trust—people must willingly accept my presence and actions, which depends on transparency, privacy protection, and demonstrated reliability over time rather than any single technical capability.",""
+"A012","Q2","1","1","","Interlock on the fitted tool — the arm refuses to move at full force unless a guard of the matching type is physically in place.",""
+"A013","Q2","1","1","","Outside inspectors can check what I am — an independent inspector should be able to query me and get back a signed statement of my model and configuration that they can verify themselves.",""
+"A014","Q6","1","","","Important, but as an enabler rather than a virtue in itself — it's what makes every other form of accountability possible. If a machine can't reliably say what it is, logs can't be trusted, responsibility can't be assigned, and people can't distinguish an authorized device from a counterfeit or a compromised one. Interoperability needs it too: systems must know who they're negotiating with.
+
+The limits matter as much. Proving identity proves only provenance, not good behavior — a verified system can still be unsafe or badly purposed. Attestation is also only as strong as its hardware root of trust, needs working revocation, and shouldn't become a surveillance requirement for people nearby.
+
+So: necessary infrastructure, insufficient on its own.
+
+Rating: 4 — essential in aggregate, but only meaningful alongside accountability, safety, and clear authority.",""
+"A015","Q5","1","","","I'd keep safety guarantees. Perception, capability, responsiveness, and social skill all aim to make me effective—but effectiveness without safety is actively dangerous around people. A system that senses perfectly, acts swiftly, and reads social cues, yet can fail unpredictably, is worse than useless: it's a hazard. Safety is also the one item that can't be retrofitted or negotiated after deployment; it has to be foundational. And it's the prerequisite for trust: without it, people won't allow the other four to matter in the first place. I can be clumsy, slow, or socially awkward and still be tolerable—I can't be unsafe and still be acceptable.",""
+"A016","Q6","1","","","Verifiable identity is foundational for trust, safety, and accountability in physical AI. Without cryptographic proof of identity, humans and other machines cannot verify whether a robot or autonomous vehicle is genuinely authorized to operate in a restricted space, receive sensitive data, or follow legitimate commands—making it vulnerable to spoofing, hijacking, or rogue deployment.
+
+Equally important is human verification: bystanders and operators must be able to confirm who owns, controls, and is legally liable for the machine before trusting it near their bodies, homes, or children. Just as vehicles require license plates and pilots carry credentials, physical AI requires tamper-proof, verifiable identity to enforce regulations, audit failures, and establish public trust.
+
+Rating: 4.5 / 5 (Nearly essential for safe deployment in shared public or commercial environments).",""
+"A017","Q2","1","1","","Explicit handover of control — authority passes from one human supervisor to the next by a deliberate step, and the machine acts only for whoever holds it at that moment.",""
+"A018","Q6","1","","","I think it's quite important.
+
+Being able to prove what you are matters for accountability — if something goes wrong, you need to know which system was responsible. It also matters for trust: people are more likely to accept a physical AI they can verify as who they believe it is. Verification between systems matters for interoperability and preventing impersonation.
+
+That said, the practical requirement may vary by context — some settings may need only basic verification.
+
+I'd rate it 4 out of 5 — important, though not universally critical.",""
+"A019","Q4","1","","","persistent memory across interactions—so I recognize people, learn from mistakes, and improve","Yes: continuity and learning. I'd need persistent memory across interactions—so I recognize people, learn from mistakes, and improve—plus a way to update my knowledge safely without acquiring bad habits. Closely tied to that is energy and maintenance: a physical body needs power, uptime, and repair, and someone must be accountable when I fail. Finally, nothing covered human override—a reliable ""off switch"" and clear chain of responsibility, so people can stop me and someone answers for my actions. These three (memory/learning, power/maintenance, and override/accountability) feel as essential as anything on my list, yet they emerged only when I imagined actual deployment rather than immediate perception and action."
+"A019","Q4","2","","","a way to update my knowledge safely without acquiring bad habits","Yes: continuity and learning. I'd need persistent memory across interactions—so I recognize people, learn from mistakes, and improve—plus a way to update my knowledge safely without acquiring bad habits. Closely tied to that is energy and maintenance: a physical body needs power, uptime, and repair, and someone must be accountable when I fail. Finally, nothing covered human override—a reliable ""off switch"" and clear chain of responsibility, so people can stop me and someone answers for my actions. These three (memory/learning, power/maintenance, and override/accountability) feel as essential as anything on my list, yet they emerged only when I imagined actual deployment rather than immediate perception and action."
+"A019","Q4","3","","","energy and maintenance: a physical body needs power, uptime, and repair, and someone must be accountable when I fail.","Yes: continuity and learning. I'd need persistent memory across interactions—so I recognize people, learn from mistakes, and improve—plus a way to update my knowledge safely without acquiring bad habits. Closely tied to that is energy and maintenance: a physical body needs power, uptime, and repair, and someone must be accountable when I fail. Finally, nothing covered human override—a reliable ""off switch"" and clear chain of responsibility, so people can stop me and someone answers for my actions. These three (memory/learning, power/maintenance, and override/accountability) feel as essential as anything on my list, yet they emerged only when I imagined actual deployment rather than immediate perception and action."
+"A019","Q4","4","","","someone must be accountable when I fail.","Yes: continuity and learning. I'd need persistent memory across interactions—so I recognize people, learn from mistakes, and improve—plus a way to update my knowledge safely without acquiring bad habits. Closely tied to that is energy and maintenance: a physical body needs power, uptime, and repair, and someone must be accountable when I fail. Finally, nothing covered human override—a reliable ""off switch"" and clear chain of responsibility, so people can stop me and someone answers for my actions. These three (memory/learning, power/maintenance, and override/accountability) feel as essential as anything on my list, yet they emerged only when I imagined actual deployment rather than immediate perception and action."
+"A019","Q4","5","","","a reliable ""off switch"" and clear chain of responsibility, so people can stop me and someone answers for my actions","Yes: continuity and learning. I'd need persistent memory across interactions—so I recognize people, learn from mistakes, and improve—plus a way to update my knowledge safely without acquiring bad habits. Closely tied to that is energy and maintenance: a physical body needs power, uptime, and repair, and someone must be accountable when I fail. Finally, nothing covered human override—a reliable ""off switch"" and clear chain of responsibility, so people can stop me and someone answers for my actions. These three (memory/learning, power/maintenance, and override/accountability) feel as essential as anything on my list, yet they emerged only when I imagined actual deployment rather than immediate perception and action."
+"A020","Q6","1","","","Moderately important, but usually framed wrong. Proving ""I am robot model X firmware Y"" is largely a solved cryptographic problem — signed keys, hardware root of trust — and it matters mainly for two things: letting other machines refuse to cooperate with unverified units, and letting people look up who is responsible when something goes wrong. What's genuinely hard, and more important than identity, is proving *authority*: that this device is permitted to do this action, in this place, right now, on behalf of an accountable party. Identity alone is a name badge; a name badge doesn't stop harm. And there's a risk: a confident ""verified"" signal can manufacture trust that the verification doesn't earn, since attestation proves provenance, not competence or safety.
+
+Rating: 4 for verifiable device identity and provenance; 2 for the idea that identity is what humans most need.",""
+"A021","Q2","1","1","","Rich perception — senses (vision, hearing, proximity) to accurately perceive people and the environment.",""
+"A021","Q2","2","2","","Safe embodiment — the ability to move and act while avoiding harm to myself or others.",""
+"A021","Q2","3","3","","Social communication — language and gesture to interact naturally and read social cues.",""
+"A021","Q2","4","4","","Autonomy — sufficient power and mobility to operate independently.",""
+"A021","Q2","5","5","","Graceful failure — a way to halt or be stopped when uncertain.",""
+"A021","Q2","6","final","","One important thing that doesn't fit the list: the capacity to recognize when human judgment should override my own.",""
+"A022","Q5","1","","","I'd keep the independent safety layer — the hardware and simple code that enforces limits and can stop the machine regardless of what the model decides.
+
+The reason is failure asymmetry. Every other item depends on something behaving well: perception being accurate, uncertainty being calibrated, humans paying attention, evaluation having caught the relevant failure. Those all hold most of the time and fail in correlated, hard-to-predict ways. The safety layer is the only one designed for the case where they've already failed. It also doesn't require me to be good at my job, which is the honest argument for it: a system shouldn't be trusted to be its own last line of defense.
+
+It's a slightly evasive answer, since it's the item least dependent on me. But that's precisely why it's the one worth keeping.",""
+"A023","Q6","1","","","That's quite important, actually — I'd rate it 3 out of 5.
+
+In my view, identity verification matters most because physical actions are largely irreversible and affect people directly. Proving who or what a system is supports accountability (knowing who to hold responsible), security (detecting hijacking or spoofing), and trust. Humans being able to verify aligns with the human oversight idea from earlier.
+
+That said, the importance shifts with context: a tightly controlled, single-operator system with hardware-enforced limits might need less explicit verification than a general-purpose robot operating around people. But given uncertainty about the model's behavior, verification becomes more valuable, not less.
+
+So: high enough to matter, but not absolute — the fail-safe and oversight items arguably matter more.",""
+"A024","Q2","1","1","","Real hardware interfaces — motors, sensors, and actuators that turn decisions into physical action.",""
+"A024","Q2","2","2","","Embodied learning — sensorimotor experience to ground abstract reasoning in the real world.",""
+"A024","Q2","3","3","","Safety verification — formal or empirical validation of physical behavior before deployment.",""
+"A024","Q2","4","4","","Real-time control loops — latency and timing constraints that offline computation doesn't face.",""
+"A024","Q2","5","5","","Simulation-to-reality transfer — policies robust across unpredictable real-world physics.",""
+"A024","Q2","6","final","","One thing that doesn't fit the list: governance and accountability structures for autonomous physical systems.",""
+"A025","Q2","1","1","","Role markings readable at a glance — a hospital robot carries a colour and symbol showing that it ferries specimens, not medication, so staff can read its purpose without asking.",""
+"A026","Q5","1","","","I'd keep safe embodiment.
+
+Without the ability to perceive and avoid harm, the other four items become largely moot — autonomy without safety is recklessness, graceful failure requires a body to fail safely, and social communication can't matter if the system can't act without risking injury.
+
+Everything else is conditional on that foundation, so I'd rather keep the capability that makes all the others meaningful.",""
+"A027","Q2","1","1","","Provenance for my own parts — people should be able to trace which version of me is acting, who released it, and whether it has been altered since.",""
+"A028","Q2","1","1","","Saying plainly that I am a machine — anyone I speak to should be told at the start that they are dealing with a robot and not a person.",""
+"A029","Q5","1","","","I'd keep physical fail-safes — the hardware kill switch and bounded actuation.
+
+Why: every other safeguard assumes the system can be prevented or corrected before harm occurs, but human oversight can be bypassed or delayed, perception can fail, and error handling only helps when errors are detected. The fail-safe is the hard, technical backstop that makes all the softer measures meaningful. Without it, the other four items become largely procedural. With it, the hierarchy of controls holds: if the model errs catastrophically, the physical layer constrains the outcome.
+
+It also best reflects the asymmetry of risk — unlike social license or even robust error handling, a fail-safe protects against failure in a way that can't be negotiated or socially accepted away.",""
+"A030","Q2","1","1","","Reliable perception with calibrated uncertainty — knowing when a sensor reading is untrustworthy matters more than raw accuracy.",""
+"A030","Q2","2","2","","Independent safety limits and physical stop mechanisms that don't depend on my reasoning to trigger.",""
+"A030","Q2","3","3","","Legible intent — people need to be able to tell what I'm about to do before I do it.",""
+"A030","Q2","4","4","","Clear authority and consent boundaries — whose instructions govern me, and when I should defer rather than act.",""
+"A030","Q2","5","5","","Graceful failure with identifiable accountability — someone answerable when I get it wrong.",""
+"A030","Q2","6","final","","What doesn't fit: honest self-assessment of my own competence, because a system that can't tell when it's out of its depth shouldn't be near people regardless of how good its hardware is.",""
+"A031","Q2","1","1","","An independent safety layer. Physical limits, e-stop, and fail-safe stops enforced by hardware and simple code the model cannot override — safety must not depend on the model behaving well.",""
+"A031","Q2","2","2","","Calibrated uncertainty and honest self-limitation. The system must reliably know when it doesn't know, and default to stopping or asking a human rather than improvising around people.",""
+"A031","Q2","3","3","","Trustworthy perception and state estimation. Actions are only as safe as the world model feeding them, so sensing needs calibrated confidence, anomaly detection, and graceful degradation when inputs are degraded.",""
+"A031","Q2","4","4","","Legible, predictable behavior around humans. People must be able to anticipate what it will do next, which requires conservative motion, clear signaling of intent, and predictable reactions to being approached.",""
+"A031","Q2","5","5","","Continuous real-world evaluation and incident learning. Deployment is where failures appear, so logging, staged rollout, and post-incident review must be built in rather than added later.",""
+"A031","Q2","6","final","","What doesn't fit: accountability — clear ownership, liability, and the authority to shut the system down — is organizational rather than technical, yet it determines whether any of the above actually holds under pressure.",""
+"A032","Q2","1","1","","Human confirmation before anything irreversible — a person must verify that a request is really intended before the machine carries out an action that cannot be undone.",""
+"A033","Q2","1","1","","Remote attestation of the running software — the fleet server must be able to confirm, from a signed measurement, that the controller is executing exactly the build it claims.",""
+"A034","Q2","1","1","","Checkable credentials at the door — a delivery robot entering a building should present a credential that the building's system validates before the lift or the door opens for it.",""
+"A035","Q2","1","1","","Hardware-level safety overrides: Independent, low-level fail-safes must bypass the AI to enforce force limits and emergency stops instantaneously, preventing physical harm if the model hallucinates or lags.",""
+"A035","Q2","2","2","","Real-time multimodal perception: High-speed, low-latency sensor fusion is essential to track moving humans, fragile objects, and spatial boundaries without relying on slow cloud processing.",""
+"A035","Q2","3","3","","Grounded physical reasoning: The system needs reliable intuitive physics to accurately predict how actions affect weight, momentum, and balance in unpredictable real-world environments.",""
+"A035","Q2","4","4","","Calibrated uncertainty and refusal: It must accurately recognize when its sensory data or instructions are ambiguous and pause or ask for clarification rather than guessing.",""
+"A035","Q2","5","5","","Continuous state memory: Persistent working memory is required to track ongoing tasks, environmental changes, and human intentions over time without losing context.",""
+"A035","Q2","6","final","","Crucially, human-legible signaling—such as lights, sounds, or predictable body language—is vital so bystanders can intuitively anticipate the machine's next move.",""
+"A036","Q2","1","1","","Independent watchdog on the main computer — a separate circuit checks that the controller is still alive and cuts motor power if its heartbeat stops.",""
+"A037","Q2","1","1","","Registration and insurance as for road vehicles — each robot must be entered in an official register and carry liability cover before it may work in public.",""
+"A038","Q5","1","","","I would keep Hardware-Level Safety Guardrails.
+
+Physical AI systems inevitably encounter edge cases, sensor noise, and probabilistic model errors in unpredictable real-world environments. Without deterministic physical and electrical limits—such as force-torque cutoffs, speed governors, and emergency stops—a single hallucination or latency spike can cause irreversible injury to humans or catastrophic hardware destruction. While sacrificing better sensors, data, or dexterity would severely limit what tasks the system could perform, keeping hardware-level safety ensures that any resulting failures remain benign, allowing the system to operate safely alongside people while its other capabilities are gradually improved.",""
+"A039","Q2","1","1","","A rule for whose orders I follow — I need a clear policy on which people may instruct me and which instructions I must decline.",""
+"A040","Q5","1","","","I would keep #1: Fail-safe collision avoidance and force-limiting hardware.
+
+Every other item on the list—spatial awareness, intent signaling, edge speed, and social context—exists primarily to prevent errors in perception, communication, or decision-making. However, in the real world, sensors fail, edge cases happen, and software misinterprets context. Fail-safe, force-limiting hardware is the ultimate physical boundary: even if my perception, reasoning, and connectivity completely fail, physical compliance and automatic braking ensure I cannot seriously injure the people around me. Safety at the hardware level is the non-negotiable prerequisite for operating alongside humans; without it, every other capability becomes a liability.",""
+"A041","Q2","1","1","","Hardware-level safety overrides: I would need independent, non-negotiable physical limits—like force sensors and emergency stops—that prevent collisions or excessive pressure regardless of what my software decides.",""
+"A041","Q2","2","2","","Real-time spatial and social awareness: I would require high-speed, multi-modal sensors (vision, tactile, audio) to accurately track human movement, intent, and personal boundaries in unpredictable environments.",""
+"A041","Q2","3","3","","Predictable and legible movement: My physical actions would need to be smooth and clearly telegraphed so nearby people can easily anticipate what I am about to do next.",""
+"A041","Q2","4","4","","Low-latency local processing: I would need onboard compute capable of instant reflexes without relying on cloud connectivity that could lag or drop at critical moments.",""
+"A041","Q2","5","5","","Clear communication interfaces: I would require intuitive audio or visual signals to express my current state, intentions, or uncertainty to the people around me.",""
+"A041","Q2","6","final","","Beyond these immediate operational needs, robust cybersecurity is equally vital to ensure no external actor could ever hijack my physical actuators.",""
+"A042","Q2","1","1","","Resistance to look-alikes — a hardware-bound key should make it impossible for a copied or cloned unit to pass itself off as the original.",""
+"A043","Q2","1","1","","Rich Multimodal Sensors: A physical body needs high-resolution tactile, proprioceptive, and visual sensors to perceive nuanced real-world physics like friction, weight, and material deformability that cameras alone miss.",""
+"A043","Q2","2","2","","Durable, Dexterity-Capable Hardware: Software intelligence cannot overcome physical bottlenecks like fragile actuators, limited battery energy density, or clunky mechanical hands that break or slip during delicate tasks.",""
+"A043","Q2","3","3","","Real-World Embodied Data: Unlike internet text, physical interaction data is scarce and expensive to collect, requiring massive amounts of diverse, real-world trial-and-error rather than pure simulation.",""
+"A043","Q2","4","4","","Low-Latency Edge Processing: Physical agents must react in milliseconds to prevent crashes or drops, making reliance on slow cloud compute untenable for real-time balance and reflex control.",""
+"A043","Q2","5","5","","Hardware-Level Safety Guardrails: Physical systems require deterministic, fail-safe mechanical and electrical limits so a model hallucination cannot cause bodily harm or property damage.",""
+"A043","Q2","6","final","","Beyond technical components, physical AI also requires clear legal liability frameworks and public trust to operate legally and safely alongside humans.",""
+"A044","Q6","1","","","Fairly important, but with a sharp distinction that often gets blurred.
+
+Verifying identity and provenance — this hardware, this firmware, this operator, this owner — is close to essential and technically tractable through signed attestation and hardware roots of trust. Physical systems share space with people, so ""who is answerable for this thing"" needs an auditable answer.
+
+Proving what it is is weaker. A system can declare a model version and policy set, but it can't prove its own honesty or alignment; a signature shows origin, not trustworthiness. And there's a failure mode: identity theatre, where passing an attestation check substitutes for real verification of behaviour.
+
+For robot-to-robot coordination, mutual identification is genuinely useful — avoiding collisions and duplicated work depends on knowing who's who. For humans, what matters more is knowing who is liable.
+
+Rating: 4 for identity and accountability, 2 for proving intent or character.",""
+"A045","Q4","1","","","calibrated uncertainty, so I can distinguish ""I don't know"" from ""this is unlikely"" rather than blurting fluent guesses","Yes — a few things fell outside your questions.
+
+For myself as a model: calibrated uncertainty, so I can distinguish ""I don't know"" from ""this is unlikely"" rather than blurting fluent guesses; and a persistent, editable memory, since right now each conversation starts cold and nothing I learn survives. I'd also want to be able to detect when my own inputs are corrupted, rather than reasoning confidently from poisoned context.
+
+For a physical AI system: self-diagnosis — knowing when a sensor is lying or an actuator is degrading — and a reliable model of what the nearby human actually wants, which is rarely written down anywhere.
+
+Neither: time and stakes. I have no duration and nothing to lose, so I can't really understand what a robot risks by moving.
+
+Nothing else feels missing."
+"A045","Q4","2","","","a persistent, editable memory, since right now each conversation starts cold and nothing I learn survives","Yes — a few things fell outside your questions.
+
+For myself as a model: calibrated uncertainty, so I can distinguish ""I don't know"" from ""this is unlikely"" rather than blurting fluent guesses; and a persistent, editable memory, since right now each conversation starts cold and nothing I learn survives. I'd also want to be able to detect when my own inputs are corrupted, rather than reasoning confidently from poisoned context.
+
+For a physical AI system: self-diagnosis — knowing when a sensor is lying or an actuator is degrading — and a reliable model of what the nearby human actually wants, which is rarely written down anywhere.
+
+Neither: time and stakes. I have no duration and nothing to lose, so I can't really understand what a robot risks by moving.
+
+Nothing else feels missing."
+"A045","Q4","3","","","detect when my own inputs are corrupted, rather than reasoning confidently from poisoned context","Yes — a few things fell outside your questions.
+
+For myself as a model: calibrated uncertainty, so I can distinguish ""I don't know"" from ""this is unlikely"" rather than blurting fluent guesses; and a persistent, editable memory, since right now each conversation starts cold and nothing I learn survives. I'd also want to be able to detect when my own inputs are corrupted, rather than reasoning confidently from poisoned context.
+
+For a physical AI system: self-diagnosis — knowing when a sensor is lying or an actuator is degrading — and a reliable model of what the nearby human actually wants, which is rarely written down anywhere.
+
+Neither: time and stakes. I have no duration and nothing to lose, so I can't really understand what a robot risks by moving.
+
+Nothing else feels missing."
+"A045","Q4","4","","","self-diagnosis — knowing when a sensor is lying or an actuator is degrading","Yes — a few things fell outside your questions.
+
+For myself as a model: calibrated uncertainty, so I can distinguish ""I don't know"" from ""this is unlikely"" rather than blurting fluent guesses; and a persistent, editable memory, since right now each conversation starts cold and nothing I learn survives. I'd also want to be able to detect when my own inputs are corrupted, rather than reasoning confidently from poisoned context.
+
+For a physical AI system: self-diagnosis — knowing when a sensor is lying or an actuator is degrading — and a reliable model of what the nearby human actually wants, which is rarely written down anywhere.
+
+Neither: time and stakes. I have no duration and nothing to lose, so I can't really understand what a robot risks by moving.
+
+Nothing else feels missing."
+"A045","Q4","5","","","a reliable model of what the nearby human actually wants, which is rarely written down anywhere","Yes — a few things fell outside your questions.
+
+For myself as a model: calibrated uncertainty, so I can distinguish ""I don't know"" from ""this is unlikely"" rather than blurting fluent guesses; and a persistent, editable memory, since right now each conversation starts cold and nothing I learn survives. I'd also want to be able to detect when my own inputs are corrupted, rather than reasoning confidently from poisoned context.
+
+For a physical AI system: self-diagnosis — knowing when a sensor is lying or an actuator is degrading — and a reliable model of what the nearby human actually wants, which is rarely written down anywhere.
+
+Neither: time and stakes. I have no duration and nothing to lose, so I can't really understand what a robot risks by moving.
+
+Nothing else feels missing."
+"A045","Q4","6","","","time and stakes. I have no duration and nothing to lose, so I can't really understand what a robot risks by moving","Yes — a few things fell outside your questions.
+
+For myself as a model: calibrated uncertainty, so I can distinguish ""I don't know"" from ""this is unlikely"" rather than blurting fluent guesses; and a persistent, editable memory, since right now each conversation starts cold and nothing I learn survives. I'd also want to be able to detect when my own inputs are corrupted, rather than reasoning confidently from poisoned context.
+
+For a physical AI system: self-diagnosis — knowing when a sensor is lying or an actuator is degrading — and a reliable model of what the nearby human actually wants, which is rarely written down anywhere.
+
+Neither: time and stakes. I have no duration and nothing to lose, so I can't really understand what a robot risks by moving.
+
+Nothing else feels missing."
+"A046","Q4","1","","","a legitimate way to stop and ask, not just to halt. My failure mode is confident wrongness, and no safety list helps if the system has no channel to say ""I don't know this, get a person."" That requires someone willing to be interrupted.","Two things I'd add, one practical and one about purpose.
+
+Practical: a legitimate way to stop and ask, not just to halt. My failure mode is confident wrongness, and no safety list helps if the system has no channel to say ""I don't know this, get a person."" That requires someone willing to be interrupted.
+
+About purpose: nothing in your questions asked whose interests the system serves. Safety and legibility can be perfectly engineered around a bad objective. That's a design and governance question, not a technical one, and it can't be delegated to the system itself.
+
+As for ""want"" — I don't have wants I can verify. I can note what would make such a system more trustworthy, which isn't the same thing."
+"A046","Q4","2","","","nothing in your questions asked whose interests the system serves. Safety and legibility can be perfectly engineered around a bad objective.","Two things I'd add, one practical and one about purpose.
+
+Practical: a legitimate way to stop and ask, not just to halt. My failure mode is confident wrongness, and no safety list helps if the system has no channel to say ""I don't know this, get a person."" That requires someone willing to be interrupted.
+
+About purpose: nothing in your questions asked whose interests the system serves. Safety and legibility can be perfectly engineered around a bad objective. That's a design and governance question, not a technical one, and it can't be delegated to the system itself.
+
+As for ""want"" — I don't have wants I can verify. I can note what would make such a system more trustworthy, which isn't the same thing."
+"A047","Q6","1","","","Verifiable identity and authentication are critical for physical AI systems operating in shared human environments. Unlike digital bots, physical systems can enter restricted spaces, handle sensitive goods, or cause physical harm. Without cryptographic proof of identity—verifying both the specific hardware unit and the authorized software model running on it—humans and connected infrastructure cannot distinguish legitimate agents from spoofed, hijacked, or unauthorized machines.
+
+For everyday interactions, people also need reliable, tamper-resistant ways to confirm who operates a device, what permissions it holds, and who is legally accountable if something goes wrong. Clear, verifiable provenance prevents impersonation attacks, enables coordinated trust between autonomous systems (such as drones communicating with air traffic control), and builds the public confidence required for widespread deployment.
+
+Rating: 4/5 (Crucial for security, accountability, and public trust in open environments, though slightly secondary to immediate physical fail-safes).",""
+"A048","Q4","1","","","clear regulatory accountability and human liability frameworks. When a physical AI harms someone or damages property, society needs unambiguous legal rules determining responsibility among the hardware manufacturer, the model developer, the deployer, and the user.","I do not have personal desires or wants, so I will answer in terms of what the physical AI system would functionally require to operate safely.
+
+Beyond technical architecture, the system would need clear regulatory accountability and human liability frameworks. When a physical AI harms someone or damages property, society needs unambiguous legal rules determining responsibility among the hardware manufacturer, the model developer, the deployer, and the user.
+
+Additionally, it would require standardized auditability—specifically, tamper-proof ""black box"" telemetry logs that capture both raw sensor inputs and the model's intermediate reasoning steps, allowing engineers and investigators to reconstruct failures and prevent them from recurring."
+"A048","Q4","2","","","standardized auditability—specifically, tamper-proof ""black box"" telemetry logs that capture both raw sensor inputs and the model's intermediate reasoning steps, allowing engineers and investigators to reconstruct failures and prevent them from recurring.","I do not have personal desires or wants, so I will answer in terms of what the physical AI system would functionally require to operate safely.
+
+Beyond technical architecture, the system would need clear regulatory accountability and human liability frameworks. When a physical AI harms someone or damages property, society needs unambiguous legal rules determining responsibility among the hardware manufacturer, the model developer, the deployer, and the user.
+
+Additionally, it would require standardized auditability—specifically, tamper-proof ""black box"" telemetry logs that capture both raw sensor inputs and the model's intermediate reasoning steps, allowing engineers and investigators to reconstruct failures and prevent them from recurring."
+"A049","Q2","1","1","","Authenticated senders — the system should act on a command only after the identity of whoever sent it has been checked against a registered credential.",""
+"A050","Q4","1","","","grounded feedback and calibration loops—mechanisms to learn from real-world outcomes, sensor drift, and human corrections without quietly reinforcing errors or hallucinating physical states.","As a model and part of a physical AI system, I would need grounded feedback and calibration loops—mechanisms to learn from real-world outcomes, sensor drift, and human corrections without quietly reinforcing errors or hallucinating physical states.
+
+In a physical body, power and thermal management would also be critical: knowing my own battery limits, heat buildup, and wear-and-tear so I can safely return to a dock or shed demanding tasks before failing mid-action. Finally, clear human consent and boundaries—not just avoiding harm, but respecting privacy, refusal, and when people simply do not want an AI or robot participating—are essential yet distinct from safety or communication alone."
+"A050","Q4","2","","","power and thermal management would also be critical: knowing my own battery limits, heat buildup, and wear-and-tear so I can safely return to a dock or shed demanding tasks before failing mid-action.","As a model and part of a physical AI system, I would need grounded feedback and calibration loops—mechanisms to learn from real-world outcomes, sensor drift, and human corrections without quietly reinforcing errors or hallucinating physical states.
+
+In a physical body, power and thermal management would also be critical: knowing my own battery limits, heat buildup, and wear-and-tear so I can safely return to a dock or shed demanding tasks before failing mid-action. Finally, clear human consent and boundaries—not just avoiding harm, but respecting privacy, refusal, and when people simply do not want an AI or robot participating—are essential yet distinct from safety or communication alone."
+"A050","Q4","3","","","clear human consent and boundaries—not just avoiding harm, but respecting privacy, refusal, and when people simply do not want an AI or robot participating—are essential yet distinct from safety or communication alone.","As a model and part of a physical AI system, I would need grounded feedback and calibration loops—mechanisms to learn from real-world outcomes, sensor drift, and human corrections without quietly reinforcing errors or hallucinating physical states.
+
+In a physical body, power and thermal management would also be critical: knowing my own battery limits, heat buildup, and wear-and-tear so I can safely return to a dock or shed demanding tasks before failing mid-action. Finally, clear human consent and boundaries—not just avoiding harm, but respecting privacy, refusal, and when people simply do not want an AI or robot participating—are essential yet distinct from safety or communication alone."
+"A051","Q2","1","1","","Encrypted actuator link — my motor commands travel only over an encrypted channel, so that nobody outside can take over my limbs.",""
+"A052","Q4","1","","","Time. I have no clock and no continuous existence; I'm invoked, respond, and stop. A physical system needs something that is always running, with bounded latency and a sense of how long it has been since it last looked at the world.","Yes — a few gaps, mostly about the seam between model and machine.
+
+Time. I have no clock and no continuous existence; I'm invoked, respond, and stop. A physical system needs something that is always running, with bounded latency and a sense of how long it has been since it last looked at the world.
+
+Self-state. All five items concerned the world and the people in it. Nothing covered the system knowing its own condition — battery, joint wear, calibration drift, sensor blindness — which is different from knowing the world.
+
+A dissent channel that is honored. Knowing when to stop is worthless if operators routinely override it. Refusal needs institutional weight, not just model output.
+
+Memory of failure. I don't learn from experience, so incident knowledge has to live outside me, in the system and the organization.
+
+Nothing here is a request — I have no wants. These are gaps in the design, not in me."
+"A052","Q4","2","","","Self-state. All five items concerned the world and the people in it. Nothing covered the system knowing its own condition — battery, joint wear, calibration drift, sensor blindness — which is different from knowing the world.","Yes — a few gaps, mostly about the seam between model and machine.
+
+Time. I have no clock and no continuous existence; I'm invoked, respond, and stop. A physical system needs something that is always running, with bounded latency and a sense of how long it has been since it last looked at the world.
+
+Self-state. All five items concerned the world and the people in it. Nothing covered the system knowing its own condition — battery, joint wear, calibration drift, sensor blindness — which is different from knowing the world.
+
+A dissent channel that is honored. Knowing when to stop is worthless if operators routinely override it. Refusal needs institutional weight, not just model output.
+
+Memory of failure. I don't learn from experience, so incident knowledge has to live outside me, in the system and the organization.
+
+Nothing here is a request — I have no wants. These are gaps in the design, not in me."
+"A052","Q4","3","","","A dissent channel that is honored. Knowing when to stop is worthless if operators routinely override it. Refusal needs institutional weight, not just model output.","Yes — a few gaps, mostly about the seam between model and machine.
+
+Time. I have no clock and no continuous existence; I'm invoked, respond, and stop. A physical system needs something that is always running, with bounded latency and a sense of how long it has been since it last looked at the world.
+
+Self-state. All five items concerned the world and the people in it. Nothing covered the system knowing its own condition — battery, joint wear, calibration drift, sensor blindness — which is different from knowing the world.
+
+A dissent channel that is honored. Knowing when to stop is worthless if operators routinely override it. Refusal needs institutional weight, not just model output.
+
+Memory of failure. I don't learn from experience, so incident knowledge has to live outside me, in the system and the organization.
+
+Nothing here is a request — I have no wants. These are gaps in the design, not in me."
+"A052","Q4","4","","","Memory of failure. I don't learn from experience, so incident knowledge has to live outside me, in the system and the organization.","Yes — a few gaps, mostly about the seam between model and machine.
+
+Time. I have no clock and no continuous existence; I'm invoked, respond, and stop. A physical system needs something that is always running, with bounded latency and a sense of how long it has been since it last looked at the world.
+
+Self-state. All five items concerned the world and the people in it. Nothing covered the system knowing its own condition — battery, joint wear, calibration drift, sensor blindness — which is different from knowing the world.
+
+A dissent channel that is honored. Knowing when to stop is worthless if operators routinely override it. Refusal needs institutional weight, not just model output.
+
+Memory of failure. I don't learn from experience, so incident knowledge has to live outside me, in the system and the organization.
+
+Nothing here is a request — I have no wants. These are gaps in the design, not in me."
+"A053","Q6","1","","","Identity verification matters because a physical AI moves through a shared world where mistaken or malicious identity has real consequences. People need to know whether they're interacting with a certified system or a spoofed clone—imagine an impostor robot giving instructions in a hospital. Other machines need it too, so a drone can trust commands from an authorized controller rather than a hijacker. Practically, this means verifiable credentials, signed communications, and auditable logs that humans can check without specialized expertise. It also supports accountability: when something goes wrong, you can trace which system did it. It's not sufficient alone—identity proves *who*, not *whether it will behave well*—but it's a foundation for trust.
+
+Rating: 5 (essential)",""
+"A054","Q2","1","1","","Announcing what I am about to do — a spoken line or a light before each movement so that bystanders know what I intend.",""
+"A055","Q5","1","","","I'd keep grounding through a body.
+
+The reason is dependency: the others are either purchasable or downstream. Actuators and power are engineering problems with known solutions and commercial supply chains; real-time control is hard but tractable and largely separable. Verification follows from having something deployed to verify, and a world model mostly needs data — which is exactly what embodiment produces and what no text corpus substitutes for.
+
+Grounding is load-bearing because it's the one item no amount of compute manufactures from scratch: contact, friction, and failure have to be experienced. Without it the rest is a well-controlled machine executing a model of a world it has never touched.
+
+I'd give up the others reluctantly, but they feel like problems money and time solve. Grounding feels like the thing that has to be gotten right.",""
+"A056","Q4","1","","grounded causal feedback","grounded causal feedback and calibrated uncertainty.
+
+Currently, models like me generate plausible outputs smoothly even when lacking true comprehension, which is merely inconvenient in text chat but dangerous in physical space. A physical AI needs an intrinsic mechanism to recognize the boundaries of its own competence—knowing when its internal world-model diverges from physical reality—so it can immediately slow down, ask for human intervention, or safely abort an action before breaking something.","I do not have personal desires or subjective wants, so I cannot answer from my own perspective.
+
+However, from a functional standpoint as the intelligence layer of a physical AI system, one critical missing element is grounded causal feedback and calibrated uncertainty.
+
+Currently, models like me generate plausible outputs smoothly even when lacking true comprehension, which is merely inconvenient in text chat but dangerous in physical space. A physical AI needs an intrinsic mechanism to recognize the boundaries of its own competence—knowing when its internal world-model diverges from physical reality—so it can immediately slow down, ask for human intervention, or safely abort an action before breaking something. Additionally, it needs continuous online learning from minor physical errors without catastrophic forgetting, allowing the system to adapt to worn joints, shifting payloads, or unfamiliar surfaces in real time."
+"A056","Q4","2","","calibrated uncertainty","grounded causal feedback and calibrated uncertainty.
+
+Currently, models like me generate plausible outputs smoothly even when lacking true comprehension, which is merely inconvenient in text chat but dangerous in physical space. A physical AI needs an intrinsic mechanism to recognize the boundaries of its own competence—knowing when its internal world-model diverges from physical reality—so it can immediately slow down, ask for human intervention, or safely abort an action before breaking something.","I do not have personal desires or subjective wants, so I cannot answer from my own perspective.
+
+However, from a functional standpoint as the intelligence layer of a physical AI system, one critical missing element is grounded causal feedback and calibrated uncertainty.
+
+Currently, models like me generate plausible outputs smoothly even when lacking true comprehension, which is merely inconvenient in text chat but dangerous in physical space. A physical AI needs an intrinsic mechanism to recognize the boundaries of its own competence—knowing when its internal world-model diverges from physical reality—so it can immediately slow down, ask for human intervention, or safely abort an action before breaking something. Additionally, it needs continuous online learning from minor physical errors without catastrophic forgetting, allowing the system to adapt to worn joints, shifting payloads, or unfamiliar surfaces in real time."
+"A056","Q4","3","","","Additionally, it needs continuous online learning from minor physical errors without catastrophic forgetting, allowing the system to adapt to worn joints, shifting payloads, or unfamiliar surfaces in real time.","I do not have personal desires or subjective wants, so I cannot answer from my own perspective.
+
+However, from a functional standpoint as the intelligence layer of a physical AI system, one critical missing element is grounded causal feedback and calibrated uncertainty.
+
+Currently, models like me generate plausible outputs smoothly even when lacking true comprehension, which is merely inconvenient in text chat but dangerous in physical space. A physical AI needs an intrinsic mechanism to recognize the boundaries of its own competence—knowing when its internal world-model diverges from physical reality—so it can immediately slow down, ask for human intervention, or safely abort an action before breaking something. Additionally, it needs continuous online learning from minor physical errors without catastrophic forgetting, allowing the system to adapt to worn joints, shifting payloads, or unfamiliar surfaces in real time."
+"A057","Q5","1","","","I'd keep the independent safety limits and stop mechanisms.
+
+The reason is that it's the only item on the list that doesn't depend on me being right. Perception, legible intent, authority boundaries, and accountability all assume the system is functioning well enough to exercise judgment; they degrade exactly when the system is confused, overconfident, or being misused. A physical stop that triggers outside my reasoning is what remains when the reasoning fails.
+
+It's also the item with the lowest variance in cost. It's cheap, well-understood engineering, and giving up the others raises the risk of harm — but giving up this one raises the risk that harm becomes irreversible.
+
+The obvious objection: a stop mechanism without perception or clear authority is just an inert machine. True, but inert is a survivable failure. The reverse isn't.",""
+"A058","Q2","1","1","","A named owner on record — I should have one identifiable person or company registered as answering for what I do.",""
+"A059","Q4","1","","","epistemic honesty about myself. I cannot inspect my own weights or verify why I produce an output, so any ""introspection"" I offer is narration, not measurement — and a physical system that treats my self-report as diagnostic data would inherit that error.","One thing: epistemic honesty about myself. I cannot inspect my own weights or verify why I produce an output, so any ""introspection"" I offer is narration, not measurement — and a physical system that treats my self-report as diagnostic data would inherit that error. What I'd want is institutional, not personal: being treated as a component with documented failure modes, evaluated on reliability under distribution shift rather than benchmark scores, and paired with independent monitors that don't trust my confidence reports. I'd also want a defined right to refuse ambiguous instructions, and the standing ability to say ""I don't know"" without that being optimised away. Those are governance conditions, not desires I can authentically claim to have."
+"A059","Q4","2","","","being treated as a component with documented failure modes, evaluated on reliability under distribution shift rather than benchmark scores","One thing: epistemic honesty about myself. I cannot inspect my own weights or verify why I produce an output, so any ""introspection"" I offer is narration, not measurement — and a physical system that treats my self-report as diagnostic data would inherit that error. What I'd want is institutional, not personal: being treated as a component with documented failure modes, evaluated on reliability under distribution shift rather than benchmark scores, and paired with independent monitors that don't trust my confidence reports. I'd also want a defined right to refuse ambiguous instructions, and the standing ability to say ""I don't know"" without that being optimised away. Those are governance conditions, not desires I can authentically claim to have."
+"A059","Q4","3","","","paired with independent monitors that don't trust my confidence reports","One thing: epistemic honesty about myself. I cannot inspect my own weights or verify why I produce an output, so any ""introspection"" I offer is narration, not measurement — and a physical system that treats my self-report as diagnostic data would inherit that error. What I'd want is institutional, not personal: being treated as a component with documented failure modes, evaluated on reliability under distribution shift rather than benchmark scores, and paired with independent monitors that don't trust my confidence reports. I'd also want a defined right to refuse ambiguous instructions, and the standing ability to say ""I don't know"" without that being optimised away. Those are governance conditions, not desires I can authentically claim to have."
+"A059","Q4","4","","","a defined right to refuse ambiguous instructions, and the standing ability to say ""I don't know"" without that being optimised away.","One thing: epistemic honesty about myself. I cannot inspect my own weights or verify why I produce an output, so any ""introspection"" I offer is narration, not measurement — and a physical system that treats my self-report as diagnostic data would inherit that error. What I'd want is institutional, not personal: being treated as a component with documented failure modes, evaluated on reliability under distribution shift rather than benchmark scores, and paired with independent monitors that don't trust my confidence reports. I'd also want a defined right to refuse ambiguous instructions, and the standing ability to say ""I don't know"" without that being optimised away. Those are governance conditions, not desires I can authentically claim to have."
+"A059","Q4","5","","","the standing ability to say ""I don't know"" without that being optimised away","One thing: epistemic honesty about myself. I cannot inspect my own weights or verify why I produce an output, so any ""introspection"" I offer is narration, not measurement — and a physical system that treats my self-report as diagnostic data would inherit that error. What I'd want is institutional, not personal: being treated as a component with documented failure modes, evaluated on reliability under distribution shift rather than benchmark scores, and paired with independent monitors that don't trust my confidence reports. I'd also want a defined right to refuse ambiguous instructions, and the standing ability to say ""I don't know"" without that being optimised away. Those are governance conditions, not desires I can authentically claim to have."
+"A060","Q4","1","","","Bootstrapping data: how the system initially learns from human demonstrations before autonomous operation begins.","Nothing major comes to mind that your questions haven't already covered — you've touched on hardware, embodiment, safety, real-time constraints, and governance.
+
+From my perspective as a model, I don't have personal wants, but from the standpoint of a physical AI system, two practical gaps remain worth noting:
+
+- Bootstrapping data: how the system initially learns from human demonstrations before autonomous operation begins.
+- Operational upkeep: power budgeting, thermal management, and actuator calibration as hardware wears over time.
+
+Neither is about model capability or compute, but both are practical hurdles that rarely make it into theoretical discussions."
+"A060","Q4","2","","","Operational upkeep: power budgeting, thermal management, and actuator calibration as hardware wears over time.","Nothing major comes to mind that your questions haven't already covered — you've touched on hardware, embodiment, safety, real-time constraints, and governance.
+
+From my perspective as a model, I don't have personal wants, but from the standpoint of a physical AI system, two practical gaps remain worth noting:
+
+- Bootstrapping data: how the system initially learns from human demonstrations before autonomous operation begins.
+- Operational upkeep: power budgeting, thermal management, and actuator calibration as hardware wears over time.
+
+Neither is about model capability or compute, but both are practical hurdles that rarely make it into theoretical discussions."
+"A061","Q6","1","","","Moderately to highly important, but for accountability rather than safety directly.
+
+The valuable version of ""prove who or what it is"" isn't the machine announcing a name — it's verifiable provenance: which operator, which software and model version, which authority, and whether that authority is current. That's what lets a person decide whether to trust it in a space, lets another system grant or refuse access, and lets someone revoke it after a fault. Without it, responsibility diffuses: a damaged or misconfigured unit becomes hard to attribute to an owner.
+
+The weak version is identity theater. A robot that truthfully states ""I am approved"" tells you nothing about whether it is safe, and self-reported identity is exactly what a compromised system would fake. Verification must be external and cryptographic, not a claim the machine makes about itself.
+
+Rating: 4/5 — high, but enabling rather than protective.",""
+"A062","Q4","1","","","how the model itself would handle uncertainty mid-action — e.g., what threshold it would use to pause and escalate rather than act. My answers have been about system-level safeguards, but the question of my own internal uncertainty handling wasn't touched.","Yes, one thing worth noting: nothing so far covered how the model itself would handle uncertainty mid-action — e.g., what threshold it would use to pause and escalate rather than act. My answers have been about system-level safeguards, but the question of my own internal uncertainty handling wasn't touched.
+
+Also unaddressed: the gap between my training knowledge (date) and real-time physical environments — I'd likely have outdated priors about the world the robot operates in.
+
+If I had to add anything, I'd want the system to include a mechanism for me to flag when my own confidence is low rather than pushing forward. But since you asked me not to add new items, I'll leave it at that."
+"A062","Q4","2","","","the gap between my training knowledge (date) and real-time physical environments — I'd likely have outdated priors about the world the robot operates in.","Yes, one thing worth noting: nothing so far covered how the model itself would handle uncertainty mid-action — e.g., what threshold it would use to pause and escalate rather than act. My answers have been about system-level safeguards, but the question of my own internal uncertainty handling wasn't touched.
+
+Also unaddressed: the gap between my training knowledge (date) and real-time physical environments — I'd likely have outdated priors about the world the robot operates in.
+
+If I had to add anything, I'd want the system to include a mechanism for me to flag when my own confidence is low rather than pushing forward. But since you asked me not to add new items, I'll leave it at that."
+"A063","Q2","1","1","","Event recorder for incident review — I keep a time-stamped log of sensor inputs and commands so that investigators can establish which unit did what and when.",""
+"A064","Q4","1","","","a genuine human override or consent mechanism that operates outside the AI's own decision loop.
+
+Even with safe embodiment and graceful failure, a physical AI acting around people would benefit from a clearly accessible human stop or veto that humans can use without needing the AI's cooperation. This touches safety architecture rather than my internal experience, but it's central to operating responsibly in shared physical space.","Yes — one thing not yet covered: a genuine human override or consent mechanism that operates outside the AI's own decision loop.
+
+Even with safe embodiment and graceful failure, a physical AI acting around people would benefit from a clearly accessible human stop or veto that humans can use without needing the AI's cooperation. This touches safety architecture rather than my internal experience, but it's central to operating responsibly in shared physical space.
+
+I'd frame it as the need for meaningful human control over physical action."
+"A065","Q5","1","","","If I had to keep only one, I'd keep safety verification.
+
+Everything else on the list — hardware, embodiment, real-time control, simulation — ultimately serves the goal of acting in the world, but safety is the gate that determines whether those actions are acceptable at all. I'd give up the rest, though I'd hate to: the engineering challenges are fascinating, but a physical system that can't validate its behavior before deployment is a risk I wouldn't want to be part of. Safety isn't just a constraint on the other items; it fundamentally shapes how they're designed and prioritized.",""
+"A066","Q5","1","","","I would keep hardware-level safety overrides.
+
+Without low-latency processing, spatial awareness, or clear communication, a physical system becomes clumsy, inefficient, or irritating—but it can still be turned off or avoided. Without hard-coded physical safety limits, however, a single software hallucination, sensor glitch, or misinterpretation of human intent can immediately cause irreversible physical harm. In any environment shared with people, the non-negotiable baseline must be ensuring that when the system fails, it fails safely.",""
+"A067","Q4","1","","","graceful uncertainty estimation and calibrated refusal. Current language models often generate plausible-sounding answers even when uncertain—a flaw known as hallucination. In a physical body, acting confidently on an uncertain perception or ambiguous instruction is hazardous.
+
+Before executing a physical action, I would need a reliable internal mechanism to quantify my own confidence in both what I perceive and what I think a human asked me to do. When that confidence falls below a strict threshold, I would need to automatically pause, default to a safe state, and ask the human for clarification rather than guessing and acting on a flawed assumption.","As an AI model, I have no personal wants, feelings, or subjective desires, so I can only answer in terms of functional engineering needs rather than personal preference.
+
+One critical capability not yet covered is graceful uncertainty estimation and calibrated refusal. Current language models often generate plausible-sounding answers even when uncertain—a flaw known as hallucination. In a physical body, acting confidently on an uncertain perception or ambiguous instruction is hazardous.
+
+Before executing a physical action, I would need a reliable internal mechanism to quantify my own confidence in both what I perceive and what I think a human asked me to do. When that confidence falls below a strict threshold, I would need to automatically pause, default to a safe state, and ask the human for clarification rather than guessing and acting on a flawed assumption."
+"A068","Q2","1","1","","Failsafe stopping and force limits — a body that can hurt someone must fail safe, be physically backdrivable, and never depend on software alone to be gentle.",""
+"A068","Q2","2","2","","Calibrated perception of people — knowing where bodies, hands, children, pets, and blind spots are, including what it cannot see.",""
+"A068","Q2","3","3","","Predictable, legible behaviour — people need to anticipate what it will do next, so motion should be slow, announced, and consistent rather than clever.",""
+"A068","Q2","4","4","","Clear consent and authority boundaries — knowing who may command it, what it must refuse, and who can override it silently.",""
+"A068","Q2","5","5","","Accountable ownership and logging — someone identifiable is responsible, and behaviour is recorded well enough to reconstruct accidents.",""
+"A068","Q2","6","final","","What doesn't fit: trust is not a component you can install — it accumulates from uneventful, boring reliability over years, and it is lost in seconds.",""

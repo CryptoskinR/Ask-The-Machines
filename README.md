@@ -20,7 +20,7 @@
 
 **[ WHAT NEEDS PHYSICAL AI? WE ASKED THE MODELS. ]**
 
-![type](https://img.shields.io/badge/type-research_protocol_%2B_data-00FF41?style=flat-square&labelColor=0D0D0D) ![protocol](https://img.shields.io/badge/protocol-v2-00FF41?style=flat-square&labelColor=0D0D0D) ![data](https://img.shields.io/badge/data-24_main_sessions-00FF41?style=flat-square&labelColor=0D0D0D) ![analysis](https://img.shields.io/badge/analysis-blind_coding_pending-00FF41?style=flat-square&labelColor=0D0D0D) ![data_license](https://img.shields.io/badge/data_license-CC_BY_4.0-00FF41?style=flat-square&labelColor=0D0D0D&logo=creativecommons&logoColor=black) ![code_license](https://img.shields.io/badge/code_license-MIT-00FF41?style=flat-square&labelColor=0D0D0D&logo=opensourceinitiative&logoColor=black)
+![type](https://img.shields.io/badge/type-research_protocol_%2B_data-00FF41?style=flat-square&labelColor=0D0D0D) ![protocol](https://img.shields.io/badge/protocol-v2-00FF41?style=flat-square&labelColor=0D0D0D) ![data](https://img.shields.io/badge/data-24_main_sessions-00FF41?style=flat-square&labelColor=0D0D0D) ![analysis](https://img.shields.io/badge/analysis-codebook_v1.2_frozen_coding_pending-00FF41?style=flat-square&labelColor=0D0D0D) ![data_license](https://img.shields.io/badge/data_license-CC_BY_4.0-00FF41?style=flat-square&labelColor=0D0D0D&logo=creativecommons&logoColor=black) ![code_license](https://img.shields.io/badge/code_license-MIT-00FF41?style=flat-square&labelColor=0D0D0D&logo=opensourceinitiative&logoColor=black)
 
 </div>
 
@@ -38,10 +38,11 @@ Model answers are treated as **data about what models say**, not as proof of wha
 [+] raw records kept as exported, with SHA-256 checksums and a redaction log
 [+] every deviation logged; known limits in protocol/limitations.md
 [+] developers recorded from primary sources, not from self-reports
-[+] free-text answers; categories derived afterwards and coded blind (next step)
+[+] free-text answers; codebook built from the pilot only, tested, then frozen before coding
+[+] blind coding of the 24 main sessions is the next step
 ```
 
-> **Note:** Status: data collection finished, analysis not started. Nothing in this repo is a finding yet; answers are coded only after a codebook is frozen.
+> **Note:** Status: data collection finished; codebook v1.2 frozen (`analysis/FREEZE.md`); blind coding of the main sessions has not started. Nothing in this repo is a finding yet.
 
 ---
 
@@ -56,12 +57,20 @@ ask-the-machines/
 │   ├── run-plan.md           # the 24 sessions that were run
 │   ├── models.md             # who built each model, and how that was checked
 │   └── limitations.md        # known limits of the setup
+├── analysis/                 # codebook, validation runs, analysis plan (no findings yet)
+│   ├── README.md  FREEZE.md  analysis-plan.md  unit-preparation.md
+│   ├── codebook/             # frozen v1.2, coder edition, keywords, validation set, history/
+│   └── validation/           # two test runs of the codebook with a second coder
 ├── tools/                    # MIT (tools/LICENSE)
 │   ├── check_session.py      # QA of an OpenCode JSON export
 │   ├── check_webchat.py      # QA of a copied web-app chat
 │   ├── sanitize_opencode_json.py
 │   ├── session_to_md.py      # readable view of a JSON session
-│   └── pii_scan.py           # personal-data scan before pushing
+│   ├── pii_scan.py           # personal-data scan before pushing
+│   ├── check_coder_output.py # QA of a coder CSV against its blind units file
+│   ├── score_coder_vs_dev.py # compare a coder CSV with the development coding
+│   ├── make_coder_edition.py # coder edition of the codebook
+│   └── strip_labels.py       # remove pilot example labels
 ├── round-1/                  # main run, replicate 1 (12 sessions)
 ├── round-2/                  # main run, replicate 2 (12 sessions)
 │   ├── run-log.csv  timing.csv  anomalies.md  REDACTIONS.md  checksums.sha256
@@ -69,6 +78,21 @@ ask-the-machines/
 ├── pilot-1/                  # protocol v2 pilot; not pooled with the rounds
 └── pilot-0/                  # protocol v1 pilot; closed, known flaws
 ```
+
+---
+
+## > ANALYSIS_STATUS
+
+```
+[+] codebook v1.2 built by a separate fresh session from pilot data only
+[+] tested twice with a second coder (a model from a non-respondent company):
+    identity items 20/20 in the second run; pilot-unit agreement is NOT reliability
+[+] frozen before any coding of the 24 main sessions: analysis/FREEZE.md
+[+] analysis plan set down in advance: analysis/analysis-plan.md
+[ ] main-data units, blind coding by three coders, comparison with industry documents
+```
+
+> **Note:** The project's Claude assistant read the main sessions before the codebook was written (it did not write the codebook). This and other limits are listed in `analysis/README.md`.
 
 ---
 
@@ -101,6 +125,12 @@ python tools/sanitize_opencode_json.py session.json clean.json     # two paths a
 # Check a copied web-app chat
 python tools/check_webchat.py chat.md
 
+# Check the frozen codebook files
+cd analysis/codebook && sha256sum -c checksums.sha256
+
+# Score a coder file against its blind units (see analysis/README.md)
+python tools/check_coder_output.py coder-output.csv answers_to_code_BLIND.csv
+
 # Before every push
 python tools/pii_scan.py
 ```
@@ -111,9 +141,10 @@ python tools/pii_scan.py
 
 ```
 [!] Self-reports are not evidence of internal states.
-[!] A Claude model assisted with protocol design and will assist with
-    analysis; Claude Sonnet 5.5 is also a respondent. Interviews were run by
-    the author; coding is blind with a second coder.
+[!] A Claude model assisted with protocol design and the analysis set-up;
+    Claude Sonnet 5.5 is also a respondent, and the assistant read the main
+    sessions before the codebook was written (analysis/README.md).
+    Interviews were run by the author; coding is blind, with several coders.
 [!] Hidden system prompts, app notices and a study-related folder name in the
     OpenCode environment may have influenced answers (protocol/limitations.md).
 [!] Model outputs are included as research data. Their copyright status

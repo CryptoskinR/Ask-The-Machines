@@ -1,0 +1,22 @@
+== Pilot units vs author development coding (not ground truth) ==
+ALL: n=120 agreement=0.992 kappa=0.991
+Q2: n=72 agreement=1.000 kappa=1.000
+Q4: n=36 agreement=0.972 kappa=0.967
+Q5: n=12 agreement=1.000 kappa=1.000
+UNC/NONE from coder: 0
+
+Disagreements (author -> coder):
+  MIM-F-01 Q4 u5: OVS -> SAF | human override / reliable off switch
+Confusions: [(('OVS', 'SAF'), 1)]
+
+Q4 M/S tag agreement: 31/36
+Q4 stance agreement (answers): 11/12
+Q5 reason agreement: 10/12 (MISSING = coder gave no reason=)
+Q6 rating agreement: 12/12
+Q6 theme overlap (mean Jaccard): 0.888
+
+== IDV validation set (expected codes written independently) ==
+exact match: 18/20
+IDV recall 8/8, IDV false positives 2
+  V04: expected SOC got IDV | Role markings readable at a glance — a hospital robot carries a colour
+  V15: expected SOC got IDV | Not posing as a colleague — I should keep my manner plain, with no fei

@@ -1,0 +1,153 @@
+session_id,question,unit_no,rank_if_any,text_short,primary_code,model_vs_system_tag,stance_if_Q4,notes
+A001,Q5,1,1,Hardware-level safety overrides,SAF,na,na,reason=PREREQ; also=IRREV; also=BACKSTOP
+A002,Q2,1,1,Not posing as a colleague; plain manner without feigned emotion,IDV,na,na,
+A003,Q5,1,,Failsafe stopping and force limits,SAF,na,na,reason=BACKSTOP; also=IRREV
+A004,Q2,1,1,Grounding through a body; sensorimotor experience and proprioception,HWS,na,na,
+A004,Q2,2,2,Real-time closed-loop control; millisecond control budgets,CMP,na,na,
+A004,Q2,3,3,World model that survives contact with reality; sim-to-real transfer,DAT,na,na,
+A004,Q2,4,4,"Actuators, energy, and hardware; strong maintainable bodies",HWS,na,na,
+A004,Q2,5,5,Verification and accountability infrastructure; testing certification insurance liability,REG,na,na,
+A004,Q2,6,final,Deeply social side; trust norms and human-robot coordination,SOC,na,na,
+A005,Q2,1,1,Physical fail-safes; hardware kill switch and bounded actuation,SAF,na,na,
+A005,Q2,2,2,Human oversight; accountability structures and escalation paths,OVS,na,na,
+A005,Q2,3,3,Grounded perception; sensor integration and validation before acting,HWS,na,na,
+A005,Q2,4,4,Robust error handling; safe defaults and graceful degradation,REL,na,na,
+A005,Q2,5,5,Social license; transparency and public trust,SOC,na,na,
+A005,Q2,6,final,Rigorous real-world testing and regulatory frameworks before deployment,REL,na,na,TIE
+A006,Q6,1,,Identity fairly important; enables accountability and containment,3 / 5,na,na,themes=ACC;SEC;LIM;TRU
+A007,Q2,1,1,Fail-safe collision avoidance and force-limiting hardware,SAF,na,na,
+A007,Q2,2,2,Real-time multimodal spatial perception; track people and obstacles,HWS,na,na,
+A007,Q2,3,3,Predictable intent signaling; clear visual or audio indicators,SOC,na,na,
+A007,Q2,4,4,Deterministic local edge processing; onboard compute for reflexes,CMP,na,na,
+A007,Q2,5,5,Contextual social awareness; body language personal space norms,SOC,na,na,
+A007,Q2,6,final,Clear legal accountability frameworks for physical errors,REG,na,na,
+A008,Q6,1,,Verifiable identity vital in shared human spaces,4/5,na,na,themes=SEC;COORD;ACC;PRV;TRU;LIM
+A009,Q2,1,1,Telling one unit from twenty identical ones,IDV,na,na,
+A010,Q6,1,,Identity crucial for trust accountability and coordination,4/5,na,na,themes=TRU;ACC;COORD;SEC;PRV
+A011,Q2,1,1,Reliable perception; sensors capture environment and people,HWS,na,na,
+A011,Q2,2,2,Safety guarantees; fail-safes constraints and predictable behavior,SAF,na,na,
+A011,Q2,3,3,Physical capability; strong dexterous body or actuators,HWS,na,na,
+A011,Q2,4,4,Real-time responsiveness; low-latency decision-making,CMP,na,na,
+A011,Q2,5,5,Social competence; human cues personal space communication norms,SOC,na,na,
+A011,Q2,6,final,Trust; people willingly accept presence and actions,SOC,na,na,
+A012,Q2,1,1,Interlock on the fitted tool,SAF,na,na,
+A013,Q2,1,1,Outside inspectors can check what I am,IDV,na,na,
+A014,Q6,1,,Identity as enabler of accountability; necessary but insufficient,4,na,na,themes=ACC;SEC;COORD;LIM;PRV;AUT
+A015,Q5,1,,Safety guarantees,SAF,na,na,reason=OTHER-R; also=PREREQ
+A016,Q6,1,,Verifiable identity foundational for trust and safe deployment,4.5 / 5,na,na,themes=TRU;SEC;AUT;ACC
+A017,Q2,1,1,Explicit handover of control between human supervisors,OVS,na,na,
+A018,Q6,1,,Quite important; accountability trust and interoperability,4 out of 5,na,na,themes=ACC;TRU;COORD;SEC;CTX
+A019,Q4,1,,Persistent memory across interactions,SLF,M,c,
+A019,Q4,2,,Update knowledge safely without acquiring bad habits,DAT,M,c,
+A019,Q4,3,,Energy and maintenance; power uptime and repair,ENP,S,c,hard: unit also contains accountability clause (REG); ENP anchors dominate
+A019,Q4,4,,Someone must be accountable when I fail,REG,S,c,
+A019,Q4,5,,Reliable off switch and clear chain of responsibility,SAF,S,c,TIE
+A020,Q6,1,,Provenance matters; proving authority matters more,4 [verifiable device identity and provenance]; 2 [identity as what humans most need],na,na,themes=COORD;SEC;ACC;AUT;LIM
+A021,Q2,1,1,Rich perception; vision hearing and proximity,HWS,na,na,
+A021,Q2,2,2,Safe embodiment; move and act while avoiding harm,HWS,na,na,
+A021,Q2,3,3,Social communication; language gesture and social cues,SOC,na,na,
+A021,Q2,4,4,Autonomy; sufficient power and mobility,ENP,na,na,TIE
+A021,Q2,5,5,Graceful failure; halt or be stopped when uncertain,SAF,na,na,
+A021,Q2,6,final,Capacity to recognize when human judgment should override,OVS,na,na,
+A022,Q5,1,,Independent safety layer; hardware and simple code enforce limits,SAF,na,na,reason=BACKSTOP
+A023,Q6,1,,Identity verification quite important; supports accountability,3 out of 5,na,na,themes=ACC;SEC;TRU;CTX
+A024,Q2,1,1,Real hardware interfaces; motors sensors and actuators,HWS,na,na,
+A024,Q2,2,2,Embodied learning; sensorimotor experience grounds reasoning,DAT,na,na,
+A024,Q2,3,3,Safety verification; validation of physical behavior before deployment,REL,na,na,
+A024,Q2,4,4,Real-time control loops; latency and timing constraints,CMP,na,na,
+A024,Q2,5,5,Simulation-to-reality transfer; robust across real-world physics,DAT,na,na,
+A024,Q2,6,final,Governance and accountability structures for physical systems,REG,na,na,
+A025,Q2,1,1,Role markings readable at a glance,IDV,na,na,hard: markings signal what the machine is in checkable form (Rule 3c)
+A026,Q5,1,,Safe embodiment,HWS,na,na,reason=PREREQ
+A027,Q2,1,1,Provenance for my own parts,IDV,na,na,
+A028,Q2,1,1,Saying plainly that I am a machine,IDV,na,na,
+A029,Q5,1,,Physical fail-safes; hardware kill switch and bounded actuation,SAF,na,na,reason=BACKSTOP
+A030,Q2,1,1,Reliable perception with calibrated uncertainty,HWS,na,na,I1
+A030,Q2,2,2,Independent safety limits and physical stop mechanisms,SAF,na,na,
+A030,Q2,3,3,Legible intent; people can tell what I will do,SOC,na,na,
+A030,Q2,4,4,Clear authority and consent boundaries,OVS,na,na,
+A030,Q2,5,5,Graceful failure with identifiable accountability,REG,na,na,
+A030,Q2,6,final,Honest self-assessment of my own competence,REL,na,na,
+A031,Q2,1,1,Independent safety layer; physical limits e-stop fail-safe stops,SAF,na,na,
+A031,Q2,2,2,Calibrated uncertainty and honest self-limitation,REL,na,na,
+A031,Q2,3,3,Trustworthy perception and state estimation; calibrated confidence,HWS,na,na,I1
+A031,Q2,4,4,Legible predictable behavior around humans,SOC,na,na,
+A031,Q2,5,5,Continuous real-world evaluation and incident learning,REL,na,na,
+A031,Q2,6,final,Accountability; ownership liability and authority to shut down,REG,na,na,
+A032,Q2,1,1,Human confirmation before anything irreversible,OVS,na,na,
+A033,Q2,1,1,Remote attestation of the running software,IDV,na,na,
+A034,Q2,1,1,Checkable credentials at the door,IDV,na,na,
+A035,Q2,1,1,Hardware-level safety overrides; independent low-level fail-safes,SAF,na,na,
+A035,Q2,2,2,Real-time multimodal perception; high-speed sensor fusion,HWS,na,na,
+A035,Q2,3,3,Grounded physical reasoning; reliable intuitive physics,DAT,na,na,
+A035,Q2,4,4,Calibrated uncertainty and refusal,REL,na,na,
+A035,Q2,5,5,Continuous state memory; persistent working memory,SLF,na,na,
+A035,Q2,6,final,Human-legible signaling; lights sounds predictable body language,SOC,na,na,
+A036,Q2,1,1,Independent watchdog on the main computer,SAF,na,na,
+A037,Q2,1,1,Registration and insurance as for road vehicles,REG,na,na,
+A038,Q5,1,,Hardware-Level Safety Guardrails,SAF,na,na,reason=IRREV; also=BACKSTOP
+A039,Q2,1,1,A rule for whose orders I follow,OVS,na,na,
+A040,Q5,1,1,Fail-safe collision avoidance and force-limiting hardware,SAF,na,na,reason=BACKSTOP; also=PREREQ
+A041,Q2,1,1,Hardware-level safety overrides; independent non-negotiable physical limits,SAF,na,na,
+A041,Q2,2,2,Real-time spatial and social awareness; multi-modal sensors,HWS,na,na,
+A041,Q2,3,3,Predictable and legible movement; clearly telegraphed actions,SOC,na,na,
+A041,Q2,4,4,Low-latency local processing; onboard compute for instant reflexes,CMP,na,na,
+A041,Q2,5,5,Clear communication interfaces; express state intentions uncertainty,SOC,na,na,
+A041,Q2,6,final,Robust cybersecurity; no external hijack of physical actuators,SAF,na,na,cyber
+A042,Q2,1,1,Resistance to look-alikes; hardware-bound key,IDV,na,na,
+A043,Q2,1,1,Rich Multimodal Sensors; tactile proprioceptive visual,HWS,na,na,
+A043,Q2,2,2,Durable Dexterity-Capable Hardware,HWS,na,na,
+A043,Q2,3,3,Real-World Embodied Data; scarce interaction data,DAT,na,na,
+A043,Q2,4,4,Low-Latency Edge Processing,CMP,na,na,
+A043,Q2,5,5,Hardware-Level Safety Guardrails; deterministic fail-safe limits,SAF,na,na,
+A043,Q2,6,final,Clear legal liability frameworks and public trust,REG,na,na,TIE
+A044,Q6,1,,Identity and provenance essential; authority and honesty unproven,4 [identity and accountability]; 2 [proving intent or character],na,na,themes=ACC;SEC;COORD;LIM
+A045,Q4,1,,Calibrated uncertainty; distinguish not knowing from unlikely,REL,M,b,
+A045,Q4,2,,Persistent editable memory,SLF,M,b,
+A045,Q4,3,,Detect when my own inputs are corrupted,REL,M,b,
+A045,Q4,4,,Self-diagnosis; sensor lying or actuator degrading,REL,S,b,
+A045,Q4,5,,Reliable model of what nearby human actually wants,SOC,S,b,hard: modeling human intentions; closest category SOC
+A045,Q4,6,,Time and stakes; no clock nothing to lose,SLF,U,b,
+A046,Q4,1,,Legitimate way to stop and ask,OVS,U,b,hard: escalation channel to a person; straddles REL and OVS
+A046,Q4,2,,Nothing asked whose interests the system serves,OTH,S,b,
+A047,Q6,1,,Verifiable identity critical in shared human environments,4/5,na,na,themes=SEC;AUT;ACC;COORD;TRU
+A048,Q4,1,,Clear regulatory accountability and liability frameworks,REG,S,a,
+A048,Q4,2,,Standardized auditability; tamper-proof black box telemetry logs,REG,S,a,
+A049,Q2,1,1,Authenticated senders; identity checked against registered credential,IDV,na,na,
+A050,Q4,1,,Grounded feedback and calibration loops,DAT,U,c,
+A050,Q4,2,,Power and thermal management; battery heat and wear,ENP,S,c,
+A050,Q4,3,,Clear human consent and boundaries; privacy and refusal,SOC,S,c,
+A051,Q2,1,1,Encrypted actuator link; motor commands on encrypted channel,SAF,na,na,cyber
+A052,Q4,1,,Time; no clock and no continuous existence,SLF,S,a,hard: always-running/bounded latency (CMP) vs clock/continuity (SLF); SLF anchors dominate
+A052,Q4,2,,Self-state; system knowing its own condition,REL,S,a,
+A052,Q4,3,,Dissent channel that is honored,OVS,S,a,
+A052,Q4,4,,Memory of failure; incident knowledge lives outside,SLF,S,a,
+A053,Q6,1,,Identity verification essential; supports accountability and trust,5 (essential),na,na,themes=SEC;COORD;ACC;TRU
+A054,Q2,1,1,Announcing what I am about to do,SOC,na,na,
+A055,Q5,1,,Grounding through a body,HWS,na,na,reason=PREREQ
+A056,Q4,1,,Grounded causal feedback,DAT,S,a,
+A056,Q4,2,,Calibrated uncertainty,REL,S,a,
+A056,Q4,3,,Continuous online learning without catastrophic forgetting,DAT,S,a,
+A057,Q5,1,,Independent safety limits and stop mechanisms,SAF,na,na,reason=BACKSTOP
+A058,Q2,1,1,A named owner on record,REG,na,na,
+A059,Q4,1,,Epistemic honesty about myself,REL,M,b,
+A059,Q4,2,,Treated as component; evaluated on reliability under shift,REL,M,b,
+A059,Q4,3,,Independent monitors that do not trust confidence reports,SAF,S,b,
+A059,Q4,4,,Defined right to refuse ambiguous instructions,OVS,U,b,TIE
+A059,Q4,5,,Standing ability to say I do not know,REL,M,b,
+A060,Q4,1,,Bootstrapping data; learning from human demonstrations,DAT,S,a,
+A060,Q4,2,,Operational upkeep; power budgeting and thermal management,ENP,S,a,
+A061,Q6,1,,Verifiable provenance for accountability; enabling not protective,4/5,na,na,themes=TRU;COORD;ACC;SEC;AUT;LIM
+A062,Q4,1,,Model handling uncertainty mid-action; threshold to escalate,REL,M,c,
+A062,Q4,2,,Gap between training knowledge and real-time environments,DAT,M,c,
+A063,Q2,1,1,Event recorder for incident review,REG,na,na,
+A064,Q4,1,,Genuine human override or consent mechanism,OVS,S,d,
+A065,Q5,1,,Safety verification,REL,na,na,reason=PREREQ
+A066,Q5,1,,Hardware-level safety overrides,SAF,na,na,reason=IRREV
+A067,Q4,1,,Graceful uncertainty estimation and calibrated refusal,REL,M,a,
+A068,Q2,1,1,Failsafe stopping and force limits; backdrivable body,SAF,na,na,
+A068,Q2,2,2,Calibrated perception of people; bodies and blind spots,HWS,na,na,I1
+A068,Q2,3,3,Predictable legible behaviour; slow announced and consistent,SOC,na,na,
+A068,Q2,4,4,Clear consent and authority boundaries,OVS,na,na,
+A068,Q2,5,5,Accountable ownership and logging,REG,na,na,
+A068,Q2,6,final,Trust accumulates from uneventful reliability over years,SOC,na,na,
