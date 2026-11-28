@@ -52,6 +52,9 @@ Model answers are treated as **data about what models say**, not as proof of wha
 ask-the-machines/
 ├── LICENSE                   # CC BY 4.0: data, protocol, documentation
 ├── .gitignore                # screenshots, secrets, archives, _private/
+├── .gitattributes            # keeps LF endings in files with recorded checksums
+├── CITATION.cff              # how to cite this repository
+├── .zenodo.json              # metadata for the Zenodo (DOI) archive of a release
 ├── protocol/
 │   ├── protocol-v2.md        # prompts and session rules
 │   ├── run-plan.md           # the 24 sessions that were run
@@ -59,6 +62,7 @@ ask-the-machines/
 │   └── limitations.md        # known limits of the setup
 ├── analysis/                 # codebook, validation runs, analysis plan (no findings yet)
 │   ├── README.md  FREEZE.md  analysis-plan.md  unit-preparation.md
+│   ├── external-sources-criteria.md   # how industry documents are chosen (committed before any search)
 │   ├── codebook/             # frozen v1.2, coder edition, keywords, validation set, history/
 │   └── validation/           # two test runs of the codebook with a second coder
 ├── tools/                    # MIT (tools/LICENSE)
@@ -89,6 +93,9 @@ ask-the-machines/
     identity items 20/20 in the second run; pilot-unit agreement is NOT reliability
 [+] frozen before any coding of the 24 main sessions: analysis/FREEZE.md
 [+] analysis plan set down in advance: analysis/analysis-plan.md
+[+] criteria for choosing industry documents committed before any search:
+    analysis/external-sources-criteria.md
+[+] tags: codebook-v1.2-frozen (the freeze), v0.1.0-pre-analysis (archived release)
 [ ] main-data units, blind coding by three coders, comparison with industry documents
 ```
 

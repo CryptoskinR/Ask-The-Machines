@@ -10,6 +10,7 @@ analysis/
 ├── FREEZE.md                   # what is frozen, checksums, how open points were closed
 ├── analysis-plan.md            # what will be computed and reported, set down before coding
 ├── unit-preparation.md         # how answers become blind units (procedure for the main data)
+├── external-sources-criteria.md # how industry documents are chosen (committed before any search)
 ├── codebook/
 │   ├── codebook-v1.2.md              # master codebook (12 codes, numbered rules, examples with labels)
 │   ├── codebook-v1.2_CODER.md        # coder edition: same rules and categories, no changelog/pilot results/labels
