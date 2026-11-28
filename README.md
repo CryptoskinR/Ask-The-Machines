@@ -22,6 +22,8 @@
 
 ![type](https://img.shields.io/badge/type-research_protocol_%2B_data-00FF41?style=flat-square&labelColor=0D0D0D) ![protocol](https://img.shields.io/badge/protocol-v2-00FF41?style=flat-square&labelColor=0D0D0D) ![data](https://img.shields.io/badge/data-24_main_sessions-00FF41?style=flat-square&labelColor=0D0D0D) ![analysis](https://img.shields.io/badge/analysis-codebook_v1.2_frozen_coding_pending-00FF41?style=flat-square&labelColor=0D0D0D) ![data_license](https://img.shields.io/badge/data_license-CC_BY_4.0-00FF41?style=flat-square&labelColor=0D0D0D&logo=creativecommons&logoColor=black) ![code_license](https://img.shields.io/badge/code_license-MIT-00FF41?style=flat-square&labelColor=0D0D0D&logo=opensourceinitiative&logoColor=black)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24617970.svg)](https://doi.org/10.5281/zenodo.24617970)
+
 </div>
 
 ---
@@ -166,6 +168,19 @@ python tools/pii_scan.py
 data, protocol, documentation   CC BY 4.0   (LICENSE)
 code in tools/                  MIT         (tools/LICENSE)
 ```
+
+---
+
+## > CITE
+
+```
+Nazemi, M. M. (2026). Ask the Machines: protocol, data and frozen codebook
+for interviewing AI models about what physical AI needs (pre-analysis
+release) (Version 0.1.0) [Dataset]. Zenodo.
+https://doi.org/10.5281/zenodo.24617970
+```
+
+> **Note:** This DOI is the pre-analysis release (protocol, data, frozen codebook, plan, criteria). It contains no findings. Later versions with results will have their own DOI.
 
 ---
 
