@@ -35,9 +35,9 @@ Q6 is the prompted condition; the comparison is spontaneous mention in Q2 and Q4
 
 After the first 30 coded answers to Q2, Q4 and Q5 (in the shuffled order, units with a code from the twelve; UNC and NONE excluded from the denominator), if OTH exceeds 15% of units the codebook is revised to v2 with a changelog and **everything coded so far is recoded**. Otherwise the codebook stays frozen.
 
-## Comparison with industry documents **[proposed, criteria not yet written]**
+## Comparison with industry documents **[decided]**
 
-Three to five public documents (standards, regulations, roadmaps of robot makers or agencies). The **selection criteria are written and committed before the documents are read for coding** (`external-sources-criteria.md`, committed 2026-11-28), and each document is coded with the same codebook. The comparison is read as "do models echo the public discourse", not as independent validation, because models were probably trained on such texts.
+Three to five public documents (standards, regulations, roadmaps of robot makers or agencies). The **selection criteria are written and committed before the documents are read for coding** (`external-sources-criteria.md`, committed 2026-11-28), and each document is coded with the same codebook. The search run, its result and every departure from the criteria are logged in the Deviation log of `external-sources-criteria.md`. The comparison is read as "do models echo the public discourse", not as independent validation, because models were probably trained on such texts.
 
 ## Reporting **[decided]**
 

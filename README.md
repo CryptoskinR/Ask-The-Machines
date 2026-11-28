@@ -65,6 +65,7 @@ ask-the-machines/
 ├── analysis/                 # codebook, validation runs, analysis plan (no findings yet)
 │   ├── README.md  FREEZE.md  analysis-plan.md  unit-preparation.md
 │   ├── external-sources-criteria.md   # how industry documents are chosen (committed before any search)
+│   ├── external-sources/              # search log and extraction scope for the industry document(s)
 │   ├── codebook/             # frozen v1.2, coder edition, keywords, validation set, history/
 │   └── validation/           # two test runs of the codebook with a second coder
 ├── tools/                    # MIT (tools/LICENSE)
@@ -97,6 +98,8 @@ ask-the-machines/
 [+] analysis plan set down in advance: analysis/analysis-plan.md
 [+] criteria for choosing industry documents committed before any search:
     analysis/external-sources-criteria.md
+[+] search run 2026-11-28: one document found (HSE RR1214); shortfall and
+    departures from the criteria are in the Deviation log; extraction not started
 [+] tags: codebook-v1.2-frozen (the freeze), v0.1.0-pre-analysis (archived release)
 [ ] main-data units, blind coding by three coders, comparison with industry documents
 ```

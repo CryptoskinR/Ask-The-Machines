@@ -52,4 +52,10 @@ Share of units per code, and presence or absence of each code, for models (by co
 
 ## Deviation log
 
-(none yet)
+### 2026-11-28: search run, protocol gaps and shortfall
+
+1. **Query-to-type mapping (gap, not a deviation).** The protocol says queries are run "once per type" but does not assign queries to types. Mapping used: type A = queries 1 and 2; type B = queries 3 and 6; type C = queries 4 and 5. Standard-mode web search, first ten results per query, run on 2026-11-28 (record in `external-sources/search-log-2026-11-28.md`).
+2. **Result.** Type A: none for query 1; HSE RR1214 at rank 1 for query 2. Type B: none (queries 3 and 6; standards are paywalled). Type C: none for query 4; rank 1 of query 5 (chapter "Trust and Safety", Robotics Roadmap for Australia V2, 2021) rejected by the author (criterion 2 and type C not met: mostly drones, vessels, mining and road vehicles; academic draft); rank 7 of query 5 (MassRobotics post) rejected (blog post; full text not identifiable). The search was not widened.
+3. **Type reclassification.** HSE RR1214 (2024) is a research report written by HSE staff and states that its opinions do not necessarily reflect HSE policy. It is not regulation or regulatory guidance, so it does not meet the definition of type A. It is accepted as "type A (public-agency research report)" because it was the first result in the fixed search that met inclusion criteria 1, 3, 4 and 5, and criterion 2 in part.
+4. **Shortfall.** The protocol requires 3 to 5 documents from at least two types. The search as run yields one document from one type. No second search round has been run. If one is run, its queries will be written and committed before it starts, and it will be logged separately.
+5. **Restricted extraction scope.** Criterion 2 (robots or embodied AI acting near people) is only partly met by HSE RR1214, whose scope is machinery in general. Units will be extracted only from the sections listed in `external-sources/hse-rr1214-scope.md`, fixed before extraction.
