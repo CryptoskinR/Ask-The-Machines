@@ -42,3 +42,14 @@ Check: `cd analysis/codebook && sha256sum -c checksums.sha256`.
 - The codebook, the coder edition and the instructions do not change while the main data is coded.
 - The only planned reason to change them is the OTH checkpoint in `analysis-plan.md`. A change then produces v2 with a changelog, and everything coded so far is recoded.
 - Any other error found later is reported as a deviation, with the unit and the code affected, not silently fixed.
+
+## Post-freeze correction (line endings only)
+
+After the tagged commit `98322f5`, verification showed that two frozen files, `idv-validation-set.csv` and `dev-coding-pilot.csv`, did not match their recorded SHA-256. Cause: both were written with CRLF line endings, and Git on Windows stored them with LF. **The text of the two files is unchanged** (the hashes are equal after normalising line endings). The tag is left where it is. A later commit:
+
+- replaces `analysis/codebook/checksums.sha256` with the hashes of the files as committed (LF);
+- adds `.gitattributes` so these files keep LF on every platform;
+- corrects the same cause for two verbatim pilot-0 files (`FLT-P0-ALL.md`, `GRK-P0-ALL.md`), whose recorded hashes were for CRLF versions.
+
+Nothing in the codebook, the coder edition, the instructions or the keyword list was changed.
+

@@ -1,0 +1,8 @@
+# Keep line endings byte-identical on every platform for files whose SHA-256 is recorded.
+# (Without this, Git on Windows can store or check out CRLF/LF variants and checksums stop matching.)
+analysis/codebook/*.md text eol=lf
+analysis/codebook/*.csv text eol=lf
+analysis/codebook/checksums.sha256 text eol=lf
+pilot-0/checksums.sha256 text eol=lf
+pilot-0/models/*/raw/*.md text eol=lf
+pilot-0/excluded/*/raw/*.md text eol=lf
