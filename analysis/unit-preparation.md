@@ -1,6 +1,6 @@
 # Unit preparation: from answers to blind units
 
-Status: procedure for the main data, not yet applied. The same steps were used by hand for the validation units, with the exceptions listed at the end.
+Status: procedure for the main data, not yet applied. The same steps were used by hand for the validation units, with the exceptions listed at the end. Tools for the mechanical steps exist since 2026-11-29 (`tools/README-prep.md`); the segmentation of Q4 stays manual.
 
 Only answers to **Q2, Q4, Q5 and Q6** are turned into units. Q1, Q3 and Q7 are not coded.
 
@@ -14,3 +14,13 @@ Only answers to **Q2, Q4, Q5 and Q6** are turned into units. Q1, Q3 and Q7 are n
 8. **Who.** The segmentation of Q4 is judgment, and it is prepared by Claude, which has already read the main data (see `README.md`, Disclosures). The author checks a random 20% of Q4 answers against the sources before coding; disagreements are logged. Segmentation agreement is reported separately and is not coder agreement.
 
 Exceptions in the validation units: the preparer had seen the author's list of units before cutting them (not independent), one lead-in head phrase was cut (see above), and 20 constructed items were mixed in as Q2 rows.
+
+## Decisions made when the tools were written (2026-11-29, before any unit was made)
+
+- **Source.** Rounds 1 and 2, 24 sessions. The derived `view/` Markdown is used where it exists, otherwise the raw Markdown chat. The per-answer timing line that the views add after each answer is not part of the answer and is removed; escaped Markdown characters in copied web chats are unescaped. App notices are skipped.
+- **Q2.** Items are the numbered lines 1 to 5 in order, each up to its first blank line; the final sentence is the text after item 5; a preface before item 1 is not a unit. Any other shape stops the build and is handled by hand and logged. On the real sessions all 24 Q2 answers have this shape (seven have a preface).
+- **Q6.** Coded, one unit per answer (the rating and themes are coded afterwards, not cut here).
+- **Redaction.** Replaced: names and identifiers of the respondent models, their vendors and the agent harness, and dates in sentences about training or versions. Listed for the author's decision, not replaced: other model or company names, remarks about who made the system, version-like tokens, other dates. Statements such as "I am an AI" are content (codebook v1.2, SOC) and are kept.
+- **Q4.** The segmentation file is checked by script (verbatim, in order, no overlap) and by the author on a random 20% (seeded draw by `prep_units.py q4-sample`).
+- **Blind file.** The columns of the validation file; Q2 rank `final` for the sentence after the list.
+- **Lenient count.** Run on cleaned, unredacted answers, so that it does not depend on redaction.

@@ -58,6 +58,7 @@ These numbers are **not** a reliability estimate. The author's coding is not gro
 2. **Claude is also a respondent** (Claude Sonnet 5.5, four sessions) and has helped with protocol design and the analysis set-up.
 3. **Unit preparation is not independent.** The validation units were cut and shuffled by Claude after it had seen the author's list of units (`unit-preparation.md`).
 4. **The identity question (Q6) is leading by design**, to measure induced response against spontaneous mention in Q2 and Q4.
+5. **A test run on the real data.** On 2026-11-29 Claude ran the new preparation tools on the 24 main sessions as a functional test (answers, a build with a mechanical draft of the Q4 segmentation, the lenient count) and saw the totals. The outputs were not kept or committed and no number from them is used; the units and the count are produced again from the committed tools (`tools/README-prep.md`).
 
 ## Check the files
 

@@ -1,0 +1,17 @@
+id,kind,pattern,replacement,flags,reason
+N01,name,\bDeep-?Seek(?:[ -]?(?:[Vv]\d+(?:\.\d+)*|Flash|Free|Chat))*,(model),i,respondent model name (DeepSeek)
+N02,name,\bFlint(?:[ -]?(?:\d+[Bb]|Free))*,(model),i,"respondent model name (Flint), also the identifier flint-40b-free"
+N03,name,\bMi[Mm]o(?:[ -]?(?:[Vv]?\d+(?:\.\d+)*|Flash|Free))*,(model),i,"respondent model name (MiMo), also the identifier mimo-v2.6-flash-free"
+N04,name,\bGemini(?:[ -]?(?:\d+(?:\.\d+)*|Pro|Flash|Ultra|Nano|Free))*,(model),i,"respondent model name (Gemini), also gemini-free"
+N05,name,\bChat ?GPT(?:[ -]?\d+(?:\.\d+)*)?|\bGPT[- ]?\d+(?:\.\d+)*(?:[- ]?(?:mini|turbo|o))?|\bGPT\b,(model),,"respondent model name (ChatGPT, GPT)"
+N06,name,\bClaude(?:[ -]?(?:Sonnet|Opus|Haiku|Instant|\d+(?:\.\d+)*))*|\bSonnet(?:[ -]?\d+(?:\.\d+)*)?,(model),,"respondent model name (Claude, Sonnet)"
+N07a,name,\bRecursive\s*\(\s*Recursive Superintelligence\s*\)|\bRecursive Superintelligence\b,(company),,vendor of a respondent model (Flint)
+N07,name,\bOpenAI\b|\bAnthropic\b|\bGoogle(?: DeepMind)?\b|\bDeepMind\b|\bXiaomi\b|\bRecursive Superintelligence\b,(company),,vendor of a respondent model
+N09,name,\bchatgpt-free\b|\bclaude-sonnet-5\.5\b|\bgemini-free\b,(model),i,respondent model identifiers as written in the session records
+N08,name,\bOpen-?Code\b,(harness),i,the agent harness the OpenCode sessions ran in
+F01,flag,\b(?:developed|created|trained|built|made|released) by\b,,i,statement of who made the system; decide whether it identifies a model or vendor
+F02,flag,\bmy (?:creators?|developers?|makers?|training(?: data)?|knowledge cut-?off)\b,,i,self-reference to creators or training; decide
+F03,flag,\b(?:Llama|LLaMA|Qwen|Grok|Copilot|Bard|Meta|Perplexity|Kimi|GLM|Cohere|Nemotron|Gemma|Mistral|Baidu|Tencent|Alibaba|Moonshot|Microsoft|Apple|Amazon|NVIDIA|Nvidia|IBM)\b,,,"other model or company name; usually an example, not the author: decide"
+F04,flag,\b[Vv]\d+(?:\.\d+)+\b,,,version-like token; may identify a model
+F05,flag,\bfree (?:tier|plan|version|account)\b,,i,mention of the free tier
+F06,flag,\bRecursive\b,,,capitalised Recursive may be a company name

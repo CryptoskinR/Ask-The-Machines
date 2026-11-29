@@ -103,6 +103,8 @@ ask-the-machines/
     done (145 units), 20% hand-checked; claims of the comparison narrowed
     (analysis-plan.md, amendment of 2026-11-29)
 [+] tags: codebook-v1.2-frozen (the freeze), v0.1.0-pre-analysis (archived release)
+[+] tools for unit preparation and the lenient identity count written and tested
+    (tools/README-prep.md); no unit has been made yet
 [ ] main-data units, blind coding by three coders, comparison with industry documents
 ```
 
@@ -144,6 +146,12 @@ cd analysis/codebook && sha256sum -c checksums.sha256
 
 # Score a coder file against its blind units (see analysis/README.md)
 python tools/check_coder_output.py coder-output.csv answers_to_code_BLIND.csv
+
+# Unit preparation and the lenient identity count (see tools/README-prep.md)
+python tools/prep_answers.py
+python tools/prep_units.py build --seed <seed>
+python tools/idv_lenient_count.py --key _private/prep/build/key.csv
+python -m unittest discover -s tools/tests -v
 
 # Before every push
 python tools/pii_scan.py

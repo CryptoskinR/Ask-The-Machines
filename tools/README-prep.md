@@ -1,0 +1,61 @@
+# Unit preparation and the lenient identity count: how to run the tools
+
+Procedure: `analysis/unit-preparation.md`. These tools do the mechanical parts. Q4 segmentation is judgment and stays manual (see step 3 below). Standard library only, Python 3.8 or later. Code license: MIT.
+
+Everything private goes to `_private/prep/` (git-ignored), because those files name the models: `answers.csv`, the key, the redaction log, the seed.
+
+## Order of work
+
+```
+# 1. Read the 24 sessions, write the cleaned answers to Q2, Q4, Q5, Q6 (96 answers)
+python tools/prep_answers.py
+
+# 2. Q4 segmentation (manual). Make a draft to start from, edit it into _private/prep/q4-segmentation.csv
+python tools/prep_units.py template-q4
+python tools/prep_units.py q4-sample --seed 20261201          # the author's 20% check (5 of 24 answers)
+
+# 3. Build the blind units (Q2, Q5, Q6 automatic; Q4 from the segmentation), the key and the logs
+python tools/prep_units.py build --seed 20261201              # --skip-q4 gives a partial build
+python tools/prep_units.py check                              # re-run the checks on files on disk
+
+# 4. Review _private/prep/build/redaction-candidates.csv and prep-log.csv; add a rule for anything that must go; build again
+
+# 5. The lenient identity count and the author's blind judgment sheet
+python tools/idv_lenient_count.py --key _private/prep/build/key.csv
+
+# Tests (synthetic sessions only)
+python -m unittest discover -s tools/tests -v
+```
+
+The seed in step 3 is a real choice: record it, keep it private (with the seed and the code anyone can rebuild the key), publish it with the key after all coders have finished.
+
+## What each tool does
+
+**`prep_answers.py`** finds the sessions of `round-1` and `round-2` (the derived `view/` Markdown where there is one, else the raw Markdown chat), names each user turn by the first words of its prompt (R, Q1, Q2, Q3, Q4, Q5, Q6, Q7), takes the one assistant message that follows it, and checks the shape (eight turns in this order, one answer each, the F prompt in F sessions and the K1 prompt in K1 sessions). App notices are skipped. The only changes to an answer: the per-answer timing line that the derived views add is removed, escaped Markdown characters (`1\.`, `\*\*`) are unescaped, spaces are normalised. It writes `answers.csv` (with the hash of each source file) and `prep-report.txt`, and exits 1 on any problem.
+
+**`prep_units.py build`** makes the units of `analysis/unit-preparation.md`:
+
+- **Q2:** items 1 to 5 (rank 1 to 5) and the sentence after the list (rank `final`). An item is a numbered line (1. to 5., in order) up to its first blank line; the final sentence is the text after item 5. A preface before item 1 is not a unit (noted in `prep-log.csv`). Any other shape (not five items, no final sentence) stops the build and names the answer.
+- **Q4:** from `q4-segmentation.csv` (columns `session_id, unit_no, focus, text`, optional `occurrence`). Each `text` must be a verbatim span of the answer after markup removal, in order, not overlapping; `focus` must be a verbatim part of `text`. A unit starts at its lead-in head phrase.
+- **Q5, Q6:** the whole answer, one unit.
+- **Markup** (bold, headings, bullets) is removed; line breaks stay.
+- **Redaction** by the rules in `analysis/prep/redaction-rules.csv`: respondent model names and identifiers, their vendors and the agent harness are replaced by `(model)`, `(company)`, `(harness)` (kind `name`); a date inside a sentence about training, knowledge or versions becomes `(date)`; other model or company names, "developed by" remarks, version-like tokens and dates elsewhere are not replaced but listed in `redaction-candidates.csv` (kind `flag`) for the author to decide. Each replacement is logged (`redaction-log.csv`: where, rule, what, why). To redact more, add a rule to the file and build again.
+- **IDs and order:** random `answer_id` (M plus three digits), answers shuffled with the seed, units of one answer together in order. `key.csv` maps `answer_id, unit_no` to session and question.
+- **Output:** `units_BLIND.csv` with the columns of the validation file (`answer_id, question, unit_no, rank_if_any, focus, unit_text, full_answer_for_Q4_stance`), `key.csv`, the logs, `run.json` (seed, hashes of the inputs and of the tools) and `checks.txt`.
+- **Checks** (step 7 of the procedure): rows per question (Q2 24 x 6, Q5 24, Q6 24, Q4 every answer segmented); every unit a verbatim span of the redacted answer; key and blind file agree row by row; units of one answer together; no empty text; no markup left; no model, vendor, harness or session name left, tested twice (the rules, and a separate name grep); Q2 ranks 1 to 5 then `final`; the stance column filled for Q4 rows only. Exit code 1 if any fails.
+
+**`idv_lenient_count.py`** applies the 15 frozen patterns to the full text of each Q2, Q4 and Q5 answer (Q6 excluded), markdown symbols removed, case-insensitive, and gives a yes or no per answer. The patterns are read from the machine-readable block of `analysis/codebook/idv-lenient-keywords.md`; the tool checks that the block and the table of that file agree and that the file's hash is the frozen one. It runs on the cleaned but **not redacted** answers, so the count does not depend on redaction. With `--key` it writes `lenient-hits_BLIND.csv`: one row per answer with a hit, the `answer_id` only, each hit in context (redacted with the same rules as the units) and empty `judgment` and `comment` columns for the author's blind judgment. Per-pattern counts (`lenient-pattern-counts.csv`) show which patterns produce the false positives. The summary by model and condition names the models, so it stays private until coding is finished.
+
+## Not done by these tools
+
+- The Q4 segmentation itself (judgment, step 3 of the procedure, prepared by Claude and checked by the author on a random 20%).
+- Batches of about 60 to 70 units for the coders, the author's 20% sample of units, and the coder-edition files.
+- Joining the IDV-coded units into the author's blind judgment sheet (it needs the coded files, so it belongs after step 5 of the plan).
+
+## Open point for the author
+
+`analysis/codebook/coder-instructions.md` (frozen) says Q2, Q5 and Q6 "arrive as whole answers (`answer_id, question, text`)" and that the coder cuts Q2 into items. The validation files and `unit-preparation.md` instead give Q2 as unit rows with a rank (`unit_no`, `rank_if_any`), and the tool builds those. Decide before coding whether the instruction is read as "Q2 arrives already cut", or whether a dated clarification is added in the analysis README (the instructions file itself is frozen).
+
+## Record of use
+
+On 2026-11-29 the tools were run on the real sessions as a functional test: reading 24 sessions (96 answers), a build with a mechanical draft of the Q4 segmentation (never to be used as the segmentation), and the lenient count. Claude saw the totals of that run. The outputs were not kept or committed, and no number from them is used anywhere. The count and the units are to be produced again from the committed tools, at the time the author chooses.
