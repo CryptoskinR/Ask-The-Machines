@@ -4,7 +4,7 @@ Status of each point: **[decided]** the author decided it; **[proposed]** propos
 
 ## Question
 
-Not "what do models need" but: **what do models say when asked what physical AI needs, and how does that compare with industry documents?** Self-reports are data about what models say, not evidence about internal states.
+Not "what do models need" but: **what do models say when asked what physical AI needs, and how does that compare with industry documents?** Self-reports are data about what models say, not evidence about internal states. In this study the external comparison rests on one public document; see the amendment of 2026-11-29 below.
 
 ## Units and codes **[decided]**
 
@@ -38,6 +38,26 @@ After the first 30 coded answers to Q2, Q4 and Q5 (in the shuffled order, units 
 ## Comparison with industry documents **[decided]**
 
 Three to five public documents (standards, regulations, roadmaps of robot makers or agencies). The **selection criteria are written and committed before the documents are read for coding** (`external-sources-criteria.md`, committed 2026-11-28), and each document is coded with the same codebook. The search run, its result and every departure from the criteria are logged in the Deviation log of `external-sources-criteria.md`. The comparison is read as "do models echo the public discourse", not as independent validation, because models were probably trained on such texts.
+
+## Amendment of 2026-11-29: what the external comparison rests on and what it may claim **[decided]**
+
+Written before any coding of the main data and before any count from the extracted external units. It narrows the claims of the section above. It does not change the codebook, the main units, the identity counts or the other analyses.
+
+**Basis.** The search of 2026-11-28 yielded one document: HSE Research Report RR1214 (2024), a research report of a UK public agency on machinery safety standards and emerging technologies. It is not regulation or guidance, and its scope is machinery in general (Deviation log, items 1 to 5). Units were taken only from the sections fixed in `external-sources/hse-rr1214-scope.md` (145 units, 20% hand-checked; see the extraction notes). The "three to five public documents" above were not reached and no second search round is planned, so this study makes no claim about "industry documents" or about industry.
+
+**Question.** One narrow question: does the pattern of categories the models name (codebook v1.2, conditions F and K1) resemble the pattern of categories named in this one report? It is read as "do models echo the public discourse of one public safety report", not as validation.
+
+**Why a difference is not a finding about the models.** The models were asked what physical AI needs. The report states what is missing in standards, guidance, competence, legal responsibility and validation for governing machinery that uses these technologies. These are different kinds of statements, so differences in category shares are expected and do not show that either side is wrong. A similarity does not show that the models know the field: they were probably trained on texts like this one.
+
+**What is done.** The HSE units are coded with the same codebook (v1.2, frozen), by the same coders and by the same procedure; units are anonymised and shuffled together with the model units where possible (as in `external-sources-criteria.md`). Reported side by side, descriptively and without an inferential test: units and share per code and presence or absence of each code, for HSE and for the models by condition; the three identity counts for both groups. Every count is reported whatever its direction.
+
+**Kept apart from the main analyses.** HSE units do not enter the OTH checkpoint (which counts model answers to Q2, Q4 and Q5 only) and are not pooled into the overall kappa for the models. Agreement on HSE units is reported on its own row. This prevents the external text from triggering a recode of the model data or shifting the model agreement figures.
+
+**What is not claimed.** Nothing about industry, regulators in general, the UK beyond this report, robot makers or physical AI itself; no generalisation beyond this document; no reading of a code's absence in the report as unimportance; no judgment that the models' needs are right or wrong; no ranking of models by closeness to the report.
+
+**Reporting.** The repository reports all HSE counts. Whether the article gives them a paragraph or only an appendix is decided by space and relevance, not by the direction of the result. Either way the limits (one document, one agency, one country, a research report, a first extraction hand-checked on 20%) are stated next to the numbers.
+
+**Further documents.** None are added. A second search round can only be started through the Deviation log, with its queries committed first (`external-sources-criteria.md`, item 4 of the 2026-11-28 entry). If that happens, this amendment is revised with a date.
 
 ## Reporting **[decided]**
 

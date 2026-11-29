@@ -100,7 +100,8 @@ ask-the-machines/
     analysis/external-sources-criteria.md
 [+] search run 2026-11-28: one document found (HSE RR1214); shortfall and
     departures from the criteria are in the Deviation log; first extraction
-    done (145 units), author's 20% spot check pending
+    done (145 units), 20% hand-checked; claims of the comparison narrowed
+    (analysis-plan.md, amendment of 2026-11-29)
 [+] tags: codebook-v1.2-frozen (the freeze), v0.1.0-pre-analysis (archived release)
 [ ] main-data units, blind coding by three coders, comparison with industry documents
 ```

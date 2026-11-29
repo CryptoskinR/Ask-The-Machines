@@ -14,7 +14,8 @@ analysis/
 ├── external-sources/
 │   ├── search-log-2026-11-28.md      # queries, ranks and verdicts of the search run
 │   ├── hse-rr1214-scope.md           # the one accepted document, and the sections units are taken from
-│   ├── hse-rr1214-units.csv          # extracted units (first extraction, unchecked)
+│   ├── hse-rr1214-units.csv          # extracted units (145; 20% hand-checked)
+│   ├── hse-rr1214-spotcheck.csv      # the author's 20% check of the units, with actions taken
 │   ├── hse-rr1214-not-extracted.csv  # statements considered and left out, with reasons
 │   └── hse-rr1214-extraction-notes.md # method, judgment calls and the 20% spot-check sample
 ├── codebook/
