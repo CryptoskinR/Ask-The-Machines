@@ -99,7 +99,8 @@ ask-the-machines/
 [+] criteria for choosing industry documents committed before any search:
     analysis/external-sources-criteria.md
 [+] search run 2026-11-28: one document found (HSE RR1214); shortfall and
-    departures from the criteria are in the Deviation log; extraction not started
+    departures from the criteria are in the Deviation log; first extraction
+    done (145 units), author's 20% spot check pending
 [+] tags: codebook-v1.2-frozen (the freeze), v0.1.0-pre-analysis (archived release)
 [ ] main-data units, blind coding by three coders, comparison with industry documents
 ```

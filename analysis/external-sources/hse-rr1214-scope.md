@@ -32,6 +32,14 @@ Sub-lists inside an in-scope section stay in scope even when their topic is wide
 
 Reason for 2.7: it concerns sensing devices in machine control, not robots or embodied systems acting near people; the AI-robustness risk of misclassifying people is covered in 2.10.3.
 
+## Decisions made during extraction (2026-11-28)
+
+- A unit must state a need, requirement, gap or recommendation. Risk or concern descriptions that state none are not units (this clarifies the wording "risk and concern statements only" for 2.5 above).
+- The naming rule applies only to Key Messages, Executive Summary and sections 5 and 6, not to the body sections or appendix H.
+- A need stated again elsewhere is one unit at its first mention, with all locations listed; a later recommendation that only asks for what an earlier finding states is merged into it.
+- 4.1.13 is a list of theme titles and yields no unit. 3.4.2 items that repeat 3.3.3 items are merged with them.
+- Details and the judgment calls for the author's check: `hse-rr1214-extraction-notes.md`.
+
 ## Verification status (2026-11-28)
 
 The whole report was checked section by section, from the start to the end of appendix H, against a Markdown conversion of the PDF supplied by the author (`rr1214.md`, a conversion and not the source). Section numbers, titles and page numbers above match it. Sections 5, 6, 4.2 and appendix H have the sub-structure listed above; appendix H is organised by the workshop themes and largely repeats 4.2, so the dedupe rule in "Rule" applies to it heavily.

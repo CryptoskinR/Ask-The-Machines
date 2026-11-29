@@ -13,7 +13,10 @@ analysis/
 ├── external-sources-criteria.md # how industry documents are chosen (committed before any search), with the Deviation log
 ├── external-sources/
 │   ├── search-log-2026-11-28.md      # queries, ranks and verdicts of the search run
-│   └── hse-rr1214-scope.md           # the one accepted document, and the sections units are taken from
+│   ├── hse-rr1214-scope.md           # the one accepted document, and the sections units are taken from
+│   ├── hse-rr1214-units.csv          # extracted units (first extraction, unchecked)
+│   ├── hse-rr1214-not-extracted.csv  # statements considered and left out, with reasons
+│   └── hse-rr1214-extraction-notes.md # method, judgment calls and the 20% spot-check sample
 ├── codebook/
 │   ├── codebook-v1.2.md              # master codebook (12 codes, numbered rules, examples with labels)
 │   ├── codebook-v1.2_CODER.md        # coder edition: same rules and categories, no changelog/pilot results/labels

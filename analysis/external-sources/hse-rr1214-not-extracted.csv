@@ -1,0 +1,51 @@
+section,page,reason
+Key Messages/Executive Summary,6,"Summary bullet ""evolving risks"" does not name robots, AI or autonomous systems (naming rule); its body counterpart is extracted if it names them"
+Executive Summary,8,"Does not name robots, AI or autonomous systems (naming rule); the cyber section 3.6 is out of scope"
+2.4.3,19,"Risk description for cobots (safety now rests on software configuration); no need, requirement, gap or recommendation stated"
+2.4.5,20,Risk description (physical harm); no need stated
+2.4.5,20,Risk description (breakdowns); no need stated
+2.4.5,20,Risk description (equipment damage); only its responsibility-agreement clause is extracted
+2.5.4,22,Risk description (safety); no need stated
+2.5.4,22,Risk description (cyber); no need stated
+2.5.4,23,Concern (risks to people); no need stated
+2.5.4,23,Risk description (trees); no need stated
+2.5.4,22,Risk description (environment); no need stated
+2.5.7,24,Concern list (standby driver); no need stated
+2.5.7,24,Concern list (reaction time); no need stated
+2.5.7,24,Concern list (security attacks); no need stated
+2.5.7,24,Concern list (unforeseen failure); no need stated
+2.10.2,29,Restatement of the rigorous-justification requirement already extracted
+2.10.1,28,Descriptive observation about products; no need stated
+3.5.2,44,Descriptive (what the standard provides); no need stated
+4.1.13,54,List of theme titles; no need statement (the statements are in 4.2 and Appendix H)
+4.2.2,55,"Listed benefits of the suggested guidance, not a need"
+4.2.2,56,"Listed benefit of the suggested guidance, not a need"
+4.2.7,58,Descriptive limitation; no need stated
+4.2.13,60,Observation about stakeholder expectations; no need stated
+4.2.13,60,List of adoption barriers (not safety or security); no need stated
+4.2.13,60,Observation about adoption burden; no need stated
+4.2.14,60,Participant observation about complacency; no need stated
+4.2.15,61,Risk description (interoperability of AMRs from different makers); no need stated
+5.1.1,62,"Does not name robots, AI or autonomous systems (naming rule); the decommissioning and lifecycle needs are captured in other units"
+5.1.1,62,"Does not name robots, AI or autonomous systems (naming rule)"
+5.1.1,62,"Does not name robots, AI or autonomous systems (naming rule)"
+5.1.1,62,"Does not name robots, AI or autonomous systems (naming rule)"
+5.1.1,63,"Does not name robots, AI or autonomous systems (naming rule)"
+5.1.2,63,"Restatement of the four 4.2.4 units (misuse, weather, maintenance, terrain)"
+5.1.3,64,General statement of method; no specific need
+6,66,"Does not name robots, AI or autonomous systems (naming rule)"
+6,66,General statement; no specific need
+6,66,"Summary list restating the Executive Summary needs (AI, cybersecurity, competence, UK conformity assessment, lifecycle)"
+7.3.5,233,"Remote e-stop and comms loss; the text itself says this is a technology issue, not a gap in standards or guidance"
+7.3.6,233,Observation about sensor capability; no need stated
+7.3.6,233,Descriptive (standards in development); no need stated
+7.3.14,236,Participant anecdotes about complacency; no need stated
+7.4.8,239,Opposing view (supervision not relevant); no need stated
+7.4.11,240,Observation about trained staff versus public; no need stated
+7.4.13,241,Observation (non-safety factor); no need stated
+7.4.14,241,Stated preference for segregation; no need stated
+7.4.15,241,Risk description (circumvention of safety systems); no need stated
+7.4.15,242,Risk description (digital twins); the digital-twin need is captured in 4.2.15
+7.4.15,242,Risk description (mixed AMR fleets); no need stated
+7.4.16,243,Risk description (availability versus circumvention of safety systems); no need stated
+7.3.6,233,Observation about technology maturity; its conclusion (detection technology immature) is added as a location of the 4.2.7 unit

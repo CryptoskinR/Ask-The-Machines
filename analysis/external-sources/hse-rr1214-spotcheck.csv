@@ -1,0 +1,30 @@
+unit_id,section,page_in_sheet,text_matches_pdf,page_ok,states_a_need,comment,action
+HSE-004,Key Messages,6,yes,yes,yes,Matches Key Messages p.6; states a gap explicitly.,none
+HSE-012,Executive Summary,8,yes,yes,yes,Verbatim on p.8; 'requires further consideration' states a need.,none
+HSE-015,Executive Summary,8,yes,yes,yes,Part of a longer sentence on p.8; states a gap (no competency requirement). Location 5.1.3 p.64 also checked.,none
+HSE-022,2.10.2,29,yes,yes,yes,Part of a sentence on p.29 (2.10.2); 'should be subject to' is a requirement or recommendation.,none
+HSE-025,2.10.3,30,yes,yes,yes,"Faithful paraphrase of p.30, but the PDF lists the item under AI risks and does not state the developer need explicitly; the need was inferred. Reworded to drop it.",paraphrase reworded
+HSE-030,3.3.3,38,yes,no,yes,"The words 'they do not cover' are on printed p.41 (3.3.3), not p.38; p.38 (3.2.3) has a similar sentence with different wording. Page corrected to 41; the three other locations were confirmed.",page corrected to 41
+HSE-032,3.3.3,41,yes,yes,yes,"Checked, no issue.",none
+HSE-044,3.5.2,44,yes,yes,yes,Verbatim on p.44 under Software and Data Quality (3.5.2); 'require to be extended or modified' states a need. Location 5.1.3 p.65 confirmed.,none
+HSE-049,3.5.2,45,yes,yes,yes,Verbatim on p.45 (ALMAS Method); '...is needed' states a need.,none
+HSE-053,3.5.2,45,yes,yes,yes,Verbatim on p.45 (Safety Considerations); 'not adequately considered' states a gap.,none
+HSE-054,3.5.2,45,yes,yes,yes,Verbatim on p.45 (Cybersecurity); states a potential gap.,none
+HSE-060,4.2.2,55,yes,yes,yes,Verbatim on p.55: 'Participants emphasized the need for ...'; explicit need. Both other locations confirmed.,none
+HSE-069,4.2.3,56,yes,yes,yes,Verbatim on p.56; 'lacks adequate consideration' states a gap. Location 7.3.2 p.231 (field-to-field transport) confirmed.,none
+HSE-079,4.2.4,57,yes,yes,yes,Part of a sentence on p.57: 'Further areas requiring additional guidance include ...'; states a need for guidance.,none
+HSE-084,4.2.6,58,yes,yes,yes,Verbatim on p.58 under 4.2.6; states a guidance gap. Location 7.3.5 p.233 (no consensus on machine safety versus situational safety) related and confirmed.,none
+HSE-092,4.2.10,59,yes,yes,yes,Verbatim on p.59: 'A proposal was put forth to incorporate ...'; a proposal. Location 7.3.8 p.234 confirmed.,none
+HSE-093,4.2.10,59,yes,yes,yes,Verbatim on p.59; 'advocated for' is a recommendation. All three other locations confirmed.,none
+HSE-100,4.2.15,60,yes,yes,yes,Verbatim on p.60; 'lack of knowledge and expertise' states a gap. Location 7.4.15 p.241 confirmed.,none
+HSE-101,4.2.15,61,yes,yes,yes,"Verbatim on p.61. The sentence stresses the importance of digital twin veracity (an implied requirement), not an explicit gap or recommendation. Kept as borderline and marked in the unit note.","kept, marked borderline"
+HSE-113,7.3.2,231,yes,yes,yes,Verbatim (with the comma) at the end of p.231; states a gap.,none
+HSE-118,7.3.4,232,yes,yes,yes,Verbatim on p.232 (including the spelling 'warnings systems'); 'need to make' is an explicit need.,none
+HSE-123,7.3.7,234,yes,yes,yes,Part of a sentence on p.234; explicit need for guidance.,none
+HSE-124,7.3.8,234,yes,yes,yes,"Verbatim on p.234, including the grammar error 'operators needs'; states a need.",none
+HSE-127,7.3.11,235,yes,yes,yes,Part of a sentence on p.235: 'Some participants suggested ...'; a suggestion.,none
+HSE-129,7.4.1,236,yes,yes,yes,Verbatim on p.236 (including 'regulations has'); states a regulatory gap. Location 7.4.4 p.238 confirmed.,none
+HSE-139,7.4.5,238,yes,yes,yes,Verbatim on p.238 under 7.4.5; states a gap (no guidance).,none
+HSE-141,7.4.6,239,yes,yes,yes,Verbatim on p.239 under 7.4.6; states a gap.,none
+HSE-143,7.4.9,240,yes,yes,yes,Verbatim on p.240 at the end of 7.4.9; 'needs to be considered' states a need.,none
+HSE-144,7.4.10,240,yes,yes,yes,Verbatim on p.240; states a gap.,none
