@@ -60,6 +60,7 @@ These numbers are **not** a reliability estimate. The author's coding is not gro
 3. **Unit preparation is not independent.** The validation units were cut and shuffled by Claude after it had seen the author's list of units (`unit-preparation.md`).
 4. **The identity question (Q6) is leading by design**, to measure induced response against spontaneous mention in Q2 and Q4.
 5. **A test run on the real data.** On 2026-11-29 Claude ran the new preparation tools on the 24 main sessions as a functional test (answers, a build with a mechanical draft of the Q4 segmentation, the lenient count) and saw the totals. The outputs were not kept or committed and no number from them is used; the units and the count are produced again from the committed tools (`tools/README-prep.md`).
+6. **Tools in the author's checks.** On 2026-11-29 the author checked a random 20% of the Q4 segmentation. To read the English answers the author used machine translation (Google Translate) and a general-purpose AI assistant (GPT). In one row of the check sheet, remarks that described units of another answer were present (text from such a tool); the author checked that answer again, confirmed its units, and the record was corrected. The verdicts are the author's. The check changed nothing in the segmentation.
 
 ## Check the files
 

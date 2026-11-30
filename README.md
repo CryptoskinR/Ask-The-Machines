@@ -106,7 +106,7 @@ ask-the-machines/
 [+] tags: codebook-v1.2-frozen (the freeze), v0.1.0-pre-analysis (archived release)
 [+] tools for unit preparation and the lenient identity count written and tested
     (tools/README-prep.md); no unit has been made yet
-[+] Q4 cut into 88 units and sealed (analysis/prep/); author's 20% check pending
+[+] Q4 cut into 88 units and sealed (analysis/prep/); 20% check done, no change
 [ ] main-data units, blind coding by three coders, comparison with industry documents
 ```
 

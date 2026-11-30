@@ -33,4 +33,4 @@ Exceptions in the validation units: the preparer had seen the author's list of u
 
 ## Q4 segmentation (2026-11-29)
 
-The 24 Q4 answers were cut into 88 units by Claude under Rule 1d, before any coding. The rules as applied, the numbers and the limits are in `analysis/prep/q4-segmentation-method.md`. The file stays private until the coders have finished and is fixed by the hash in `analysis/prep/q4-segmentation.sha256`. The author checks a random 20% (seed from the hash) before the build.
+The 24 Q4 answers were cut into 88 units by Claude under Rule 1d, before any coding. The rules as applied, the numbers and the limits are in `analysis/prep/q4-segmentation-method.md`. The file stays private until the coders have finished and is fixed by the hash in `analysis/prep/q4-segmentation.sha256`. The author checked a random 20% (5 of 24 answers, seed from the hash) on 2026-11-29: all ok, no change (`q4-segmentation-method.md`).
