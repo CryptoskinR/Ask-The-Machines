@@ -52,9 +52,9 @@ The seed in step 3 is a real choice: record it, keep it private (with the seed a
 - Batches of about 60 to 70 units for the coders, the author's 20% sample of units, and the coder-edition files.
 - Joining the IDV-coded units into the author's blind judgment sheet (it needs the coded files, so it belongs after step 5 of the plan).
 
-## Open point for the author
+## Decided: what the coders receive
 
-`analysis/codebook/coder-instructions.md` (frozen) says Q2, Q5 and Q6 "arrive as whole answers (`answer_id, question, text`)" and that the coder cuts Q2 into items. The validation files and `unit-preparation.md` instead give Q2 as unit rows with a rank (`unit_no`, `rank_if_any`), and the tool builds those. Decide before coding whether the instruction is read as "Q2 arrives already cut", or whether a dated clarification is added in the analysis README (the instructions file itself is frozen).
+Q2 goes to the coders as unit rows with a rank (1 to 5 and `final`), as the validation files did; Q5 and Q6 one row per answer. The decision, and how it relates to the frozen `coder-instructions.md`, is recorded in `analysis/unit-preparation.md` (decision of 2026-11-29).
 
 ## Record of use
 
