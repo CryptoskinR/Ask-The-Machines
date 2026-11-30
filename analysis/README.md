@@ -10,6 +10,7 @@ analysis/
 ├── FREEZE.md                   # what is frozen, checksums, how open points were closed
 ├── analysis-plan.md            # what will be computed and reported, set down before coding
 ├── unit-preparation.md         # how answers become blind units (procedure for the main data)
+├── prep/                       # redaction rules, Q4 segmentation method and seal
 ├── external-sources-criteria.md # how industry documents are chosen (committed before any search), with the Deviation log
 ├── external-sources/
 │   ├── search-log-2026-11-28.md      # queries, ranks and verdicts of the search run

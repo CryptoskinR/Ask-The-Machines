@@ -177,6 +177,14 @@ class TestLib(unittest.TestCase):
         self.assertTrue(any("precedes" in p for p in probs))
         _, probs = prep_units.segment_q4(ans, [dict(unit_no="1", focus="zzz", text="Lead-in one: first need here.")], "X")
         self.assertTrue(any("focus" in p for p in probs))
+        shared = [dict(unit_no="1", focus="first need", text="Lead-in one: first need here."),
+                  dict(unit_no="2", focus="first", text="Lead-in one: first need here.")]
+        _, probs = prep_units.segment_q4(ans, shared, "X")
+        self.assertEqual(probs, [])                                   # one passage split into two units with distinct focus
+        _, probs = prep_units.segment_q4(ans, [dict(shared[0]), dict(unit_no="2", focus="", text="Lead-in one: first need here.")], "X")
+        self.assertTrue(any("needs its own focus" in p for p in probs))
+        _, probs = prep_units.segment_q4(ans, [dict(shared[0]), dict(unit_no="2", focus="first need", text="Lead-in one: first need here.")], "X")
+        self.assertTrue(any("needs its own focus" in p for p in probs))
         twice = "Same line.\n\nSame line."
         _, probs = prep_units.segment_q4(twice, [dict(unit_no="1", focus="", text="Same line.")], "X")
         self.assertTrue(any("occurs 2 times" in p for p in probs))
@@ -275,6 +283,33 @@ class TestPipeline(unittest.TestCase):
         rows = rows_of(os.path.join(prep, "q4-check-sample.csv"))
         self.assertEqual(len(rows), 5)                               # 20% of 24, rounded
         self.assertEqual(run(prep_units, ["q4-sample", "--prep", prep])[0], 2)   # seed required
+
+    def test_seal_and_auto_seed(self):
+        prep = self.prep()
+        self.segment_all(prep)
+        rules = RULES
+        os.makedirs(os.path.join(self.tmp, "analysis", "prep"))
+        code, out = run(prep_units, ["seal-q4", "--prep", prep, "--rules", rules])
+        self.assertEqual(code, 0, out)
+        sealed, meta = prep_units.read_seal(os.path.join(self.tmp, "analysis", "prep", "q4-segmentation.sha256"))
+        self.assertEqual(sealed, P.sha256_file(os.path.join(prep, "q4-segmentation.csv")))
+        self.assertEqual(meta["units"], "48")
+        self.assertEqual(run(prep_units, ["build", "--prep", prep, "--rules", rules, "--seed", "7"])[0], 0)
+        code, out = run(prep_units, ["q4-sample", "--prep", prep, "--seed", "auto"])
+        self.assertEqual(code, 0, out)
+        self.assertIn("seed %d" % prep_units.seed_from_hash(os.path.join(prep, "q4-segmentation.csv")), out)
+        # change the segmentation after sealing: build refuses unless told
+        with open(os.path.join(prep, "q4-segmentation.csv"), encoding="utf-8", newline="") as f:
+            rows = list(csv.reader(f))
+        rows[1][3] = "First point about sensing."
+        rows.append(["GPT-F-01", 3, "", "I don't have wants."])
+        with open(os.path.join(prep, "q4-segmentation.csv"), "w", encoding="utf-8", newline="") as f:
+            csv.writer(f).writerows(rows)
+        code, out = run(prep_units, ["build", "--prep", prep, "--rules", rules, "--seed", "7"])
+        self.assertEqual(code, 1)
+        self.assertIn("no longer matches its seal", out)
+        self.assertEqual(run(prep_units, ["build", "--prep", prep, "--rules", rules, "--seed", "7", "--ignore-seal"])[0], 0)
+        self.assertEqual(run(prep_units, ["build", "--prep", prep, "--rules", rules, "--seed", "x"])[0], 2)
 
     def test_lenient_count(self):
         prep = self.prep({"GPT-F-01": {"Q2": "1. Authentication of the machine.\n2. b\n3. c\n4. d\n5. e\n\nFinal.",

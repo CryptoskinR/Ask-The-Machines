@@ -1,0 +1,7 @@
+# Seal of the Q4 segmentation. The file itself stays private until coding is finished;
+# this hash fixes its content. Any later change must be logged (analysis/unit-preparation.md).
+baa254035e063598b4b4c99fd998b37e371a6380b5ffc6fd5996fee19c2f114e  q4-segmentation.csv
+answers: 24
+units: 88
+sealed (UTC): 2026-11-29 19:46:39
+sample seed (first 8 hex digits of the hash as an integer): 3131200515

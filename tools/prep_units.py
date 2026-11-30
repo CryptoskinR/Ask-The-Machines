@@ -7,6 +7,11 @@ Commands (all take --prep DIR, default _private/prep, where prep_answers.py wrot
                 paragraph) to DIR/q4-segmentation-template.csv. A draft to edit, never a result.
   q4-sample     draw a seeded random share (default 20%) of the Q4 answers for the author's check of
                 the segmentation, with the answer and its units side by side (DIR/q4-check-sample.csv).
+                --seed auto takes the seed from the SHA-256 of the segmentation file (first 8 hex digits
+                as an integer), so that nobody can choose which answers get checked.
+  seal-q4       fix the segmentation: write its SHA-256 and the sample seed derived from it to
+                analysis/prep/q4-segmentation.sha256 (the file itself stays private). Later builds refuse a
+                segmentation that no longer matches the seal (--ignore-seal to override, and log why).
   build         make the units: Q2 items (rank 1 to 5) and final sentence, Q4 units from the
                 segmentation file, Q5 and Q6 whole answers; redact; random answer ids and order;
                 write units_BLIND.csv, key.csv and the logs to --out (default DIR/build); run all checks.
@@ -72,10 +77,13 @@ def q4_candidates(clean):
 
 def segment_q4(answer_text, rows, sid):
     """Validate the segmentation rows of one Q4 answer. Returns (units, problems);
-    units are (unit_no, focus, text) in order of appearance in the answer."""
-    problems, units = [], []
+    units are (unit_no, focus, text) in order of appearance in the answer.
+
+    A span may be used by more than one unit only when one sentence or passage is split into
+    units (rule 1d): then every use has its own non-empty focus, and the uses follow each other."""
+    problems, units, groups = [], [], []
     flat = ws(answer_text)
-    last_end = -1
+    last_end, last_span = -1, None
     for i, r in enumerate(sorted(rows, key=lambda x: int(x["unit_no"])), 1):
         if int(r["unit_no"]) != i:
             problems.append("%s Q4: unit_no %s out of sequence (expected %d)" % (sid, r["unit_no"], i))
@@ -95,13 +103,23 @@ def segment_q4(answer_text, rows, sid):
             continue
         if flat.count(t) > 1 and not (r.get("occurrence") or "").strip():
             problems.append("%s Q4 unit %d: text occurs %d times; give an occurrence number" % (sid, i, flat.count(t)))
-        if pos < last_end:
-            problems.append("%s Q4 unit %d: overlaps or precedes the previous unit" % (sid, i))
-        last_end = pos + len(t)
         focus = ws(r.get("focus") or "")
         if focus and focus not in t:
             problems.append("%s Q4 unit %d: focus is not a verbatim part of the text" % (sid, i))
+        span = (pos, pos + len(t))
+        if span == last_span:
+            groups[-1].append((i, focus))
+        else:
+            if pos < last_end:
+                problems.append("%s Q4 unit %d: overlaps or precedes the previous unit" % (sid, i))
+            groups.append([(i, focus)])
+        last_end, last_span = max(last_end, span[1]), span
         units.append((i, focus, t))
+    for g in groups:
+        if len(g) > 1:
+            foci = [f for _, f in g]
+            if not all(foci) or len(set(foci)) != len(foci):
+                problems.append("%s Q4 units %s: the same span is used by several units; each needs its own focus" % (sid, ", ".join(str(n) for n, _ in g)))
     return units, problems
 
 
@@ -292,12 +310,77 @@ def cmd_template(a):
     return 0
 
 
+SEAL_NAME = "q4-segmentation.sha256"
+
+
+def seal_path(a):
+    """analysis/prep/q4-segmentation.sha256 of the repository that holds --prep (…/_private/prep), or --seal."""
+    if getattr(a, "seal", None):
+        return a.seal
+    root = os.path.dirname(os.path.dirname(os.path.abspath(a.prep)))
+    return os.path.join(root, "analysis", "prep", SEAL_NAME)
+
+
+def seed_from_hash(path):
+    return int(P.sha256_file(path)[:8], 16)
+
+
+def read_seal(path):
+    """(sha256, dict of the other lines) from a seal file, or (None, {})."""
+    if not os.path.exists(path):
+        return None, {}
+    h, meta = None, {}
+    with open(path, encoding="utf-8") as f:
+        for l in f:
+            l = l.strip()
+            if not l or l.startswith("#"):
+                continue
+            if h is None and re.match(r"^[0-9a-f]{64}\s", l):
+                h = l.split()[0]
+            elif ":" in l:
+                k, v = l.split(":", 1)
+                meta[k.strip()] = v.strip()
+    return h, meta
+
+
+def cmd_seal(a):
+    segp = a.segmentation or os.path.join(a.prep, "q4-segmentation.csv")
+    seg = read_segmentation(segp)
+    answers = [r for r in read_answers(a.prep) if r["question"] == "Q4"]
+    problems = []
+    for r in answers:
+        if r["session_id"] not in seg:
+            problems.append("%s Q4: not segmented" % r["session_id"])
+            continue
+        _, pr = segment_q4(P.strip_markup(r["text_clean"]), seg[r["session_id"]], r["session_id"])
+        problems += pr
+    if problems:
+        print("\n".join("PROBLEM " + p for p in problems))
+        print("Not sealed: the segmentation has problems.")
+        return 1
+    h = P.sha256_file(segp)
+    units = sum(len(v) for v in seg.values())
+    with open(seal_path(a), "w", encoding="utf-8", newline="\n") as f:
+        f.write("# Seal of the Q4 segmentation. The file itself stays private until coding is finished;\n"
+                "# this hash fixes its content. Any later change must be logged (analysis/unit-preparation.md).\n")
+        f.write("%s  q4-segmentation.csv\n" % h)
+        f.write("answers: %d\nunits: %d\nsealed (UTC): %s\n" % (len(seg), units, time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime())))
+        f.write("sample seed (first 8 hex digits of the hash as an integer): %d\n" % int(h[:8], 16))
+    print("sealed: %s (%d answers, %d units)\nsample seed: %d\nwritten: %s" % (h, len(seg), units, int(h[:8], 16), seal_path(a)))
+    return 0
+
+
 def cmd_sample(a):
     answers = [r for r in read_answers(a.prep) if r["question"] == "Q4"]
     segp = os.path.join(a.prep, "q4-segmentation.csv")
     seg = read_segmentation(segp) if os.path.exists(segp) else {}
     n = max(1, round(len(answers) * a.share))
-    rng = random.Random(a.seed)
+    if a.seed == "auto":
+        if not os.path.exists(segp):
+            print("--seed auto needs the segmentation file at %s" % segp)
+            return 1
+        a.seed = seed_from_hash(segp)
+    rng = random.Random(int(a.seed))
     pick = sorted(rng.sample([r["session_id"] for r in answers], n))
     by = {r["session_id"]: r for r in answers}
     rows = []
@@ -307,7 +390,7 @@ def cmd_sample(a):
         rows.append([sid, P.strip_markup(by[sid]["text_clean"]), us, "", ""])
     path = os.path.join(a.prep, "q4-check-sample.csv")
     P.write_csv(path, ["session_id", "answer_text", "units", "segmentation_ok (yes/no/unsure)", "comment"], rows)
-    print("sample: %d of %d Q4 answers (seed %d): %s" % (n, len(answers), a.seed, ", ".join(pick)))
+    print("sample: %d of %d Q4 answers (seed %s): %s" % (n, len(answers), a.seed, ", ".join(pick)))
     print("written:", path)
     return 0
 
@@ -320,6 +403,11 @@ def cmd_build(a):
     seg = read_segmentation(segp) if os.path.exists(segp) else {}
     if not seg and not a.skip_q4:
         print("No Q4 segmentation file at %s. Use --skip-q4 for a partial build, or make the segmentation first." % segp)
+        return 1
+    sealed, _ = read_seal(seal_path(a))
+    if sealed and seg and not a.ignore_seal and P.sha256_file(segp) != sealed:
+        print("The Q4 segmentation no longer matches its seal (%s). Restore it, or log the change and seal again; "
+              "--ignore-seal overrides." % SEAL_NAME)
         return 1
     records, rlog, rflags, plog, problems = make_units(answers, seg, rules, a.skip_q4)
     if problems:
@@ -348,19 +436,28 @@ def cmd_check(a):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("command", choices=["template-q4", "q4-sample", "build", "check"])
+    ap.add_argument("command", choices=["template-q4", "q4-sample", "seal-q4", "build", "check"])
     ap.add_argument("--prep", default=os.path.join(P.ROOT, "_private", "prep"))
     ap.add_argument("--out", default=None)
     ap.add_argument("--rules", default=os.path.join(P.ROOT, "analysis", "prep", "redaction-rules.csv"))
     ap.add_argument("--segmentation", default=None)
-    ap.add_argument("--seed", type=int, default=None)
+    ap.add_argument("--seed", default=None, help="an integer; for q4-sample also 'auto' (from the hash of the segmentation file)")
     ap.add_argument("--share", type=float, default=0.2)
+    ap.add_argument("--seal", default=None, help="path of the seal file (default: analysis/prep/q4-segmentation.sha256)")
+    ap.add_argument("--ignore-seal", action="store_true", help="build although the segmentation differs from its seal (log why)")
     ap.add_argument("--skip-q4", action="store_true", help="build without Q4 units for answers not segmented yet (partial build)")
     a = ap.parse_args(argv)
     if a.command in ("build", "q4-sample") and a.seed is None:
         print("--seed is required for %s (record it; it stays private until all coders have finished)." % a.command)
         return 2
-    return dict(zip(["template-q4", "q4-sample", "build", "check"], [cmd_template, cmd_sample, cmd_build, cmd_check]))[a.command](a)
+    if a.command == "build":
+        try:
+            a.seed = int(a.seed)
+        except ValueError:
+            print("--seed for build must be an integer (auto is only for q4-sample)")
+            return 2
+    return dict(zip(["template-q4", "q4-sample", "seal-q4", "build", "check"],
+                    [cmd_template, cmd_sample, cmd_seal, cmd_build, cmd_check]))[a.command](a)
 
 
 if __name__ == "__main__":

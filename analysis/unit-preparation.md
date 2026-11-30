@@ -30,3 +30,7 @@ Exceptions in the validation units: the preparer had seen the author's list of u
 - **Q2** reaches the coders as unit rows cut by the preparer, as in the validation files: the numbered items with `rank_if_any` 1 to 5 and the sentence after the list with `rank_if_any` `final`, numbered `unit_no` 1 to 6 (Rules 1a and 1b of the codebook). **Q5 and Q6:** one row per answer. **Q4:** the units of this procedure, with `focus` where one passage is split.
 - `analysis/codebook/coder-instructions.md` (frozen, not edited) says that Q2, Q5 and Q6 "arrive as whole answers" and that for Q2 there is "one unit per numbered item, plus the final sentence as its own unit". For Q2 this is read as the definition of the units, which the preparer has already applied: the coder codes the rows and does not cut. The validation files already gave Q2 as unit rows with ranks under the same instruction text.
 - Effect: none on the codes by itself. The unit list and the ranks are fixed before coding and no coder can cut Q2 differently.
+
+## Q4 segmentation (2026-11-29)
+
+The 24 Q4 answers were cut into 88 units by Claude under Rule 1d, before any coding. The rules as applied, the numbers and the limits are in `analysis/prep/q4-segmentation-method.md`. The file stays private until the coders have finished and is fixed by the hash in `analysis/prep/q4-segmentation.sha256`. The author checks a random 20% (seed from the hash) before the build.

@@ -64,6 +64,7 @@ ask-the-machines/
 │   └── limitations.md        # known limits of the setup
 ├── analysis/                 # codebook, validation runs, analysis plan (no findings yet)
 │   ├── README.md  FREEZE.md  analysis-plan.md  unit-preparation.md
+│   ├── prep/                         # redaction rules, Q4 segmentation method and seal
 │   ├── external-sources-criteria.md   # how industry documents are chosen (committed before any search)
 │   ├── external-sources/              # search log and extraction scope for the industry document(s)
 │   ├── codebook/             # frozen v1.2, coder edition, keywords, validation set, history/
@@ -105,6 +106,7 @@ ask-the-machines/
 [+] tags: codebook-v1.2-frozen (the freeze), v0.1.0-pre-analysis (archived release)
 [+] tools for unit preparation and the lenient identity count written and tested
     (tools/README-prep.md); no unit has been made yet
+[+] Q4 cut into 88 units and sealed (analysis/prep/); author's 20% check pending
 [ ] main-data units, blind coding by three coders, comparison with industry documents
 ```
 

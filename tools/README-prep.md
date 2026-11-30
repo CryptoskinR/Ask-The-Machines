@@ -10,9 +10,10 @@ Everything private goes to `_private/prep/` (git-ignored), because those files n
 # 1. Read the 24 sessions, write the cleaned answers to Q2, Q4, Q5, Q6 (96 answers)
 python tools/prep_answers.py
 
-# 2. Q4 segmentation (manual). Make a draft to start from, edit it into _private/prep/q4-segmentation.csv
+# 2. Q4 segmentation (judgment, not a script). A draft to start from is optional; the segmentation lives in _private/prep/q4-segmentation.csv
 python tools/prep_units.py template-q4
-python tools/prep_units.py q4-sample --seed 20261201          # the author's 20% check (5 of 24 answers)
+python tools/prep_units.py seal-q4                            # fix its content: SHA-256 and sample seed to analysis/prep/q4-segmentation.sha256
+python tools/prep_units.py q4-sample --seed auto              # the author's 20% check (5 of 24 answers), seed taken from the hash
 
 # 3. Build the blind units (Q2, Q5, Q6 automatic; Q4 from the segmentation), the key and the logs
 python tools/prep_units.py build --seed 20261201              # --skip-q4 gives a partial build
@@ -26,6 +27,8 @@ python tools/idv_lenient_count.py --key _private/prep/build/key.csv
 # Tests (synthetic sessions only)
 python -m unittest discover -s tools/tests -v
 ```
+
+`build` refuses a segmentation that no longer matches its seal (`--ignore-seal` overrides; log why). Rules and numbers of the Q4 segmentation: `analysis/prep/q4-segmentation-method.md`.
 
 The seed in step 3 is a real choice: record it, keep it private (with the seed and the code anyone can rebuild the key), publish it with the key after all coders have finished.
 
@@ -48,7 +51,7 @@ The seed in step 3 is a real choice: record it, keep it private (with the seed a
 
 ## Not done by these tools
 
-- The Q4 segmentation itself (judgment, step 3 of the procedure, prepared by Claude and checked by the author on a random 20%).
+- The Q4 segmentation itself (judgment). It was cut by Claude (`analysis/prep/q4-segmentation-method.md`) and is checked by the author on a random 20%.
 - Batches of about 60 to 70 units for the coders, the author's 20% sample of units, and the coder-edition files.
 - Joining the IDV-coded units into the author's blind judgment sheet (it needs the coded files, so it belongs after step 5 of the plan).
 
