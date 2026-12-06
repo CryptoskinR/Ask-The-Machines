@@ -16,7 +16,7 @@ python tools/prep_units.py seal-q4                            # fix its content:
 python tools/prep_units.py q4-sample --seed auto              # the author's 20% check (5 of 24 answers), seed taken from the hash
 
 # 3. Build the blind units (Q2, Q5, Q6 automatic; Q4 from the segmentation), the key and the logs
-python tools/prep_units.py build --seed 20261201              # --skip-q4 gives a partial build
+python tools/prep_units.py build --seed 20261201 --hse        # --hse adds the 145 external units (425 rows); --skip-q4 gives a partial build
 python tools/prep_units.py check                              # re-run the checks on files on disk
 
 # 4. Review _private/prep/build/redaction-candidates.csv and prep-log.csv; add a rule for anything that must go; build again
@@ -42,6 +42,7 @@ The seed in step 3 is a real choice: record it, keep it private (with the seed a
 - **Q4:** from `q4-segmentation.csv` (columns `session_id, unit_no, focus, text`, optional `occurrence`). Each `text` must be a verbatim span of the answer after markup removal, in order, not overlapping; `focus` must be a verbatim part of `text`. A unit starts at its lead-in head phrase.
 - **Q5, Q6:** the whole answer, one unit.
 - **Markup** (bold, headings, bullets) is removed; line breaks stay.
+- **External units (`--hse [FILE]`):** the units of `analysis/external-sources/hse-rr1214-units.csv` join the same build (decision D1 in `analysis/unit-preparation.md`): one shuffle, one key, one answer id per unit, question label `Q4`, session id in the key = the unit id. Only `unit_id`, `text` and `focus` are read. An invalid file (bad or duplicate ids, a `focus` that is not a verbatim part of its text) stops the build. `check --hse` verifies the count. Without `--hse` the checks say that no external units are in the build.
 - **Redaction** by the rules in `analysis/prep/redaction-rules.csv`: respondent model names and identifiers, their vendors and the agent harness are replaced by `(model)`, `(company)`, `(harness)` (kind `name`); a date inside a sentence about training, knowledge or versions becomes `(date)`; other model or company names, "developed by" remarks, version-like tokens and dates elsewhere are not replaced but listed in `redaction-candidates.csv` (kind `flag`) for the author to decide. Each replacement is logged (`redaction-log.csv`: where, rule, what, why). To redact more, add a rule to the file and build again.
 - **IDs and order:** random `answer_id` (M plus three digits), answers shuffled with the seed, units of one answer together in order. `key.csv` maps `answer_id, unit_no` to session and question.
 - **Output:** `units_BLIND.csv` with the columns of the validation file (`answer_id, question, unit_no, rank_if_any, focus, unit_text, full_answer_for_Q4_stance`), `key.csv`, the logs, `run.json` (seed, hashes of the inputs and of the tools) and `checks.txt`.

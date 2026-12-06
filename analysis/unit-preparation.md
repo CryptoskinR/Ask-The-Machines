@@ -34,3 +34,18 @@ Exceptions in the validation units: the preparer had seen the author's list of u
 ## Q4 segmentation (2026-11-29)
 
 The 24 Q4 answers were cut into 88 units by Claude under Rule 1d, before any coding. The rules as applied, the numbers and the limits are in `analysis/prep/q4-segmentation-method.md`. The file stays private until the coders have finished and is fixed by the hash in `analysis/prep/q4-segmentation.sha256`. The author checked a random 20% (5 of 24 answers, seed from the hash) on 2026-11-29: all ok, no change (`q4-segmentation-method.md`).
+
+## Decision D1 of 2026-11-30: the external (HSE) units in the blind build
+
+Decided by the author before any unit was built. It follows the amendment of 2026-11-29 in `analysis-plan.md` (HSE units are coded with the same codebook, coders and procedure, "anonymised and shuffled together with the model units").
+
+- **One build, one key, one shuffle.** The 145 HSE units (`external-sources/hse-rr1214-units.csv`) and the 280 model units (Q2, Q4, Q5, Q6) go into one `units_BLIND.csv` of 425 rows (`prep_units.py build --hse`). They are shuffled together, not in a block, with one seed and one key.
+- **One answer id per HSE unit.** Each unit is its own answer (`answer_id` M###), so that the order of the document cannot be rebuilt from the ids. In `key.csv` the session id of such a row is the unit id (`HSE-001` ...), which links it to the public units file.
+- **Question label Q4.** HSE rows carry `question` = `Q4`, `unit_no` 1 and, where one passage was split (rule 1d), the `focus`. The same label avoids a column that tells the coder where a row comes from.
+- **What reaches the blind file.** `unit_id` (key only), `text` and `focus`. `section`, `page`, `kind` (quote or paraphrase), `other_locations` and `note` never do: they identify the source. `page` and the rest stay reachable through `unit_id` in the key.
+- **Stance column.** For an HSE row `full_answer_for_Q4_stance` holds the unit text itself, so the column looks the same for every Q4 row. Whether the coders receive this column at all, and how the stance of model answers is coded, is decision D3.
+- **Redaction.** Rules H01 to H05 replace the agency (`(agency)`), UKCA, PUWER, the country (`(country)`) and the report identifier. Every rule applies to every row, model rows included, so that no row differs by its source; the redaction log shows each hit. Rules F07 and F08 only list wording that points to a study context ("this report", "participants", "stakeholders") for the author's decision; the extracted quotes are not edited. The build also greps the blind file for these source names and fails if one is left.
+- **Checks.** Besides the existing checks, `build` and `check` verify that the HSE units are all there (`--hse`), each with its own answer id, one unit and the label Q4, and that the model counts (24 answers per question) are not affected by them.
+- **Validation of the HSE file.** Unit ids are of the form `HSE-nnn` and unique; a text shared by several units (a split passage) needs a different, verbatim `focus` for each (the same function as for model Q4 units). An invalid file stops the build.
+- **Limit.** Quotes keep their wording; for example many begin in lower case or lack a final full stop. A coder may suspect a different source from style alone. Blinding here means that no row names or is labelled by its source, not that the texts are indistinguishable.
+- **Not decided here.** Which units go to which coder batch (D3), coder procedure (D4), the rule for AI tools during the author's coding (D5), and the counting of HSE units in the free identity count (D2).

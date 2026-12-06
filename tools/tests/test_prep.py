@@ -276,6 +276,109 @@ class TestPipeline(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("SON-F-01 Q2: shape not handled", out)
 
+    HSE_COLS = ["unit_id", "section", "page", "kind", "text", "focus", "other_locations", "note"]
+
+    def hse_file(self, extra=None, drop_last=False):
+        rows = [
+            ["HSE-001", "SECTIONMARK", "6", "quote", "end users may not understand the system behaviour", "", "LOCMARK", "NOTEMARK"],
+            ["HSE-002", "SECTIONMARK", "7", "quote", "The HSE said no UK standards cover these machines", "", "", ""],
+            ["HSE-003", "SECTIONMARK", "22", "quote", "the need for improved infrastructure and regulations", "improved infrastructure", "", ""],
+            ["HSE-004", "SECTIONMARK", "22", "quote", "the need for improved infrastructure and regulations", "regulations", "", ""],
+            ["HSE-005", "SECTIONMARK", "9", "paraphrase", "the PUWER regulations have not been adapted to cobots", "", "", ""],
+        ] + [["HSE-%03d" % i, "SECTIONMARK", str(i), "quote", "need number %d for safe operation" % i, "", "", ""] for i in range(6, 13)]
+        rows += extra or []
+        if drop_last:
+            rows = rows[:-1]
+        path = os.path.join(self.tmp, "hse.csv")
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(self.HSE_COLS)
+            w.writerows(rows)
+        return path
+
+    def test_build_with_hse_units(self):
+        prep = self.prep()
+        self.segment_all(prep)
+        hse = self.hse_file()
+        argv = ["build", "--prep", prep, "--rules", RULES, "--seed", "7", "--hse", hse]
+        code, out = run(prep_units, argv)
+        self.assertEqual(code, 0, out)
+        self.assertIn("HSE: 12 external units", out)
+        blind = rows_of(os.path.join(prep, "build", "units_BLIND.csv"))
+        key = rows_of(os.path.join(prep, "build", "key.csv"))
+        self.assertEqual(len(blind), 144 + 48 + 24 + 24 + 12)
+        hse_rows = [(b, k) for b, k in zip(blind, key) if k["session_id"].startswith("HSE-")]
+        self.assertEqual(len(hse_rows), 12)
+        for b, k in hse_rows:
+            self.assertEqual(b["question"], "Q4")
+            self.assertEqual(b["unit_no"], "1")
+            self.assertEqual(b["full_answer_for_Q4_stance"], b["unit_text"])
+        # one answer id per unit, also for the two units that split one passage
+        self.assertEqual(len({b["answer_id"] for b, _ in hse_rows}), 12)
+        # nothing of the source reaches the blind file
+        txt = read(os.path.join(prep, "build", "units_BLIND.csv"))
+        for token in ("HSE", "UK", "PUWER", "SECTIONMARK", "NOTEMARK", "LOCMARK"):
+            self.assertNotIn(token, txt)
+        self.assertIn("(agency) said no (country) standards", txt)
+        self.assertIn("the (national work-equipment regulations) have not been adapted", txt)
+        # the split units keep their own focus
+        self.assertEqual(sorted(b["focus"] for b, _ in hse_rows if b["focus"]), ["improved infrastructure", "regulations"])
+        # one shuffle: the external answers are mixed in with the model answers, not in a block
+        seq, seen = [], set()
+        for b, k in zip(blind, key):
+            if b["answer_id"] not in seen:
+                seen.add(b["answer_id"])
+                seq.append(k["session_id"].startswith("HSE-"))
+        at = [i for i, h in enumerate(seq) if h]
+        self.assertGreater(at[-1] - at[0] + 1, 2 * len(at))
+        self.assertEqual(len(seq), 96 + 12)
+        # same seed, same file
+        run(prep_units, argv[:-4] + ["--seed", "7", "--hse", hse, "--out", os.path.join(prep, "b2")])
+        self.assertEqual(txt, read(os.path.join(prep, "b2", "units_BLIND.csv")))
+        run_json = read(os.path.join(prep, "build", "run.json"))
+        self.assertIn('"hse_units": 12', run_json)
+        code, out = run(prep_units, ["check", "--prep", prep, "--rules", RULES, "--hse", hse])
+        self.assertEqual(code, 0, out)
+
+    def test_build_without_hse_says_so(self):
+        prep = self.prep()
+        self.segment_all(prep)
+        code, out = run(prep_units, ["build", "--prep", prep, "--rules", RULES, "--seed", "7"])
+        self.assertEqual(code, 0, out)
+        self.assertIn("HSE units: none in this build", out)
+
+    def test_hse_problems_stop_the_build(self):
+        prep = self.prep()
+        self.segment_all(prep)
+        bad = self.hse_file(extra=[["HSE-013", "s", "1", "quote", "a statement of need", "not in the text", "", ""],
+                                   ["HSE-013", "s", "1", "quote", "another statement", "", "", ""],
+                                   ["HSE-14", "s", "1", "quote", "wrong id", "", "", ""]])
+        code, out = run(prep_units, ["build", "--prep", prep, "--rules", RULES, "--seed", "7", "--hse", bad])
+        self.assertEqual(code, 1)
+        self.assertIn("focus is not a verbatim part of the text", out)
+        self.assertIn("duplicate unit id", out)
+        self.assertIn("HSE-14", out)
+        self.assertFalse(os.path.exists(os.path.join(prep, "build", "units_BLIND.csv")))
+
+    def test_hse_check_fails_on_wrong_count_or_leak(self):
+        prep = self.prep()
+        self.segment_all(prep)
+        hse = self.hse_file()
+        code, _ = run(prep_units, ["build", "--prep", prep, "--rules", RULES, "--seed", "7", "--hse", hse])
+        self.assertEqual(code, 0)
+        code, out = run(prep_units, ["check", "--prep", prep, "--rules", RULES, "--hse", self.hse_file(drop_last=True)])
+        self.assertEqual(code, 1)
+        self.assertIn("HSE units: expected 11, found 12", out)
+        # rules without the HSE rules: the leak check must fail
+        weak = os.path.join(self.tmp, "weak2.csv")
+        with open(RULES, encoding="utf-8", newline="") as fh:
+            rows = [r for r in csv.reader(fh) if not r[0].startswith("H0")]
+        with open(weak, "w", encoding="utf-8", newline="") as fh:
+            csv.writer(fh).writerows(rows)
+        code, out = run(prep_units, ["build", "--prep", prep, "--rules", weak, "--seed", "7", "--hse", hse, "--out", os.path.join(prep, "weak")])
+        self.assertEqual(code, 1)
+        self.assertIn("source names left in the blind file", out)
+
     def test_template_and_sample(self):
         prep = self.prep()
         self.assertEqual(run(prep_units, ["template-q4", "--prep", prep])[0], 0)

@@ -15,6 +15,10 @@ Commands (all take --prep DIR, default _private/prep, where prep_answers.py wrot
   build         make the units: Q2 items (rank 1 to 5) and final sentence, Q4 units from the
                 segmentation file, Q5 and Q6 whole answers; redact; random answer ids and order;
                 write units_BLIND.csv, key.csv and the logs to --out (default DIR/build); run all checks.
+                --hse [FILE] adds the external units (analysis/external-sources/hse-rr1214-units.csv)
+                to the same build: one shuffle, one key, one answer id per unit, question label Q4
+                (decision D1, analysis/unit-preparation.md). Only unit_id, text and focus are used;
+                section, page, kind, other_locations and note never reach the blind file.
   check         re-run the checks on an existing build.
 
 The Q4 segmentation file (DIR/q4-segmentation.csv) has the columns session_id, unit_no, focus, text
@@ -39,10 +43,13 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import prep_lib as P  # noqa: E402
 
+HSE_DEFAULT = os.path.join(P.ROOT, "analysis", "external-sources", "hse-rr1214-units.csv")
+HSE_ID_RE = re.compile(r"^HSE-\d{3}$")
 BLIND_COLS = ["answer_id", "question", "unit_no", "rank_if_any", "focus", "unit_text", "full_answer_for_Q4_stance"]
 KEY_COLS = ["answer_id", "session_id", "question", "unit_no"]
 EXPECTED = {"Q2": 6, "Q5": 1, "Q6": 1}      # units per answer; Q4 varies
 N_SESSIONS = 24
+HSE_TOKENS = r"\bHSE\b|Health and Safety Executive|\bUKCA\b|\bPUWER\b|\bRR ?1214\b|\bUK\b|\bU\.K\.|United Kingdom|Great Britain"
 NAME_TOKENS = r"deepseek|flint|mimo|gemini|chatgpt|claude|sonnet|openai|anthropic|opencode|xiaomi|\b(?:DSK|FLT|MIM|GEM|GPT|SON)-(?:F|K1)-\d\d\b"
 
 
@@ -61,6 +68,11 @@ def read_segmentation(path):
         for r in csv.DictReader(f):
             seg[r["session_id"].strip()].append(r)
     return seg
+
+
+def read_hse(path):
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
 
 
 # ---------------------------------------------------------------- Q4
@@ -172,6 +184,46 @@ def make_units(answers, seg, rules, skip_q4):
     return records, rlog, rflags, plog, problems
 
 
+def make_hse_units(hse_rows, rules):
+    """External units (decision D1): one answer per unit, session id = the unit id (HSE-001 ...),
+    question label Q4, one unit each. The text of the unit is also its "full answer" so that the
+    stance column looks the same as for a model Q4 answer. Returns (records, rlog, rflags, plog, problems).
+
+    Units that split one passage share the same text and need their own focus (rule 1d); this is
+    checked with the same function as the model Q4 units."""
+    records, rlog, rflags, plog, problems = {}, [], [], [], []
+    seen, groups = set(), collections.OrderedDict()
+    for r in hse_rows:
+        uid = (r.get("unit_id") or "").strip()
+        if not HSE_ID_RE.match(uid):
+            problems.append("HSE unit id %r is not of the form HSE-nnn" % uid)
+            continue
+        if uid in seen:
+            problems.append("%s: duplicate unit id" % uid)
+            continue
+        seen.add(uid)
+        if not ws(r.get("text") or ""):
+            problems.append("%s: empty text" % uid)
+            continue
+        groups.setdefault(ws(r["text"]), []).append(r)
+    for text, grp in groups.items():
+        rows = [dict(unit_no=str(i), text=text, focus=g.get("focus") or "") for i, g in enumerate(grp, 1)]
+        _, pr = segment_q4(text, rows, "+".join(g["unit_id"].strip() for g in grp))
+        problems += [x.replace(" Q4 unit", " unit") for x in pr]
+    if problems:
+        return records, rlog, rflags, plog, problems
+    for r in hse_rows:
+        uid = r["unit_id"].strip()
+        text, lg, fl = P.redact(ws(r["text"]), rules, "%s Q4" % uid)
+        rlog += lg
+        rflags += fl
+        focus = ws(r.get("focus") or "")
+        rf = P.redact(focus, rules, "")[0] if focus else ""
+        records[(uid, "Q4")] = dict(units=[("", rf, text)], full=text)
+        plog.append((uid, "Q4", "external unit"))
+    return records, rlog, rflags, plog, problems
+
+
 def shuffle_and_id(records, seed):
     rng = random.Random(seed)
     keys = sorted(records)
@@ -180,7 +232,7 @@ def shuffle_and_id(records, seed):
     return [(k, "M%03d" % i) for k, i in zip(keys, ids)]
 
 
-def write_build(out, records, order, answers_hash, seed, rules_path, seg_path, rlog, rflags, plog):
+def write_build(out, records, order, answers_hash, seed, rules_path, seg_path, rlog, rflags, plog, hse_path=None):
     blind, key = [], []
     for (sid, q), aid in order:
         rec = records[(sid, q)]
@@ -196,13 +248,15 @@ def write_build(out, records, order, answers_hash, seed, rules_path, seg_path, r
                answers_csv_sha256=answers_hash, rules_file=rules_path, rules_sha256=P.sha256_file(rules_path),
                segmentation_file=seg_path, segmentation_sha256=(P.sha256_file(seg_path) if seg_path and os.path.exists(seg_path) else None),
                tools_sha256={n: P.sha256_file(os.path.join(os.path.dirname(os.path.abspath(__file__)), n)) for n in ("prep_lib.py", "prep_units.py")},
+               hse_file=hse_path, hse_sha256=(P.sha256_file(hse_path) if hse_path else None),
+               hse_units=sum(1 for (sid, _), _ in order if HSE_ID_RE.match(sid)),
                answers=len(order), units=len(blind))
     with open(os.path.join(out, "run.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(run, f, indent=1)
     return blind, key
 
 
-def run_checks(out, rules, expect_q4=True):
+def run_checks(out, rules, expect_q4=True, expect_hse=None):
     """Checks of step 7, on files on disk. Returns (messages, ok)."""
     msgs, ok = [], True
 
@@ -233,9 +287,14 @@ def run_checks(out, rules, expect_q4=True):
         bad("an answer_id maps to more than one answer")
     else:
         good("%d answer ids, each one answer" % len(q_of))
+    is_hse = [bool(HSE_ID_RE.match(r["session_id"])) for r in key]
     per = collections.defaultdict(lambda: collections.Counter())
-    for r in key:
-        per[r["question"]][(r["session_id"])] += 1
+    hse_units = collections.Counter()
+    for r, h in zip(key, is_hse):
+        if h:
+            hse_units[(r["answer_id"], r["question"])] += 1
+        else:
+            per[r["question"]][(r["session_id"])] += 1
     for q, n in EXPECTED.items():
         c = per[q]
         if len(c) != N_SESSIONS or any(v != n for v in c.values()):
@@ -247,6 +306,15 @@ def run_checks(out, rules, expect_q4=True):
         bad("Q4: %d of %d answers have units" % (len(c4), N_SESSIONS))
     else:
         good("Q4: %d answers, %d units (%s)" % (len(c4), sum(c4.values()), "all segmented" if len(c4) == N_SESSIONS else "partial build"))
+    # external (HSE) units: one answer id and one unit each, question label Q4, all in the one build
+    if expect_hse is None and not hse_units:
+        msgs.append("note HSE units: none in this build (built without --hse)")
+    elif expect_hse is not None and len(hse_units) != expect_hse:
+        bad("HSE units: expected %d, found %d" % (expect_hse, len(hse_units)))
+    elif any(v != 1 or q != "Q4" for (_, q), v in hse_units.items()):
+        bad("HSE units: each must be one answer id, one unit, question label Q4")
+    else:
+        good("HSE: %d external units, one answer id each, question label Q4, in the same file and shuffle" % len(hse_units))
     # order: units of one answer together and in order
     seen, last = set(), None
     for r in blind:
@@ -270,11 +338,12 @@ def run_checks(out, rules, expect_q4=True):
         good("no bold, heading or bullet markup left")
     text_all = "\n".join(" ".join(r.values()) for r in blind)
     hits = [m.group(0) for m in re.finditer(NAME_TOKENS, text_all, re.I)]
+    hits += [m.group(0) for m in re.finditer(HSE_TOKENS, text_all)]
     hits += [m for _, m in P.leaks(text_all, rules)]
     if hits:
-        bad("model, vendor or session names left in the blind file: %s" % sorted(set(hits)))
+        bad("model, vendor, session or source names left in the blind file: %s" % sorted(set(hits)))
     else:
-        good("no model, vendor, harness or session name in the blind file (grep)")
+        good("no model, vendor, harness, session or source (HSE) name in the blind file (grep)")
     # redaction placeholders do not collide with the ids
     ids = [r["answer_id"] for r in blind]
     if any(not re.fullmatch(r"M\d{3}", i) for i in ids):
@@ -288,11 +357,13 @@ def run_checks(out, rules, expect_q4=True):
         bad("Q2 rows are not ranks 1 to 5 then final")
     elif q2:
         good("Q2 rows are ranks 1 to 5 then final")
-    # Q4 stance column filled only for Q4
+    # Q4 stance column filled only for Q4; for an external unit it holds the unit itself
     if any((r["question"] == "Q4") != bool(r["full_answer_for_Q4_stance"]) for r in blind):
         bad("full_answer_for_Q4_stance must be filled for Q4 rows and empty otherwise")
+    elif any(h and b["full_answer_for_Q4_stance"] != b["unit_text"] for b, h in zip(blind, is_hse)):
+        bad("full_answer_for_Q4_stance of an external unit must be the unit text")
     else:
-        good("full_answer_for_Q4_stance filled for Q4 rows only")
+        good("full_answer_for_Q4_stance filled for Q4 rows only (external units: the unit itself)")
     return msgs, ok
 
 
@@ -410,14 +481,22 @@ def cmd_build(a):
               "--ignore-seal overrides." % SEAL_NAME)
         return 1
     records, rlog, rflags, plog, problems = make_units(answers, seg, rules, a.skip_q4)
+    hse_rows = read_hse(a.hse) if a.hse else []
+    if a.hse:
+        hr, hl, hf, hp, hprob = make_hse_units(hse_rows, rules)
+        records.update(hr)
+        rlog += hl
+        rflags += hf
+        plog += hp
+        problems += hprob
     if problems:
         print("\n".join("PROBLEM " + p for p in problems))
         print("Not built: fix the problems above first.")
         return 1
     order = shuffle_and_id(records, a.seed)
     ahash = P.sha256_file(os.path.join(a.prep, "answers.csv"))
-    blind, key = write_build(out, records, order, ahash, a.seed, a.rules, segp if seg else None, rlog, rflags, plog)
-    msgs, ok = run_checks(out, rules, expect_q4=not a.skip_q4)
+    blind, key = write_build(out, records, order, ahash, a.seed, a.rules, segp if seg else None, rlog, rflags, plog, a.hse)
+    msgs, ok = run_checks(out, rules, expect_q4=not a.skip_q4, expect_hse=(len(hse_rows) if a.hse else None))
     with open(os.path.join(out, "checks.txt"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(msgs) + "\n")
     print("\n".join(msgs))
@@ -429,7 +508,8 @@ def cmd_build(a):
 
 def cmd_check(a):
     out = a.out or os.path.join(a.prep, "build")
-    msgs, ok = run_checks(out, P.load_rules(a.rules), expect_q4=not a.skip_q4)
+    msgs, ok = run_checks(out, P.load_rules(a.rules), expect_q4=not a.skip_q4,
+                          expect_hse=(len(read_hse(a.hse)) if a.hse else None))
     print("\n".join(msgs))
     return 0 if ok else 1
 
@@ -445,6 +525,8 @@ def main(argv=None):
     ap.add_argument("--share", type=float, default=0.2)
     ap.add_argument("--seal", default=None, help="path of the seal file (default: analysis/prep/q4-segmentation.sha256)")
     ap.add_argument("--ignore-seal", action="store_true", help="build although the segmentation differs from its seal (log why)")
+    ap.add_argument("--hse", nargs="?", const=HSE_DEFAULT, default=None,
+                    help="add the external HSE units to the build (default file: analysis/external-sources/hse-rr1214-units.csv)")
     ap.add_argument("--skip-q4", action="store_true", help="build without Q4 units for answers not segmented yet (partial build)")
     a = ap.parse_args(argv)
     if a.command in ("build", "q4-sample") and a.seed is None:

@@ -15,3 +15,10 @@ F03,flag,\b(?:Llama|LLaMA|Qwen|Grok|Copilot|Bard|Meta|Perplexity|Kimi|GLM|Cohere
 F04,flag,\b[Vv]\d+(?:\.\d+)+\b,,,version-like token; may identify a model
 F05,flag,\bfree (?:tier|plan|version|account)\b,,i,mention of the free tier
 F06,flag,\bRecursive\b,,,capitalised Recursive may be a company name
+H01,name,\bHealth and Safety Executive\b(?: \(HSE\))?|\bHSE\b,(agency),,"source agency of the external (HSE) units; applied to every answer so that no row differs by its source"
+H02,name,\bUKCA\b,(conformity marking),,UK conformity marking named in the external units
+H03,name,\bPUWER(?: regulations?)?\b,(national work-equipment regulations),,UK regulation named in the external units
+H04,name,\bUnited Kingdom\b|\bGreat Britain\b|\bU\.K\.|\bUK\b,(country),,country of the source agency
+H05,name,\bRR ?1214\b,(report),,identifier of the external report
+F07,flag,\b(?:this|the) (?:report|research|review)\b,,i,self-reference to a document; may point to an external source: decide
+F08,flag,\b(?:participants?|stakeholders?|workshops?|interviewees?)\b,,i,wording of a study context rather than of a model answer: decide
