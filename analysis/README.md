@@ -9,8 +9,11 @@ analysis/
 ├── README.md                   # this file
 ├── FREEZE.md                   # what is frozen, checksums, how open points were closed
 ├── analysis-plan.md            # what will be computed and reported, set down before coding
-├── unit-preparation.md         # how answers become blind units (procedure for the main data)
-├── prep/                       # redaction rules, Q4 segmentation method and seal
+├── unit-preparation.md         # how answers become blind units (procedure for the main data, incl. the HSE units, D1)
+├── prep/
+│   ├── redaction-rules.csv         # names, flags and replacements applied to every blind row (incl. the HSE rules)
+│   ├── q4-segmentation-method.md   # how the 24 Q4 answers were cut into 88 units, and the 20% check
+│   └── q4-segmentation.sha256      # seal of the (private) segmentation file, with the sample seed
 ├── external-sources-criteria.md # how industry documents are chosen (committed before any search), with the Deviation log
 ├── external-sources/
 │   ├── search-log-2026-11-28.md      # queries, ranks and verdicts of the search run

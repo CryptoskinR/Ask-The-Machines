@@ -59,6 +59,21 @@ Written before any coding of the main data and before any count from the extract
 
 **Further documents.** None are added. A second search round can only be started through the Deviation log, with its queries committed first (`external-sources-criteria.md`, item 4 of the 2026-11-28 entry). If that happens, this amendment is revised with a date.
 
+## Amendment of 2026-11-30: the identity counts for the external units (decision D2) **[decided]**
+
+Written before any count of the identity indicators on the HSE units or on the unit-level texts of the main data (no such count has been made). It adds one descriptive count and defines the HSE side of the three identity counts named in the amendment of 2026-11-29. It does not change the codebook, the frozen keyword list, the main units or the counts of the section "Identity: three counts, reported together" for the model answers.
+
+**Problem.** The lenient indicator is one yes or no per answer. A model answer (the whole Q2 list, Q4 or Q5) is long; an HSE unit is one short stated need, and the report has units, not answers. A share of units with a hit cannot be set beside a share of answers with a hit: length alone raises the second.
+
+**Decision.**
+- **Models, as planned.** Strict (primary code IDV, per unit), lenient raw (per answer, Q2, Q4, Q5; Q6 excluded) and lenient adjudicated (per answer) stay exactly as above.
+- **Added, for the comparison: the same indicators per unit.** The 15 frozen patterns are applied to every Q2, Q4 and Q5 unit of the blind build (Q6 excluded), model units and HSE units together (`idv_lenient_count.py --units`). The author judges every unit with a hit, and every IDV-coded unit, blind to the source, on one sheet with model and HSE units mixed ("expresses a need for proving or verifying who or what the system is: yes / no").
+- **HSE side.** Strict: HSE units with primary code IDV out of 145. Lenient raw and adjudicated: per unit. HSE has no per-answer count.
+- **The groups are compared only per unit.** A rate per answer for the models and a rate per unit for HSE are never put side by side or compared.
+- **Text.** The unit count runs on the unit text as built (redacted). The tool checks that no redaction replacement matches a pattern, so the count equals the count on the original text. The per-answer count still runs on unredacted answers.
+- **Same as for the other HSE results:** descriptive, no inferential test, every count reported whatever its direction, kept out of the OTH checkpoint and the models' kappa.
+- **Limit stated next to the numbers:** one document, short extracted statements of need, and a unit of the models is a part of an answer cut by the preparer (Rules 1a to 1d), so unit lengths still differ between the groups.
+
 ## Reporting **[decided]**
 
 Limitations in `protocol/limitations.md`, validation caveats in `analysis/validation/README.md`, the exposure of Claude to the main data in `analysis/README.md`. Deviations from this plan are listed in the article and in this folder.

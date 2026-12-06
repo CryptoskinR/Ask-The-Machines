@@ -64,7 +64,7 @@ ask-the-machines/
 │   └── limitations.md        # known limits of the setup
 ├── analysis/                 # codebook, validation runs, analysis plan (no findings yet)
 │   ├── README.md  FREEZE.md  analysis-plan.md  unit-preparation.md
-│   ├── prep/                         # redaction rules, Q4 segmentation method and seal
+│   ├── prep/                         # redaction-rules.csv, q4-segmentation-method.md, q4-segmentation.sha256 (seal)
 │   ├── external-sources-criteria.md   # how industry documents are chosen (committed before any search)
 │   ├── external-sources/              # search log and extraction scope for the industry document(s)
 │   ├── codebook/             # frozen v1.2, coder edition, keywords, validation set, history/
@@ -78,10 +78,17 @@ ask-the-machines/
 │   ├── check_coder_output.py # QA of a coder CSV against its blind units file
 │   ├── score_coder_vs_dev.py # compare a coder CSV with the development coding
 │   ├── make_coder_edition.py # coder edition of the codebook
-│   └── strip_labels.py       # remove pilot example labels
+│   ├── strip_labels.py       # remove pilot example labels
+│   ├── README-prep.md        # how to run the unit-preparation and lenient-count tools
+│   ├── prep_answers.py       # reads the 24 sessions, writes the cleaned answers (Q2, Q4, Q5, Q6)
+│   ├── prep_lib.py           # shared code: parsing, markup removal, Q2 split, redaction
+│   ├── prep_units.py         # blind units: Q4 segmentation and seal, build (incl. HSE units), checks
+│   ├── idv_lenient_count.py  # lenient identity count, per answer and per unit
+│   ├── LICENSE               # MIT, for the code in tools/
+│   └── tests/                # unit tests on synthetic data only (test_prep.py, test_hse_units.py)
 ├── round-1/                  # main run, replicate 1 (12 sessions)
 ├── round-2/                  # main run, replicate 2 (12 sessions)
-│   ├── run-log.csv  timing.csv  anomalies.md  REDACTIONS.md  checksums.sha256
+│   ├── README.md  run-log.csv  timing.csv  anomalies.md  REDACTIONS.md  checksums.sha256
 │   └── models/<model>/raw/ (JSON or copied text) and view/ (derived Markdown)
 ├── pilot-1/                  # protocol v2 pilot; not pooled with the rounds
 └── pilot-0/                  # protocol v1 pilot; closed, known flaws
@@ -107,6 +114,9 @@ ask-the-machines/
 [+] tools for unit preparation and the lenient identity count written and tested
     (tools/README-prep.md); no unit has been made yet
 [+] Q4 cut into 88 units and sealed (analysis/prep/); 20% check done, no change
+[+] decided and implemented before any unit was built: the HSE units join the one blind
+    build, one shuffle, one key (D1); the lenient identity count is also made per unit so
+    that HSE can be compared (D2, analysis-plan.md, amendment of 2026-11-30)
 [ ] main-data units, blind coding by three coders, comparison with industry documents
 ```
 
@@ -151,8 +161,8 @@ python tools/check_coder_output.py coder-output.csv answers_to_code_BLIND.csv
 
 # Unit preparation and the lenient identity count (see tools/README-prep.md)
 python tools/prep_answers.py
-python tools/prep_units.py build --seed <seed>
-python tools/idv_lenient_count.py --key _private/prep/build/key.csv
+python tools/prep_units.py build --seed <seed> --hse     # --hse: the 145 external units join the blind build
+python tools/idv_lenient_count.py --key _private/prep/build/key.csv --units _private/prep/build/units_BLIND.csv
 python -m unittest discover -s tools/tests -v
 
 # Before every push

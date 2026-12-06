@@ -435,6 +435,49 @@ class TestPipeline(unittest.TestCase):
         self.assertIn("1 answer(s) with hits have no answer_id", out)
         self.assertTrue(all(r["answer_id"].startswith("M") for r in sheet))
 
+    def test_lenient_count_per_unit_with_hse(self):
+        prep = self.prep({"GPT-F-01": {"Q5": "I would keep verification of who or what I am."}})
+        self.segment_all(prep)
+        hse = self.hse_file(extra=[["HSE-013", "SECTIONMARK", "9", "quote", "robots need a way to verify who they are", "", "", ""]])
+        self.assertEqual(run(prep_units, ["build", "--prep", prep, "--rules", RULES, "--seed", "7", "--hse", hse])[0], 0)
+        base = ["--answers", os.path.join(prep, "answers.csv"), "--keywords", KEYWORDS, "--rules", RULES,
+                "--key", os.path.join(prep, "build", "key.csv"), "--out", os.path.join(prep, "lenient"), "--no-frozen-check"]
+        units = os.path.join(prep, "build", "units_BLIND.csv")
+        code, out = run(idv_lenient_count, base + ["--units", units])
+        self.assertEqual(code, 0, out)
+        self.assertIn("no redaction replacement matches a lenient pattern", out)
+        rows = rows_of(os.path.join(prep, "lenient", "lenient-by-unit.csv"))
+        self.assertEqual(len(rows), 144 + 48 + 24 + 13)               # Q2, Q4, Q5 units of the models, all 13 external units
+        self.assertEqual(sum(1 for r in rows if r["group"] == "HSE"), 13)
+        self.assertEqual({r["question"] for r in rows}, {"Q2", "Q4", "Q5"})   # Q6 excluded
+        h = [r for r in rows if r["session_id"] == "HSE-013"][0]
+        self.assertEqual((h["group"], h["yes"]), ("HSE", "1"))
+        g = [r for r in rows if r["session_id"] == "GPT-F-01" and r["question"] == "Q5"][0]
+        self.assertEqual((g["group"], g["yes"]), ("models", "1"))
+        self.assertIn("units yes / units, HSE:", read(os.path.join(prep, "lenient", "lenient-summary.txt")))
+        sheet = rows_of(os.path.join(prep, "lenient", "lenient-unit-hits_BLIND.csv"))
+        ids = {r["answer_id"] for r in sheet}
+        self.assertIn(h["answer_id"], ids)
+        self.assertIn(g["answer_id"], ids)
+        self.assertEqual(len(sheet), sum(int(r["yes"]) for r in rows))
+        self.assertNotIn("group", " ".join(sheet[0].keys()))
+        sheet_txt = read(os.path.join(prep, "lenient", "lenient-unit-hits_BLIND.csv"))
+        for token in ("HSE", "SECTIONMARK", "GPT-F-01"):
+            self.assertNotIn(token, sheet_txt)
+        # needs the key
+        code, out = run(idv_lenient_count, ["--answers", os.path.join(prep, "answers.csv"), "--keywords", KEYWORDS, "--rules", RULES,
+                                           "--out", os.path.join(prep, "l2"), "--no-frozen-check", "--units", units])
+        self.assertEqual(code, 1)
+        self.assertIn("--units needs --key", out)
+
+    def test_no_redaction_replacement_matches_a_lenient_pattern(self):
+        block, _ = idv_lenient_count.load_patterns(KEYWORDS)
+        import re
+        rx = [re.compile(b, re.I) for b in block]
+        for r in P.load_rules(RULES):
+            if r["kind"] in ("name", "text") and r["replacement"]:
+                self.assertFalse(any(x.search(r["replacement"]) for x in rx), r["id"])
+
     def test_lenient_frozen_check(self):
         prep = self.prep()
         kw = os.path.join(self.tmp, "kw")
