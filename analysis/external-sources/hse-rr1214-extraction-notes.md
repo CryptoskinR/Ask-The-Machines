@@ -36,3 +36,7 @@ Script check after the finding: for all 132 quotes the exact text was searched i
 Section 2.10.3 introduces its list as AI risks "that need to be addressed"; its seven items are units on that basis, although several describe a risk.
 
 The remaining 116 units were not hand-checked; the 20% sample found no wrong text and one wrong page (now fixed, plus its twin), so the rest are treated as unchecked but consistent with the script checks above.
+
+## Corrections after the extraction
+
+**2026-11-30, before any coding.** Building units from this file showed that the `focus` of two units was not a verbatim part of their `text` (HSE-018 "improved regulations", text "the need for improved infrastructure and regulations"; HSE-080 "the use of open-source code in autonomous machinery development", text ending at "open-source code"). The focus labels had been typed by hand and, unlike Q4, were never checked by script. Corrected to "regulations" and "the use of open-source code"; the original values are kept in each unit's `note`. All 145 rows were checked: these were the only two. No `text` changed. A test (`tools/tests/test_hse_units.py`) now checks the file: unique ids, quotes of at most 25 words, every focus a verbatim part of its text.
