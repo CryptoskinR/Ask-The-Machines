@@ -59,7 +59,7 @@ Written before any coding of the main data and before any count from the extract
 
 **Further documents.** None are added. A second search round can only be started through the Deviation log, with its queries committed first (`external-sources-criteria.md`, item 4 of the 2026-11-28 entry). If that happens, this amendment is revised with a date.
 
-## Amendment of 2026-11-30: the identity counts for the external units (decision D2) **[decided]**
+## Amendment of 2026-12-06: the identity counts for the external units (decision D2) **[decided]**
 
 Written before any count of the identity indicators on the HSE units or on the unit-level texts of the main data (no such count has been made). It adds one descriptive count and defines the HSE side of the three identity counts named in the amendment of 2026-11-29. It does not change the codebook, the frozen keyword list, the main units or the counts of the section "Identity: three counts, reported together" for the model answers.
 
@@ -73,6 +73,17 @@ Written before any count of the identity indicators on the HSE units or on the u
 - **Text.** The unit count runs on the unit text as built (redacted). The tool checks that no redaction replacement matches a pattern, so the count equals the count on the original text. The per-answer count still runs on unredacted answers.
 - **Same as for the other HSE results:** descriptive, no inferential test, every count reported whatever its direction, kept out of the OTH checkpoint and the models' kappa.
 - **Limit stated next to the numbers:** one document, short extracted statements of need, and a unit of the models is a part of an answer cut by the preparer (Rules 1a to 1d), so unit lengths still differ between the groups.
+
+## Amendment of 2026-12-06: batches and the author's sample (decision D3) **[decided]**
+
+Written before any coding of the main data. It replaces the wording "a random 20% sample of units coded by the author" in the section "Coders and agreement" (marked **[proposed]**) and fixes how the units reach the coders. It does not change the codebook, the units, the other two coders or the agreement measures.
+
+- **Batches.** The blind units (model units and external units, one shuffle) are cut, in their shuffled order, into batches of about 61 rows (never more than 70; seven for 425 rows) at answer boundaries: all rows of an answer are in one batch. Every coder receives the same batches (`tools/make_coder_batches.py batches`).
+- **The author's sample is of answers, not of units.** A Q2 list and the Q4 stance cannot be coded from a single unit row, and a sample of units would cut answers apart. The sample is 20% of the answers, rounded to the nearest whole number, drawn separately in five strata (Q2, Q4 answers of the models, Q5, Q6, external units) so that no kind of answer is missed. Within a stratum every answer has the same chance, so every answer has about a 20% chance of being in the sample (about 49 answers and 87 rows).
+- **Seed.** The first 8 hex digits of the SHA-256 of `units_BLIND.csv`, read as an integer, taken after the file is committed and before any coder has seen it (`make_coder_batches.py sample`, which needs the key and is run by the author). Nobody can choose the sample.
+- **What the author codes.** The sample file in the format of the batches, with the coder instructions and the coder edition of the codebook (`analysis/coding/coder-instructions_CODER.md`), blind to the source of each row. The author's agreement with each other coder is computed on the sample rows only, as stated above, and reported with that limit.
+- **Stance.** Coders give a stance value on every Q4 row, as the coder instructions require. For external units the value has no meaning (it is about a model wanting something) and is not used in the analysis.
+- **Coder materials.** The frozen coder edition of the codebook is used unchanged. The master `coder-instructions.md` is frozen and describes a different input layout; the instructions for the main coding are a separate file derived from the instructions of validation run 2 (`analysis/coding/`), changed only in the name of the input file, one sentence about answers staying whole in a batch, and the removal of a sentence that was specific to the validation items.
 
 ## Reporting **[decided]**
 

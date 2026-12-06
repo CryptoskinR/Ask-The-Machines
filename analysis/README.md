@@ -22,6 +22,8 @@ analysis/
 │   ├── hse-rr1214-spotcheck.csv      # the author's 20% check of the units, with actions taken
 │   ├── hse-rr1214-not-extracted.csv  # statements considered and left out, with reasons
 │   └── hse-rr1214-extraction-notes.md # method, judgment calls and the 20% spot-check sample
+├── coding/
+│   └── coder-instructions_CODER.md   # instructions for the coders of the main data (the master instructions stay frozen)
 ├── codebook/
 │   ├── codebook-v1.2.md              # master codebook (12 codes, numbered rules, examples with labels)
 │   ├── codebook-v1.2_CODER.md        # coder edition: same rules and categories, no changelog/pilot results/labels

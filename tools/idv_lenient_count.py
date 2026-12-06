@@ -22,7 +22,7 @@ Writes to --out:
                                context (redacted with the same rules as the units), and empty
                                "judgment" and "comment" columns for the author's blind judgment
 
-Second level, --units (decision D2, analysis/analysis-plan.md, amendment of 2026-11-30): the same 15 patterns
+Second level, --units (decision D2, analysis/analysis-plan.md, amendment of 2026-12-06): the same 15 patterns
 applied to every Q2, Q4 and Q5 UNIT of units_BLIND.csv (Q6 excluded), model units and external (HSE) units
 together, needs --key. The external units have no answers, so this is the level at which the two groups can be
 compared; a rate per unit and a rate per answer are never compared with each other. The text is the unit text

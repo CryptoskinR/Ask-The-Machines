@@ -24,6 +24,11 @@ python tools/prep_units.py check                              # re-run the check
 # 5. The lenient identity count and the author's blind judgment sheet
 python tools/idv_lenient_count.py --key _private/prep/build/key.csv --units _private/prep/build/units_BLIND.csv   # --units: also per unit, with the HSE units (D2)
 
+# 6. Coder batches and the author's 20% sample (D3); the sample needs the key, so the author runs it
+python tools/make_coder_batches.py batches --units _private/prep/build/units_BLIND.csv --out _private/coding
+python tools/make_coder_batches.py sample  --units _private/prep/build/units_BLIND.csv --key _private/prep/build/key.csv --out _private/coding
+python tools/make_coder_batches.py check   --units _private/prep/build/units_BLIND.csv --out _private/coding
+
 # Tests (synthetic sessions only)
 python -m unittest discover -s tools/tests -v
 ```
@@ -47,6 +52,8 @@ The seed in step 3 is a real choice: record it, keep it private (with the seed a
 - **IDs and order:** random `answer_id` (M plus three digits), answers shuffled with the seed, units of one answer together in order. `key.csv` maps `answer_id, unit_no` to session and question.
 - **Output:** `units_BLIND.csv` with the columns of the validation file (`answer_id, question, unit_no, rank_if_any, focus, unit_text, full_answer_for_Q4_stance`), `key.csv`, the logs, `run.json` (seed, hashes of the inputs and of the tools) and `checks.txt`.
 - **Checks** (step 7 of the procedure): rows per question (Q2 24 x 6, Q5 24, Q6 24, Q4 every answer segmented); every unit a verbatim span of the redacted answer; key and blind file agree row by row; units of one answer together; no empty text; no markup left; no model, vendor, harness or session name left, tested twice (the rules, and a separate name grep); Q2 ranks 1 to 5 then `final`; the stance column filled for Q4 rows only. Exit code 1 if any fails.
+
+**`make_coder_batches.py`** (decision D3) works on `units_BLIND.csv`: `batches` cuts it at answer boundaries into batches of at most 70 rows (about 61 for 425 rows) with a manifest of counts and hashes, `sample` draws the author's 20% of the answers in five strata with a seed taken from the hash of the file (it needs the key), and `check` verifies that nothing is lost, duplicated or split. Output folder: `_private/coding` (private until coding is finished).
 
 **`idv_lenient_count.py`** applies the 15 frozen patterns to the full text of each Q2, Q4 and Q5 answer (Q6 excluded), markdown symbols removed, case-insensitive, and gives a yes or no per answer. The patterns are read from the machine-readable block of `analysis/codebook/idv-lenient-keywords.md`; the tool checks that the block and the table of that file agree and that the file's hash is the frozen one. It runs on the cleaned but **not redacted** answers, so the count does not depend on redaction. With `--key` it writes `lenient-hits_BLIND.csv`: one row per answer with a hit, the `answer_id` only, each hit in context (redacted with the same rules as the units) and empty `judgment` and `comment` columns for the author's blind judgment. Per-pattern counts (`lenient-pattern-counts.csv`) show which patterns produce the false positives. The summary by model and condition names the models, so it stays private until coding is finished. **`--units units_BLIND.csv`** (needs `--key`; decision D2) applies the same patterns to every Q2, Q4 and Q5 unit of the blind build, model units and external (HSE) units together, since the external units have no answers: it writes `lenient-by-unit.csv`, `lenient-unit-pattern-counts.csv`, the unit part of the summary and `lenient-unit-hits_BLIND.csv` (one row per unit with a hit, `answer_id` only, no group) for the author's blind judgment. It checks that no redaction replacement matches a pattern. Rates per unit and per answer are never compared with each other.
 

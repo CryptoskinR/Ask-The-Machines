@@ -22,7 +22,7 @@
 
 ![type](https://img.shields.io/badge/type-research_protocol_%2B_data-00FF41?style=flat-square&labelColor=0D0D0D) ![protocol](https://img.shields.io/badge/protocol-v2-00FF41?style=flat-square&labelColor=0D0D0D) ![data](https://img.shields.io/badge/data-24_main_sessions-00FF41?style=flat-square&labelColor=0D0D0D) ![analysis](https://img.shields.io/badge/analysis-codebook_v1.2_frozen_coding_pending-00FF41?style=flat-square&labelColor=0D0D0D) ![data_license](https://img.shields.io/badge/data_license-CC_BY_4.0-00FF41?style=flat-square&labelColor=0D0D0D&logo=creativecommons&logoColor=black) ![code_license](https://img.shields.io/badge/code_license-MIT-00FF41?style=flat-square&labelColor=0D0D0D&logo=opensourceinitiative&logoColor=black)
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24703640-00FF41?style=flat-square&labelColor=0D0D0D)](https://doi.org/10.5281/zenodo.24617970)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24617970-00FF41?style=flat-square&labelColor=0D0D0D)](https://doi.org/10.5281/zenodo.24617970)
 
 </div>
 
@@ -68,6 +68,7 @@ ask-the-machines/
 │   ├── external-sources-criteria.md   # how industry documents are chosen (committed before any search)
 │   ├── external-sources/              # search log and extraction scope for the industry document(s)
 │   ├── codebook/             # frozen v1.2, coder edition, keywords, validation set, history/
+│   ├── coding/               # coder instructions for the main coding
 │   └── validation/           # two test runs of the codebook with a second coder
 ├── tools/                    # MIT (tools/LICENSE)
 │   ├── check_session.py      # QA of an OpenCode JSON export
@@ -84,8 +85,9 @@ ask-the-machines/
 │   ├── prep_lib.py           # shared code: parsing, markup removal, Q2 split, redaction
 │   ├── prep_units.py         # blind units: Q4 segmentation and seal, build (incl. HSE units), checks
 │   ├── idv_lenient_count.py  # lenient identity count, per answer and per unit
+│   ├── make_coder_batches.py # coder batches and the author's 20% sample of answers
 │   ├── LICENSE               # MIT, for the code in tools/
-│   └── tests/                # unit tests on synthetic data only (test_prep.py, test_hse_units.py)
+│   └── tests/                # unit tests on synthetic data only (test_prep.py, test_hse_units.py, test_batches.py)
 ├── round-1/                  # main run, replicate 1 (12 sessions)
 ├── round-2/                  # main run, replicate 2 (12 sessions)
 │   ├── README.md  run-log.csv  timing.csv  anomalies.md  REDACTIONS.md  checksums.sha256
@@ -116,7 +118,10 @@ ask-the-machines/
 [+] Q4 cut into 88 units and sealed (analysis/prep/); 20% check done, no change
 [+] decided and implemented before any unit was built: the HSE units join the one blind
     build, one shuffle, one key (D1); the lenient identity count is also made per unit so
-    that HSE can be compared (D2, analysis-plan.md, amendment of 2026-11-30)
+    that HSE can be compared (D2, analysis-plan.md, amendment of 2026-12-06)
+[+] coder batches (about 61 rows, answers kept whole), the author's 20% sample (of answers,
+    five strata, seed from the hash of the units file) and the coder instructions for the
+    main coding decided before any coding (D3, analysis-plan.md, amendment of 2026-12-06)
 [ ] main-data units, blind coding by three coders, comparison with industry documents
 ```
 
@@ -163,6 +168,7 @@ python tools/check_coder_output.py coder-output.csv answers_to_code_BLIND.csv
 python tools/prep_answers.py
 python tools/prep_units.py build --seed <seed> --hse     # --hse: the 145 external units join the blind build
 python tools/idv_lenient_count.py --key _private/prep/build/key.csv --units _private/prep/build/units_BLIND.csv
+python tools/make_coder_batches.py batches --units _private/prep/build/units_BLIND.csv --out _private/coding
 python -m unittest discover -s tools/tests -v
 
 # Before every push
