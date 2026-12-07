@@ -28,7 +28,15 @@ def main(coder_path, units_path):
         print("no rows")
         return 1
     if list(rows[0].keys()) != COLS:
-        errs.append("header differs: %s" % list(rows[0].keys()))
+        found = list(rows[0].keys())
+        print("FAIL header differs from the required columns; no row was checked.")
+        print("  found:    %s" % found)
+        print("  required: %s" % COLS)
+        if found and found[0].lstrip().startswith("```"):
+            print("  The first line is a code fence (```): remove the fence lines by hand (a form repair, log it) and check again.")
+        elif len(found) == 1 and (";" in found[0] or "\t" in found[0]):
+            print("  The file is not comma-separated (semicolons or tabs): the coder must return a comma-separated CSV.")
+        return 1
     got = collections.Counter((r["session_id"], r["question"], r["unit_no"]) for r in rows)
     for k in exp:
         if got[k] == 0:

@@ -88,7 +88,7 @@ ask-the-machines/
 │   ├── make_coder_batches.py # coder batches, the author's 20% sample, coder packages, seal of the build
 │   ├── oth_checkpoint.py     # the OTH checkpoint on the first 30 model answers
 │   ├── LICENSE               # MIT, for the code in tools/
-│   └── tests/                # unit tests on synthetic data only (test_prep.py, test_hse_units.py, test_batches.py, test_oth_checkpoint.py)
+│   └── tests/                # unit tests on synthetic data only (test_prep.py, test_hse_units.py, test_batches.py, test_oth_checkpoint.py, test_check_coder_output.py)
 ├── round-1/                  # main run, replicate 1 (12 sessions)
 ├── round-2/                  # main run, replicate 2 (12 sessions)
 │   ├── README.md  run-log.csv  timing.csv  anomalies.md  REDACTIONS.md  checksums.sha256
