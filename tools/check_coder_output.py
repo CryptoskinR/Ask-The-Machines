@@ -24,21 +24,29 @@ def main(coder_path, units_path):
         blind = list(csv.DictReader(f))
     exp = collections.Counter((r["answer_id"], r["question"], r["unit_no"]) for r in blind)
     with open(coder_path, encoding="utf-8-sig") as f:
-        rows = list(csv.DictReader(io.StringIO(f.read())))
+        text = f.read()
+    rows = list(csv.DictReader(io.StringIO(text)))
+    first_line = next(csv.reader(io.StringIO(text)), [])      # the real fields of line 1 (a dict would merge equal values)
     errs = []
     if not rows:
         print("no rows")
         return 1
-    if list(rows[0].keys()) != COLS:
-        found = list(rows[0].keys())
+    if first_line != COLS:
+        found = first_line
         print("FAIL header differs from the required columns; no row was checked.")
-        print("  found:    %s" % found)
+        is_data = len(found) > 1 and found[1] in ("Q2", "Q4", "Q5", "Q6")
+        if is_data:
+            print("  found:    (a data row, not printed: %d fields)" % len(found))
+        else:
+            print("  found:    %s" % found)
         print("  required: %s" % COLS)
         if found and found[0].lstrip().startswith("```"):
             print("  The first line is a code fence (```): remove the fence lines by hand (a form repair, log it) and check again.")
-        elif len(found) > 1 and found[1] in ("Q2", "Q4", "Q5", "Q6"):
-            print("  The first line is a data row: the header row is missing%s." %
-                  ("" if len(found) == len(COLS) else ", and the row has %d fields instead of %d" % (len(found), len(COLS))))
+        elif is_data and len(found) == len(COLS):
+            print("  The first line is a data row with all %d fields: only the header row is missing." % len(COLS))
+            print("  Procedure (clarification of 2026-12-07): add the header line by hand as the first line, log it, and check again.")
+        elif is_data:
+            print("  The first line is a data row: the header row is missing, and the row has %d fields instead of %d." % (len(found), len(COLS)))
             print("  Do not repair this by hand: run the batch again in a new chat (keep this file as _rejected-1, log both attempts).")
         elif len(found) == 1 and (";" in found[0] or "\t" in found[0]):
             print("  The file is not comma-separated (semicolons or tabs): the coder must return a comma-separated CSV.")

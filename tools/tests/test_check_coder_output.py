@@ -50,6 +50,12 @@ class TestHeader(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("header row is missing", out)
         self.assertIn("the row has 8 fields instead of 9", out)
+        self.assertNotIn("themes", out)                              # a coded row is never echoed
+        full = GOOD.split("\n", 1)[1]                                # the same file without its header, all nine fields
+        code, out = self.run_check(full + full)
+        self.assertEqual(code, 1)
+        self.assertIn("only the header row is missing", out)
+        self.assertNotIn("BACKSTOP", out)
 
     def test_wrong_column_name_is_reported(self):
         code, out = self.run_check(GOOD.replace("session_id", "answer_id", 1))
