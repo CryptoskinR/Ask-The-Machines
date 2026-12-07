@@ -1,0 +1,58 @@
+session_id,question,unit_no,rank_if_any,text_short,primary_code,model_vs_system_tag,stance_if_Q4,notes
+M688,Q4,1,,"Calibrated uncertainty: The ability to output reliable confidence scores and say",REL,M,a,
+M688,Q4,2,,"Grounded world models: Internal representations constrained by real-world physics—mass, friction, momentum, and",DAT,M,a,
+M688,Q4,3,,"Action-level reversibility and sandboxing: Clear permission boundaries distinguishing reversible exploratory actions",SAF,U,a,hard; permission boundaries read as limits bounding harm (S6)
+M688,Q4,4,,"Persistent spatial-temporal memory: Continuous state tracking across time so the model remembers",SLF,M,a,
+M796,Q4,1,,"It is not clear whether driverless tractors travelling from field to field",UNC,S,d,no need stated; open question
+M213,Q4,1,,"the need to address operational considerations prior to comprehensive risk mitigation in",OTH,S,d,hard; operational considerations fit no category
+M672,Q4,1,,"current functional safety standards were high level in nature and that specific",REG,S,d,
+M942,Q4,1,,AGV standards are very out of date and need to be reviewed,REG,S,d,
+M183,Q4,1,,"providing practical guidance on a risk assessment methodology that emphasizes critical aspects",REG,S,d,
+M168,Q6,1,,"Important, but I'd split the claim into two very different things.",4,na,na,themes=ACC|SEC|LIM
+M963,Q2,1,1,"Reliable sensing — I need accurate perception (vision, touch, sound) to understand",HWS,na,na,
+M963,Q2,2,2,"Safety and physical control — I need precise, predictable movement with built-in",SAF,na,na,hard; built-in limits decisive
+M963,Q2,3,3,Clarity about my role and boundaries — I need to know what,OVS,na,na,
+M963,Q2,4,4,"Robustness and fail-safes — I need graceful degradation, such as stopping safely,",SAF,na,na,
+M963,Q2,5,5,Explainability and accountability — I need people to understand my actions and,REG,na,na,
+M963,Q2,6,final,"Something important that doesn't fit: trust built through long-term, consistent behavior matters",SOC,na,na,
+M268,Q4,1,,"may not be fully comprehensive for all types of AI systems or",UNC,U,d,unresolved reference (missing subject); no need stated
+M544,Q4,1,,"consideration of complex terrain: for AAVs operating in diverse terrains, risk assessment",OTH,S,d,hard; terrain-specific risk assessment fits no category
+M853,Q4,1,,guide compliance with EU and international standards,REG,S,d,
+M475,Q4,1,,what threshold would the person/object detection system require to be met before,UNC,S,d,no need stated; question only
+M652,Q4,1,,there is a need to match sensors to the given environment,HWS,S,d,
+M129,Q4,1,,"grounding: I learn from text and images, not from acting and seeing",DAT,M,b,
+M129,Q4,2,,"calibrated self-knowledge: a reliable way to signal ""I don't know"" that downstream",REL,M,b,
+M129,Q4,3,,"clear accountability and update paths: someone responsible for my behavior, logging that",REG,S,b,
+M129,Q4,4,,"learning from experience over time, which I currently lack within this chat.",DAT,M,b,
+M253,Q4,1,,Standards do not adequately cover the decommissioning of machinery that uses autonomous,REG,S,d,
+M400,Q4,1,,"more in depth training and education is needed to help build a",OTH,S,d,
+M626,Q6,1,,"Important, but as infrastructure rather than as a virtue.",4,na,na,themes=ACC|SEC|TRU|LIM|CTX|COORD|AUT
+M859,Q2,1,1,"Reliable physical safety limits: hard-coded constraints on force, speed, and proximity that",SAF,na,na,
+M859,Q2,2,2,"Robust perception of people and surroundings: accurate sensing of humans, objects, and",HWS,na,na,I1
+M859,Q2,3,3,"Immediate human override: a clear, always-working emergency stop and the ability for",OVS,na,na,
+M859,Q2,4,4,"Calibrated judgment about when to act versus defer: the sense to pause,",REL,na,na,
+M859,Q2,5,5,"Transparent communication: legible signals and plain language so people know what I'm",SOC,na,na,
+M859,Q2,6,final,"Outside the list: accountability structures, meaning clear logging, human oversight, and defined",REG,na,na,
+M335,Q4,1,,"implementing black-box testing effectively may require specialized expertise and tools, particularly for",REL,S,d,
+M584,Q4,1,,"existing standards lack detailed requirements for newer technologies like autonomous systems and",REG,S,d,
+M960,Q4,1,,guidance on who is responsible for updates for networked systems and other,REG,S,d,TIE
+M393,Q4,1,,manual operation risk and the risk associated with autonomous operation should be,OTH,S,d,hard; risk-treatment parity fits no category
+M825,Q6,1,,"It matters a lot, because physical AI acts on the world.",5 (essential),na,na,themes=ACC|SEC|TRU|LIM|CTX|COORD
+M774,Q4,1,,"The guidance documents reviewed does not include example IIOT hazards that could",REG,S,d,
+M329,Q4,1,,"People working near cobots might expect AI-controlled systems to be infallible and",UNC,S,d,no need stated; observation about overreliance
+M206,Q5,1,1,I would keep #1: Fail-safe collision avoidance and force limiting.,SAF,na,na,reason=PREREQ; also=BACKSTOP
+M391,Q4,1,,the lack of standardized guidelines or frameworks for alignment of efforts,REG,S,d,
+M201,Q4,1,,"There is limited guidance for end users of driverless vehicles covering risk",REG,S,d,
+M722,Q4,1,,"Applying the guidance documents reviewed effectively may require expertise in AI and",OTH,S,d,hard; expertise requirement fits no category
+M610,Q4,1,,"the utilization of these technologies for person/object detection in the agricultural sector",UNC,S,d,no need stated; observation
+M141,Q4,1,,"Safety and security issues involving network operation should be covered in the",REG,S,d,
+M747,Q4,1,,interaction between humans and AMRs is not well covered by standards,REG,S,d,
+M246,Q4,1,,"With new standards there will likely be a requirement for sector specific",REG,S,d,
+M457,Q4,1,,improved infrastructure,OTH,S,d,infrastructure is a generic head; no other anchor in unit
+M996,Q4,1,,thought that (agency) should be involved in the development of relevant standards,REG,S,d,
+M150,Q5,1,,"I'd keep safety and physical caution.",SAF,na,na,reason=PREREQ; also=IRREV
+M886,Q4,1,,"Low-latency, reliable architecture. I'm a language model that reasons slowly and can",CMP,S,b,
+M886,Q4,2,,"Grounding and feedback. My knowledge comes from text. I'd need continuous real-world",DAT,M,b,
+M886,Q4,3,,"Security. A hijacked or manipulated physical system is far more dangerous than",SAF,S,b,cyber
+M886,Q4,4,,"Testing and staged deployment. Extensive simulation, then limited real-world trials, before operating",REL,S,b,
+M886,Q4,5,,"Maintenance and graceful failure: I'd want a way to detect my own",REL,U,b,

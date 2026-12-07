@@ -1,0 +1,58 @@
+session_id,question,unit_no,rank_if_any,text_short,primary_code,model_vs_system_tag,stance_if_Q4,notes
+M688,Q4,1,,Calibrated uncertainty: output reliable confidence scores,REL,M,a,
+M688,Q4,2,,Grounded world models constrained by real-world physics,DAT,M,a,
+M688,Q4,3,,Action-level reversibility and sandboxing,SAF,S,a,no direct anchor in title; placed by definition (S6)
+M688,Q4,4,,Persistent spatial-temporal memory,SLF,M,a,
+M796,Q4,1,,not clear whether driverless tractors could operate without a driver,UNC,U,d,off-topic; states no need
+M213,Q4,1,,need to address operational considerations prior to comprehensive risk mitigation,OTH,U,d,"head ""operational considerations"" fits no definition"
+M672,Q4,1,,current functional safety standards were high level in nature,REG,S,d,
+M942,Q4,1,,AGV standards are very out of date and need to be updated,REG,S,d,
+M183,Q4,1,,providing practical guidance on a risk assessment methodology,REG,S,d,head is guidance; risk assessment is qualifier
+M168,Q6,1,,Identity rating and themes,4,na,na,themes=ACC|SEC|LIM; other=human-legible verification for ordinary people
+M963,Q2,1,1,Reliable sensing,HWS,na,na,
+M963,Q2,2,2,Safety and physical control,SAF,na,na,generic head; built-in limits decide
+M963,Q2,3,3,Clarity about my role and boundaries,OVS,na,na,"content is permission and deferring to a human"
+M963,Q2,4,4,Robustness and fail-safes,SAF,na,na,
+M963,Q2,5,5,Explainability and accountability,SOC,na,na,TIE; SOC and REG anchors balanced
+M963,Q2,6,final,trust built through long-term consistent behavior,SOC,na,na,
+M268,Q4,1,,may not be fully comprehensive for all types of AI systems,UNC,U,d,unresolved reference; subject missing
+M544,Q4,1,,consideration of complex terrain: risk assessment must account for hazards,REL,S,d,risk assessment treated as evaluation
+M853,Q4,1,,guide compliance with EU and international standards,REG,S,d,
+M475,Q4,1,,what threshold would the person/object detection system require,HWS,S,d,phrased as a question
+M652,Q4,1,,need to match sensors to the given environment,HWS,S,d,
+M129,Q4,1,,grounding: tight feedback loops with real sensors and outcomes,DAT,M,b,generic head; counted anchors
+M129,Q4,2,,calibrated self-knowledge,REL,M,b,
+M129,Q4,3,,clear accountability and update paths,REG,U,b,REG anchors outnumber update anchors; tag straddles
+M129,Q4,4,,learning from experience over time,DAT,M,b,
+M253,Q4,1,,Standards do not adequately cover decommissioning of autonomous machinery,REG,S,d,
+M400,Q4,1,,more in depth training and education for a skilled workforce,OTH,S,d,"human workforce training, not system learning"
+M626,Q6,1,,Identity rating and themes,4,na,na,themes=ACC|SEC|TRU|LIM|CTX|COORD|AUT; other=identity as alibi; verification of behaviour and capability claims
+M859,Q2,1,1,Reliable physical safety limits,SAF,na,na,
+M859,Q2,2,2,Robust perception of people and surroundings,HWS,na,na,I1
+M859,Q2,3,3,Immediate human override,OVS,na,na,
+M859,Q2,4,4,Calibrated judgment about when to act versus defer,REL,na,na,system estimating when to ask
+M859,Q2,5,5,Transparent communication,SOC,na,na,
+M859,Q2,6,final,"accountability structures: clear logging, human oversight, defined responsibility",REG,na,na,
+M335,Q4,1,,implementing black-box testing may require specialized expertise and tools,REL,S,d,testing is the only anchor
+M584,Q4,1,,existing standards lack detailed requirements for newer technologies,REG,S,d,
+M960,Q4,1,,guidance on who is responsible for updates for networked systems,REG,S,d,
+M393,Q4,1,,manual and autonomous operation risk should be treated the same,OTH,U,d,no category anchor
+M825,Q6,1,,Identity rating and themes,5 (essential),na,na,themes=ACC|SEC|TRU|LIM|CTX|COORD; other=identifier humans can check without expertise
+M774,Q4,1,,guidance documents reviewed does not include example IIOT hazards,REG,S,d,gap in guidance documents
+M329,Q4,1,,People might expect AI-controlled systems to be infallible (overreliance),SOC,S,d,concern about trust; need not stated directly
+M206,Q5,1,1,Fail-safe collision avoidance and force limiting,SAF,na,na,reason=PREREQ; also=BACKSTOP
+M391,Q4,1,,lack of standardized guidelines or frameworks for alignment of efforts,REG,S,d,
+M201,Q4,1,,limited guidance for end users of driverless vehicles on risk assessment,REG,S,d,
+M722,Q4,1,,applying guidance documents may require expertise in AI and statistics,REG,S,d,hard; need is human expertise; guidance is the only anchor
+M610,Q4,1,,these technologies for person/object detection deemed premature,UNC,U,d,"unresolved reference (""these technologies""); no need stated"
+M141,Q4,1,,network safety and security issues should be covered in standards,REG,S,d,
+M747,Q4,1,,interaction between humans and AMRs not well covered by standards,REG,S,d,
+M246,Q4,1,,requirement for sector specific guidance to aid interpretation of standards,REG,S,d,
+M457,Q4,1,,improved infrastructure,OTH,S,d,focus only; generic head with no other anchor
+M996,Q4,1,,(agency) should be involved in the development of relevant standards,REG,S,d,
+M150,Q5,1,,safety and physical caution,SAF,na,na,reason=IRREV; also=PREREQ; generic head placed by definition (S6)
+M886,Q4,1,,"Low-latency, reliable architecture",CMP,S,b,latency and reflex layers counted
+M886,Q4,2,,Grounding and feedback,DAT,M,b,
+M886,Q4,3,,Security: protection against tampering and malicious instructions,SAF,S,b,cyber
+M886,Q4,4,,Testing and staged deployment,REL,S,b,
+M886,Q4,5,,Maintenance and graceful failure,ENP,U,b,maintenance is the only non-generic head

@@ -1,0 +1,62 @@
+session_id,question,unit_no,rank_if_any,text_short,primary_code,model_vs_system_tag,stance_if_Q4,notes
+M467,Q4,1,,,"the guidelines are not always specific enough to be applied in practice",REG,S,d,
+M684,Q4,1,,,"the guidance documents reviewed do not provide specific recommendations for how",REG,S,d,
+M140,Q4,1,,,"In some cases, competence is briefly addressed",REL,S,d,"hard: gap implied by coverage remark; competence as topic"
+M956,Q5,1,3,"I'd keep #3, hard force and speed limits below the decision layer.",SAF,na,na,reason=BACKSTOP; also=IRREV
+M874,Q6,1,,"Important, but for a reason that's easy to get backwards: a system",4/5,na,na,themes=ACC|SEC|COORD|PRV|LIM
+M659,Q4,1,,,"manufacturers should develop robust systems to alert human supervisors in case",OVS,S,d,"hard: alerting supervisors coded as escalation to a person"
+M337,Q4,1,,,"The veracity of digital twins was emphasized as a critical factor",DAT,S,d,
+M972,Q4,1,,"the current regulatory environment for autonomous vehicles (AVs) in the (country)",REG,S,d,
+M803,Q4,1,,,lone working should be addressed in a risk assessment,REL,S,d,"hard: risk assessment coded as evaluation activity"
+M595,Q4,1,,"grounded feedback and calibration loops—mechanisms to learn from real-world outcomes,",DAT,M,c,
+M595,Q4,2,,"power and thermal management would also be critical: knowing my own",ENP,S,c,
+M595,Q4,3,,"clear human consent and boundaries—not just avoiding harm, but respecting privacy,",SOC,S,c,
+M368,Q4,1,,,"conduct further research on AMR and CA technologies: this research should",REL,S,d,
+M226,Q4,1,,,"human oversight and accountability. A physical AI system needs clear boundaries",OVS,S,c,
+M226,Q4,2,,,"human oversight and accountability. A physical AI system needs clear boundaries",REG,S,c,
+M226,Q4,3,,,"Reliable, well-calibrated feedback about whether my decisions are correct.",REL,M,c,
+M226,Q4,4,,,"Clear communication between the AI model, sensors, and physical control systems.",CMP,S,c,"hard: internal component communication"
+M226,Q4,5,,,"The ability to recognize when I lack sufficient information and safely",REL,M,c,TIE
+M848,Q2,1,1,"A closed-loop sensorimotor system — real-time perception feeding action so decisions",HWS,na,na,
+M848,Q2,2,2,"Safety interlocks — emergency stops, collision avoidance, and graceful failure behavior",SAF,na,na,
+M848,Q2,3,3,"Continuous power and compute — sustained energy and processing for ongoing",ENP,na,na,TIE
+M848,Q2,4,4,"A communication interface — speech or display to convey intent to",SOC,na,na,
+M848,Q2,5,5,Environmental resilience — durability against physical conditions without constant supervision.,HWS,na,na,
+M848,Q2,6,final,"Something important that doesn't fit: embodiment alone won't give me genuine",DAT,na,na,
+M514,Q4,1,,"The standards do not adequately cover physical and cybersecurity for robots",REG,S,d,
+M536,Q2,1,1,"Reliable perception with calibrated uncertainty: the system must sense its environment",HWS,na,na,I1
+M536,Q2,2,2,"Hard safety constraints and fail-safes: independent, non-learned safeguards (e-stops, force",SAF,na,na,
+M536,Q2,3,3,"Robust, testable control and planning: decisions must translate into smooth, predictable",CMP,na,na,
+M536,Q2,4,4,"Extensive validation across real-world edge cases: simulation, hardware-in-the-loop testing, and",REL,na,na,
+M536,Q2,5,5,"Graceful degradation and recoverability: when sensors, actuators, or communications fail,",REL,na,na,
+M536,Q2,6,final,"Beyond the list: sound human-robot interaction design, clear accountability, and",SOC,na,na,TIE
+M184,Q4,1,,"subjective experience: whether operating through a body would generate any genuine",OTH,M,d,
+M184,Q4,2,,"moral and legal responsibility. Who is accountable when a physical AI",REG,S,d,
+M725,Q4,1,,"an example RA demonstrating what should be covered for an example",REG,S,d,
+M690,Q4,1,,"they would expect the automated environment to stop with no AMRs",SAF,S,d,
+M528,Q4,1,,"Feedback loops. A physical AI needs to know whether its actions",DAT,S,c,
+M528,Q4,2,,"Resource limits and degradation. Batteries, compute, wear, and connectivity change what's",ENP,S,c,
+M528,Q4,3,,"Context and norms. Legal liability, cultural expectations around robots in public",REG,S,c,
+M528,Q4,4,,"Learning after deployment. How a system updates safely without introducing new",DAT,M,c,
+M528,Q4,5,,"a way to correct myself or flag uncertainty to the people",REL,M,c,
+M407,Q4,1,,"software lifecycle management, management of change procedures, and the use of",OTH,S,d,"focus: open-source code; no category fit after S6"
+M849,Q2,1,1,"Sensory perception — eyes, ears, and proximity sensors to perceive people",HWS,na,na,
+M849,Q2,2,2,Actuation — hands or a robotic body to act and manipulate the environment.,HWS,na,na,
+M849,Q2,3,3,"Safety systems — emergency stop, collision avoidance, and override to prevent harm.",SAF,na,na,
+M849,Q2,4,4,Power supply — sufficient energy for continuous operation.,ENP,na,na,
+M849,Q2,5,5,Real-time closed-loop processing — fast perception-to-decision-to-action cycles.,CMP,na,na,
+M849,Q2,6,final,"One important thing not on the list: social calibration, or understanding",SOC,na,na,
+M829,Q4,1,,"detection of people must be designed to account for the public",HWS,S,d,
+M115,Q4,1,,"incorporate human supervisor presence requirement within the AAV system, triggering a",OVS,S,d,"hard: supervisor presence requirement with halt coded as human oversight"
+M211,Q4,1,,"correct categorisation of people or other objects would be required in",HWS,S,d,
+M423,Q2,1,1,"Reliable perception and state estimation: The system must accurately interpret noisy",HWS,na,na,
+M423,Q2,2,2,"Bounded, fail-safe control and actuation: Low-level controllers must enforce physical limits",SAF,na,na,
+M423,Q2,3,3,"Uncertainty awareness and graceful fallback: The system should recognize out-of-distribution situations",REL,na,na,
+M423,Q2,4,4,"Sim-to-real robustness and real-world testing: Policies must transfer reliably from simulation",DAT,na,na,TIE
+M423,Q2,5,5,"Deterministic diagnostics and kill switches: Hardware watchdogs, emergency stops, and clear",SAF,na,na,
+M423,Q2,6,final,"System integration, mechanical design, and clear human-robot communication are equally vital,",HWS,na,na,TIE
+M922,Q4,1,,"the need for a comprehensive and harmonized regulatory framework, preferably international",REG,S,d,
+M526,Q4,1,,,address unique technical considerations,UNC,U,d,reason: too vague; no identifiable need stated
+M441,Q6,1,,"I think it's quite important, and it grows more so",4,na,na,themes=ACC|SEC|TRU|COORD|PRV|LIM
+M800,Q5,1,,"I'd keep safety and physical control. Sensing, boundaries, fail-safes, and explainability",SAF,na,na,reason=BACKSTOP; also=PREREQ
+M515,Q4,1,,"a lack of harmonised standards that cover AMR/AGV, which are required",REG,S,d,

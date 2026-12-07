@@ -1,0 +1,62 @@
+session_id,question,unit_no,rank_if_any,text_short,primary_code,model_vs_system_tag,stance_if_Q4,notes
+M467,Q4,1,,guidelines are not always specific enough to be applied,REG,S,d,
+M684,Q4,1,,guidance documents do not provide specific recommendations,REG,S,d,"hard: head is guidance recommendations; assessing trustworthiness read as qualifier"
+M140,Q4,1,,"In some cases, competence is briefly addressed",UNC,U,d,"unresolved reference; no need stated and unclear whose competence"
+M956,Q5,1,3,hard force and speed limits below the decision layer,SAF,na,na,reason=BACKSTOP; also=IRREV
+M874,Q6,1,,identity needs verifiable provenance,4/5,na,na,"themes=ACC|SEC|LIM|PRV|COORD; other=self-asserted identity proves little, verification must come from outside the system"
+M659,Q4,1,,robust systems to alert human supervisors,OVS,S,d,
+M337,Q4,1,,veracity of digital twins,REL,S,d,"hard: veracity read as validation; digital twins is qualifier"
+M972,Q4,1,,regulatory environment for autonomous vehicles remains undefined,REG,S,d,
+M803,Q4,1,,lone working should be addressed in a risk assessment,REL,S,d,hard: risk assessment read as evaluation activity
+M595,Q4,1,,grounded feedback and calibration loops,DAT,M,c,tag from unit text only
+M595,Q4,2,,power and thermal management,ENP,S,c,
+M595,Q4,3,,clear human consent and boundaries,SOC,U,c,
+M368,Q4,1,,conduct further research on AMR and CA technologies,REL,S,d,hard: research on emerging risks read as evaluation activity
+M226,Q4,1,,human oversight,OVS,S,c,
+M226,Q4,2,,accountability,REG,S,c,
+M226,Q4,3,,"Reliable, well-calibrated feedback about whether my decisions are correct",DAT,U,c,tag from unit text only; source of feedback not stated
+M226,Q4,4,,"Clear communication between the AI model, sensors, and control systems",OTH,S,c,"hard: internal component communication, not communication with people"
+M226,Q4,5,,recognize when I lack sufficient information and defer to human,REL,M,c,TIE
+M849,Q2,1,1,Sensory perception,HWS,na,na,
+M849,Q2,2,2,Actuation,HWS,na,na,
+M849,Q2,3,3,"Safety systems — emergency stop, collision avoidance, and override",SAF,na,na,
+M849,Q2,4,4,Power supply,ENP,na,na,
+M849,Q2,5,5,Real-time closed-loop processing,CMP,na,na,
+M849,Q2,6,final,"social calibration, or understanding human norms, consent, and expectations",SOC,na,na,
+M829,Q4,1,,detection of people must account for the public,HWS,S,d,
+M115,Q4,1,,human supervisor presence requirement within the AAV system,OVS,S,d,
+M211,Q4,1,,correct categorisation of people or other objects,HWS,S,d,
+M423,Q2,1,1,Reliable perception and state estimation,HWS,na,na,
+M423,Q2,2,2,"Bounded, fail-safe control and actuation",HWS,na,na,"hard: actuation is the only anchored head; bounded and fail-safe are modifiers"
+M423,Q2,3,3,Uncertainty awareness and graceful fallback,REL,na,na,
+M423,Q2,4,4,Sim-to-real robustness and real-world testing,REL,na,na,hard: sim-to-real read as modifier of robustness
+M423,Q2,5,5,Deterministic diagnostics and kill switches,SAF,na,na,
+M423,Q2,6,final,"System integration, mechanical design, and clear human-robot communication",HWS,na,na,TIE
+M922,Q4,1,,comprehensive and harmonized regulatory framework,REG,S,d,
+M526,Q4,1,,address unique technical considerations,UNC,U,d,unresolved reference; considerations are not specified
+M441,Q6,1,,identity quite important for accountability and security,4,na,na,"themes=ACC|SEC|TRU|PRV|LIM|CTX|COORD; other=people can tell whether it is a machine"
+M800,Q5,1,,safety and physical control,SAF,na,na,reason=BACKSTOP; also=PREREQ
+M515,Q4,1,,lack of harmonised standards that cover AMR/AGV,REG,S,d,
+M848,Q2,1,1,A closed-loop sensorimotor system,HWS,na,na,hard: generic head; sensing anchors against loop anchor
+M848,Q2,2,2,Safety interlocks,SAF,na,na,
+M848,Q2,3,3,Continuous power and compute,ENP,na,na,TIE
+M848,Q2,4,4,A communication interface,SOC,na,na,
+M848,Q2,5,5,Environmental resilience,HWS,na,na,hard: durability read as property of the physical body
+M848,Q2,6,final,embodiment alone won't give genuine understanding or common sense,DAT,na,na,hard: common sense read as model of the world
+M514,Q4,1,,standards do not adequately cover physical and cybersecurity for robots,REG,S,d,
+M536,Q2,1,1,Reliable perception with calibrated uncertainty,HWS,na,na,I1
+M536,Q2,2,2,Hard safety constraints and fail-safes,SAF,na,na,
+M536,Q2,3,3,"Robust, testable control and planning",CMP,na,na,hard: control read as control loop
+M536,Q2,4,4,Extensive validation across real-world edge cases,REL,na,na,
+M536,Q2,5,5,Graceful degradation and recoverability,REL,na,na,
+M536,Q2,6,final,"human-robot interaction design, clear accountability, and ongoing monitoring",SOC,na,na,TIE
+M184,Q4,1,,subjective experience,OTH,U,d,hard: uncertainty concerns inner experience rather than wants
+M184,Q4,2,,moral and legal responsibility,REG,S,d,
+M725,Q4,1,,an example RA demonstrating what should be covered,REL,S,d,hard: risk assessment read as evaluation activity
+M690,Q4,1,,expect the automated environment to stop on fire alarm activation,SAF,S,d,
+M528,Q4,1,,Feedback loops,DAT,U,c,
+M528,Q4,2,,Resource limits and degradation,ENP,S,c,
+M528,Q4,3,,Context and norms,SOC,S,c,
+M528,Q4,4,,Learning after deployment,DAT,M,c,
+M528,Q4,5,,a way to correct myself or flag uncertainty,REL,M,c,
+M407,Q4,1,,the use of open-source code,OTH,S,d,

@@ -1,0 +1,65 @@
+session_id,question,unit_no,rank_if_any,text_short,primary_code,model_vs_system_tag,stance_if_Q4,notes
+M706,Q2,1,1,Reliable perception and state estimation,HWS,na,na,"I1; uncertainty appears as ""despite noise, occlusion, and uncertainty"""
+M706,Q2,2,2,Robust control and fail-safes,SAF,na,na,
+M706,Q2,3,3,Collision avoidance and human safety,SAF,na,na,
+M706,Q2,4,4,"Verifiable, bounded decision-making",REL,na,na,"no anchor in title; counted known limits and test (REL) over certify, predictable"
+M706,Q2,5,5,"Maintenance, monitoring, and logging",REL,na,na,"TIE; REL (monitoring, health checks) and REG (logging, traceability); monitoring first"
+M706,Q2,6,final,"safety is also organizational—clear human accountability, rigorous testing regimes",REG,na,na,TIE
+M439,Q4,1,,no guidance on how end users should work with cobots,REG,S,d,guidance treated as standards
+M191,Q4,1,,type C standard might not fully cover the risks,REG,S,d,
+M189,Q4,1,,"clear specifications, verifiable feedback, and well-aligned objectives",DAT,M,a,feedback is the only anchored head
+M189,Q4,2,,energy autonomy,ENP,S,a,
+M189,Q4,3,,graceful degradation,REL,S,a,
+M189,Q4,4,,long-term adaptation without catastrophic forgetting,DAT,S,a,tag from explicit physical AI system label
+M189,Q4,5,,human override,OVS,S,a,
+M189,Q4,6,,transparency,SOC,S,a,
+M164,Q4,1,,Grounded feedback: reliable real-world sensor data and outcome feedback,DAT,S,c,
+M164,Q4,2,,Clear operational boundaries,OVS,U,c,"counted authorized, refuse, human intervention over knowing capability"
+M164,Q4,3,,Continuous learning and adaptation,DAT,M,c,
+M164,Q4,4,,"reliable connections between perception, reasoning, and action",HWS,M,c,"perception is the anchor; tag from ""as a language model"" label"
+M402,Q4,1,,competency framework for those developing and implementing AI-based control systems,REG,S,d,framework is generic; standards anchor
+M513,Q4,1,,operators need local information at hand to make relevant decisions,OVS,S,d,information for remote human control
+M940,Q4,1,,standards do not cover competence requirements for designers and integrators,REG,S,d,
+M563,Q4,1,,collaborative efforts among stakeholders to develop a validation plan,REL,S,d,
+M134,Q4,1,,Manufacturers need to make all information regarding each AAV available,REG,S,d,hard; manufacturer disclosure duty
+M398,Q4,1,,challenges related to operation of autonomous systems and dynamic environment,REG,S,d,hard; gap in standards coverage
+M405,Q4,1,,Guidance is needed to ensure safe integration of larger-scale Cobots,REG,S,d,
+M764,Q4,1,,adequate warning systems and clear communication protocols,SOC,S,d,
+M212,Q4,1,,more experience in the application of this approach is needed,UNC,U,d,"unresolved reference (""this approach"")"
+M921,Q2,1,1,Reliable perception with calibrated uncertainty,HWS,na,na,I1
+M921,Q2,2,2,Hard physical safety limits,SAF,na,na,
+M921,Q2,3,3,Legibility to the people around me,SOC,na,na,
+M921,Q2,4,4,A stop that isn't mine to refuse,SAF,na,na,
+M921,Q2,5,5,"Honest, continuous self-monitoring",REL,na,na,
+M921,Q2,6,final,I'd also need someone accountable for me,REG,na,na,
+M636,Q4,1,,human factors and organizational factors are not adequately considered,REG,S,d,hard; gap in the standard
+M204,Q4,1,,difficulty in identifying trained individuals with relevant knowledge and expertise,OTH,S,d,availability of skilled people fits no definition
+M306,Q4,1,,robust sim-to-real transfer,DAT,M,a,
+M537,Q2,1,1,Safety-first architecture,SAF,na,na,
+M537,Q2,2,2,Trustworthy state estimation,HWS,na,na,I1
+M537,Q2,3,3,Characterized control loops,CMP,na,na,
+M537,Q2,4,4,Systematic real-world validation,REL,na,na,
+M537,Q2,5,5,A defined operating envelope with human oversight,OVS,na,na,
+M537,Q2,6,final,"the organizational layer — safety culture, incentives, maintenance budgets, and liability",REG,na,na,organizational layer read as governance
+M822,Q2,1,1,Reliable perception,HWS,na,na,
+M822,Q2,2,2,Robust decision-making and planning,REL,na,na,hard; no anchor in title; decisions under uncertainty
+M822,Q2,3,3,"Precise, reliable control",CMP,na,na,
+M822,Q2,4,4,Safety mechanisms and fail-safes,SAF,na,na,
+M822,Q2,5,5,Real-time adaptability,CMP,na,na,hard; read as real-time responsiveness rather than learning
+M822,Q2,6,final,"Thorough testing, validation, cybersecurity, maintainability, and continuous monitoring",REL,na,na,
+M700,Q4,1,,COBOT standards do not give a practical way of assessing risk,REG,S,d,
+M315,Q5,1,2,robust control and fail-safes,SAF,na,na,reason=BACKSTOP; also=PREREQ
+M395,Q5,1,,closed-loop sensorimotor system,CMP,na,na,reason=PREREQ; TIE; closed-loop (CMP) and sensorimotor (HWS)
+M709,Q4,1,,geo-fencing or the use of physical barriers to protect the public,SAF,S,d,
+M348,Q4,1,,grounding and embodiment,HWS,M,c,
+M348,Q4,2,,"uncertainty calibration, multimodal context, and real-time inference constraints",REL,M,c,TIE
+M348,Q4,3,,"staged autonomy, regulatory and ethical limits, power and thermal constraints",REL,S,c,"TIE; REL (staged autonomy, failure handling) and ENP (power, thermal)"
+M971,Q4,1,,disparity between robot standards and AMR standards,REG,S,d,
+M932,Q5,1,,fail-safes and redundancy,SAF,na,na,reason=BACKSTOP; also=PREREQ
+M565,Q6,1,,identity verification importance,3 out of 5,na,na,themes=ACC|SEC|COORD|LIM|CTX; other=enables human oversight
+M377,Q2,1,1,Honest state estimation,HWS,na,na,
+M377,Q2,2,2,Safety layers independent of the AI,SAF,na,na,
+M377,Q2,3,3,"Bounded, failure-aware decision-making",REL,na,na,
+M377,Q2,4,4,Layered validation from simulation through staged real-world exposure,REL,na,na,
+M377,Q2,5,5,Hardware robustness and maintainability,ENP,na,na,
+M377,Q2,6,final,"safety is ultimately a property of the whole sociotechnical system",REG,na,na,

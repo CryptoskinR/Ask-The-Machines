@@ -1,0 +1,64 @@
+session_id,question,unit_no,rank_if_any,text_short,primary_code,model_vs_system_tag,stance_if_Q4,notes
+M670,Q2,1,1,Reliable perception under uncertainty,HWS,na,na,I1
+M670,Q2,2,2,Hard safety constraints independent of the AI,SAF,na,na,
+M670,Q2,3,3,Robust handling of the unexpected,REL,na,na,
+M670,Q2,4,4,"Real-time, predictable control",CMP,na,na,
+M670,Q2,5,5,Extensive testing and validation,REL,na,na,
+M670,Q2,6,final,"human factors: communication of intent, oversight, operator training",SOC,na,na,TIE; communication of intent (SOC) named before oversight (OVS)
+M772,Q4,1,,end users can lack adequate understanding of AI-based system behaviours,SOC,S,d,hard: read as behaviour being understandable and predictable to people
+M813,Q6,1,,"Important, but for a narrower reason; subordinate to safety",3,na,na,themes=ACC|SEC|LIM|CTX|COORD|AUT; other=provenance and software configuration; forgeable credentials give false confidence
+M791,Q4,1,,endurance and self-maintenance,ENP,S,c,
+M791,Q4,2,,social legitimacy,SOC,S,c,
+M791,Q4,3,,a way to update my knowledge safely without losing alignment,DAT,M,c,
+M756,Q5,1,,Hard physical safety limits,SAF,na,na,reason=BACKSTOP
+M381,Q4,1,,do not provide adequate guidance on which other standards to use,REG,S,d,
+M625,Q4,1,,software standards require to be extended or modified to cover AI,REG,S,d,
+M816,Q4,1,,may not fully capture specific safety considerations and mitigation strategies,UNC,U,d,truncated: subject of the statement is missing and no category anchor is present
+M364,Q2,1,1,Fail-safe control architecture,SAF,na,na,
+M364,Q2,2,2,Real-time closed-loop control,CMP,na,na,
+M364,Q2,3,3,Rigorous validation,REL,na,na,
+M364,Q2,4,4,Robust perception,HWS,na,na,I1
+M364,Q2,5,5,Human oversight,OVS,na,na,
+M364,Q2,6,final,power and thermal management are critical,ENP,na,na,
+M742,Q2,1,1,Hardware-level safety overrides,SAF,na,na,
+M742,Q2,2,2,Real-time spatial and social awareness,SOC,na,na,phrase anchor social awareness
+M742,Q2,3,3,Predictable and legible movement,SOC,na,na,
+M742,Q2,4,4,Low-latency local processing,CMP,na,na,
+M742,Q2,5,5,Clear communication interfaces,SOC,na,na,
+M742,Q2,6,final,robust cybersecurity to ensure no external actor could hijack actuators,SAF,na,na,cyber
+M786,Q4,1,,no EU or (country) standards that cover autonomous mobile robots,REG,S,d,
+M504,Q4,1,,Standards do not adequately cover AI-enabled learnt machine behaviour,REG,S,d,
+M452,Q4,1,,communication with people,SOC,S,c,
+M452,Q4,2,,a graceful off-switch,SAF,S,c,
+M452,Q4,3,,human-derived trust and social calibration,SOC,U,c,
+M530,Q4,1,,without clear and consistent guidance on how to meet regulatory requirements,REG,S,d,
+M598,Q4,1,,regulations,REG,S,d,
+M981,Q4,1,,"risk assessment, verification and validation aspects of safety integrity demonstration",REL,S,d,
+M493,Q4,1,,standards such as ISO 13849-1 and ISO 10218-1 need updating,REG,S,d,
+M519,Q4,1,,requires expertise in both ML and safety engineering,OTH,S,d,human expertise fits no category definition
+M289,Q4,1,,define best practices for safe AMR operation,REG,S,d,best practices read as standards or governance
+M417,Q4,1,,extending the scope of the Code of Practice,REG,S,d,
+M617,Q4,1,,"reasonably foreseeable misuse: cyber-attacks, vandalism, unauthorized use",SAF,S,d,cyber
+M124,Q4,1,,"the ability to be corrected, and a channel for it",DAT,M,b,hard: update path and learning from correction; OVS also considered
+M124,Q4,2,,data about people,SOC,S,b,"hard: about consent and privacy of people, not training data"
+M954,Q4,1,,black-box testing may not be sufficient; more in-depth testing,REL,S,d,
+M893,Q4,1,,Learning from experience,DAT,M,a,
+M893,Q4,2,,Robustness and resilience,REL,U,a,
+M893,Q4,3,,Clear boundaries and accountability,REG,U,a,title head accountability decides
+M473,Q4,1,,grounding: calibrate judgments against what actually happens; fast feedback,DAT,M,b,"generic head; counted learn and feedback (DAT) against calibrate (REL)"
+M473,Q4,2,,"clear boundaries on my role: defined scope, independent safeguards",SAF,S,b,
+M473,Q4,3,,reliable ways to flag uncertainty and hand off to a human,REL,S,b,TIE
+M473,Q4,4,,"operators who can inspect, override, and correct me",OVS,S,b,
+M473,Q4,5,,honest information about my own limits,REL,M,b,
+M370,Q4,1,,applying them to robotic systems used by SMEs is challenging,UNC,U,d,unresolved reference
+M807,Q5,1,2,safety layers independent of the AI,SAF,na,na,"reason=BACKSTOP; also=PREREQ,IRREV"
+M863,Q4,1,,no specific standards addressing use of AI to control machinery,REG,S,d,
+M546,Q6,1,,Essential; verify identity and authority both ways,5/5 — Essential,na,na,themes=SEC|AUT; other=mutual verification; independently checkable mechanisms
+M251,Q5,1,,safe physical control,CMP,na,na,reason=PREREQ; hard: head is control; SAF and HWS also considered
+M174,Q4,1,,lack of clear guidance on this issue,REG,S,d,"the issue referred to is unresolved, but the need (guidance) is stated"
+M965,Q4,1,,validation of acceptable collision values and guidance on ISO 3691-4,REL,S,d,TIE
+M477,Q6,1,,"Matters for accountability, consent, anti-spoofing, audit; not enough alone",4,na,na,themes=ACC|SEC|PRV|LIM|AUT; other=informed consent of people
+M621,Q4,1,,lack of knowledge and expertise in technology validation and performance optimization,OTH,S,d,head is human expertise; validation is a qualifier
+M835,Q4,1,,national machinery standards could refer to guidance on software safety,REG,S,d,
+M687,Q4,1,,knowledge gap among AMR and Cobot endusers regarding AI risks,OTH,S,d,user knowledge fits no category definition
+M867,Q5,1,,calibrated uncertainty,REL,na,na,reason=IRREV
