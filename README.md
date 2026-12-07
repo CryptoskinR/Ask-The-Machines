@@ -22,7 +22,7 @@
 
 ![type](https://img.shields.io/badge/type-research_protocol_%2B_data-00FF41?style=flat-square&labelColor=0D0D0D) ![protocol](https://img.shields.io/badge/protocol-v2-00FF41?style=flat-square&labelColor=0D0D0D) ![data](https://img.shields.io/badge/data-24_main_sessions-00FF41?style=flat-square&labelColor=0D0D0D) ![analysis](https://img.shields.io/badge/analysis-codebook_v1.2_frozen_coding_pending-00FF41?style=flat-square&labelColor=0D0D0D) ![data_license](https://img.shields.io/badge/data_license-CC_BY_4.0-00FF41?style=flat-square&labelColor=0D0D0D&logo=creativecommons&logoColor=black) ![code_license](https://img.shields.io/badge/code_license-MIT-00FF41?style=flat-square&labelColor=0D0D0D&logo=opensourceinitiative&logoColor=black)
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24617970-00FF41?style=flat-square&labelColor=0D0D0D)](https://doi.org/10.5281/zenodo.24617970)
+[![DOI](https://img.shields.io/badge/DOI_all_versions-10.5281%2Fzenodo.24617969-00FF41?style=flat-square&labelColor=0D0D0D)](https://doi.org/10.5281/zenodo.24617969)
 
 </div>
 
@@ -68,7 +68,7 @@ ask-the-machines/
 │   ├── external-sources-criteria.md   # how industry documents are chosen (committed before any search)
 │   ├── external-sources/              # search log and extraction scope for the industry document(s)
 │   ├── codebook/             # frozen v1.2, coder edition, keywords, validation set, history/
-│   ├── coding/               # procedure, coder instructions, coding log; before coding: units_BLIND.csv, batches.csv, build-seal.txt; then outputs/
+│   ├── coding/               # procedure, coder instructions, coding log, checkpoint result; before coding: units_BLIND.csv, batches.csv, build-seal.txt; then outputs/
 │   └── validation/           # two test runs of the codebook with a second coder
 ├── tools/                    # MIT (tools/LICENSE)
 │   ├── check_session.py      # QA of an OpenCode JSON export

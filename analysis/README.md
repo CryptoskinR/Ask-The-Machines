@@ -25,7 +25,8 @@ analysis/
 ├── coding/
 │   ├── coder-instructions_CODER.md   # instructions for the coders of the main data (the master instructions stay frozen)
 │   ├── procedure.md                  # how the main coding is run (decision D4): coders, files, steps, what is committed
-│   └── coding-log.csv                # one line per coding attempt (header only until coding starts)
+│   ├── coding-log.csv                # one line per coding attempt
+│   └── checkpoint-result.md          # the OTH checkpoint: result and the deviation from the planned order
 ├── codebook/
 │   ├── codebook-v1.2.md              # master codebook (12 codes, numbered rules, examples with labels)
 │   ├── codebook-v1.2_CODER.md        # coder edition: same rules and categories, no changelog/pilot results/labels
