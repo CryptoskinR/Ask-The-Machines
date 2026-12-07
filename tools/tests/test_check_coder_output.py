@@ -45,6 +45,12 @@ class TestHeader(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("not comma-separated", out)
 
+    def test_missing_header_row_is_reported_with_the_field_count(self):
+        code, out = self.run_check("M100,Q6,1,,text,5/5 (essential),na,themes=ACC\nM200,Q6,1,,text,4/5,na,themes=SEC\n")
+        self.assertEqual(code, 1)
+        self.assertIn("header row is missing", out)
+        self.assertIn("the row has 8 fields instead of 9", out)
+
     def test_wrong_column_name_is_reported(self):
         code, out = self.run_check(GOOD.replace("session_id", "answer_id", 1))
         self.assertEqual(code, 1)

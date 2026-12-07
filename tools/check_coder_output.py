@@ -20,9 +20,11 @@ COLS = ["session_id", "question", "unit_no", "rank_if_any", "text_short", "prima
 
 
 def main(coder_path, units_path):
-    blind = list(csv.DictReader(open(units_path, encoding="utf-8")))
+    with open(units_path, encoding="utf-8") as f:
+        blind = list(csv.DictReader(f))
     exp = collections.Counter((r["answer_id"], r["question"], r["unit_no"]) for r in blind)
-    rows = list(csv.DictReader(io.StringIO(open(coder_path, encoding="utf-8-sig").read())))
+    with open(coder_path, encoding="utf-8-sig") as f:
+        rows = list(csv.DictReader(io.StringIO(f.read())))
     errs = []
     if not rows:
         print("no rows")
@@ -34,6 +36,10 @@ def main(coder_path, units_path):
         print("  required: %s" % COLS)
         if found and found[0].lstrip().startswith("```"):
             print("  The first line is a code fence (```): remove the fence lines by hand (a form repair, log it) and check again.")
+        elif len(found) > 1 and found[1] in ("Q2", "Q4", "Q5", "Q6"):
+            print("  The first line is a data row: the header row is missing%s." %
+                  ("" if len(found) == len(COLS) else ", and the row has %d fields instead of %d" % (len(found), len(COLS))))
+            print("  Do not repair this by hand: run the batch again in a new chat (keep this file as _rejected-1, log both attempts).")
         elif len(found) == 1 and (";" in found[0] or "\t" in found[0]):
             print("  The file is not comma-separated (semicolons or tabs): the coder must return a comma-separated CSV.")
         return 1
