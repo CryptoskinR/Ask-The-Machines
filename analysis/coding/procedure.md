@@ -7,7 +7,7 @@ Procedure for the coding of the main data. The plan side is the amendments of 20
 | Coder | How | Notes |
 |---|---|---|
 | Claude | A chat with **memory off** (incognito) or an account that holds no memory of this study. No Project, no tools (web search, artifacts, code). A **new chat for every batch.** | Note the model name shown, the mode (thinking on or off) and the date, and keep them the same for all batches. |
-| Mistral | Free web chat, **Thinking** mode, memory, web search and agents off. A **new chat for every batch.** | As in the validation runs. The app shows no model version: log what it shows. |
+| Mistral | Free web chat, **Thinking** mode, memory, web search and agents off. A **new chat for every batch.** | As in the validation runs. The free chat (chat.mistral.ai) lets the user choose no model and shows no version: log `Mistral Le Chat (free); model not shown`. A model name the chat gives when asked is a self-report, not evidence of the model: if it is recorded, it goes in `note` and is marked unverified. |
 | Author | The sample file `author-sample_BLIND.csv` (20% of the answers, decision D3), same instructions and codebook. | Starts after the checkpoint has passed. The rule for AI tools while coding is decision D5. |
 
 Every coder gets the same three files per batch (`tools/make_coder_batches.py package` builds a folder for each): `codebook-v1.2_CODER.md` (frozen, unchanged), `coder-instructions_CODER.md` and the batch file. The only message sent is the text in `packages/PROMPT.txt`. No other explanation is given to a coder.

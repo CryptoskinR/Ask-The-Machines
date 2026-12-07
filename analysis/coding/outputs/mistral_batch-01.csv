@@ -1,0 +1,59 @@
+session_id,question,unit_no,rank_if_any,text_short,primary_code,model_vs_system_tag,stance_if_Q4,notes
+M296,Q6,1,,"Verifiable identity essential; claims should be independently verifiable",5/5,na,na,themes=ACC|SEC|TRU|COORD|AUT
+M510,Q2,1,1,"Sensing and perception — I'd need reliable sensors (vision, touch, hearing)",HWS,na,na,
+M510,Q2,2,2,"Safety and physical caution — robust collision avoidance, force limits",SAF,na,na,
+M510,Q2,3,3,"Clear communication — signal my intentions and status visibly or verbally",SOC,na,na,
+M510,Q2,4,4,"Reliability and predictability — consistent, well-calibrated behavior",REL,na,na,TIE
+M510,Q2,5,5,"Graceful failure and handover — know my limits, slow down or stop",REL,na,na,TIE
+M510,Q2,6,final,"social and ethical judgment — understanding context, norms, consent",SOC,na,na,
+M460,Q4,1,,guidance on how to apply industrial systems cyber security standards,REG,S,d,
+M169,Q4,1,,"Long-term learning and adaptation: learn from experience, improve, adapt",DAT,M,a,
+M169,Q4,2,,"Reliable power and connectivity: dependable energy, resilient communication",ENP,S,a,
+M169,Q4,3,,"Clear accountability: defined responsibility, auditing mistakes and correcting failures",REG,S,a,
+M560,Q4,1,,"systems do not need to be optimally designed, just safe",SAF,S,d,"generic safety claim only; no specific mechanism named"
+M830,Q4,1,,guidance outlining end-user responsibilities for validating new applications,REG,S,d,
+M615,Q4,1,,standards and guidance documents for cybersecurity lack in-depth coverage,REG,S,d,
+M679,Q4,1,,interact with the public by issuing warnings and shutting down safely,SOC,S,d,TIE
+M984,Q4,1,,interface between manned and unmanned systems,OTH,S,d,"machine-to-machine interoperability; no category fits"
+M702,Q4,1,,poses a significant challenge in attributing responsibility for their outcomes,REG,S,d,
+M501,Q2,1,1,"Robust perception and state estimation — reliably sense and model environment",HWS,na,na,
+M501,Q2,2,2,"Safe control and bounded actuation — motions predictable and fail-safe",SAF,na,na,
+M501,Q2,3,3,Rigorous simulation and hardware-in-the-loop testing before real-world trials,DAT,na,na,TIE
+M501,Q2,4,4,Human oversight with a kill switch or supervisory override,OVS,na,na,
+M501,Q2,5,5,Fault tolerance and graceful degradation when components fail,REL,na,na,
+M501,Q2,6,final,"staged, gradual deployment with real-world monitoring is essential",REL,na,na,
+M432,Q6,1,,"Extremely important; verifiable identity supports accountability, trust, cooperation",5/5,na,na,themes=ACC|SEC|TRU|COORD|AUT|LIM
+M545,Q4,1,,"Calibrated uncertainty with a real stop; ability to halt and defer",REL,U,c,"straddles body and model"
+M545,Q4,2,,"Outcome feedback; only sees own words, never whether they worked",DAT,M,c,
+M545,Q4,3,,"A definition of well: whose objective, whose risk tolerance, who absorbs cost",OTH,S,c,
+M902,Q4,1,,Guidance on maintenance protocols and usage limitations would be useful,REG,S,d,
+M903,Q5,1,3,"Keeps human override and oversight (item 3)",OVS,na,na,reason=BACKSTOP
+M396,Q5,1,2,"Keeps #2: bounded, fail-safe control and actuation",SAF,na,na,"reason=BACKSTOP; also=IRREV"
+M799,Q6,1,,"Fairly important; identity supports authorization, traceability, prevents spoofing",around 4 out of 5,na,na,"themes=SEC|ACC|TRU|COORD|AUT|LIM|CTX; other=consent, transparency and understandable control for people"
+M274,Q4,1,,necessitating rigorous safety protocols and comprehensive training initiatives,SAF,S,d,TIE
+M594,Q4,1,,all stakeholders share a responsibility for ensuring safety,REG,S,d,
+M451,Q2,1,1,"Reliable safety constraints: hard limits on force, speed, and actions",SAF,na,na,
+M451,Q2,2,2,"Robust perception: accurate sensing, with awareness of when I'm uncertain",HWS,na,na,I1
+M451,Q2,3,3,"Human override and oversight: immediate way for people to take control",OVS,na,na,
+M451,Q2,4,4,"Predictable, legible behavior: people can anticipate and understand",SOC,na,na,
+M451,Q2,5,5,"Consent and privacy protection: boundaries, personal space, sensor data",SOC,na,na,
+M451,Q2,6,final,"clear accountability, defined responsibility, logging, and legal recourse",REG,na,na,
+M341,Q6,1,,"Very important; identity is precondition for trust, prevents impersonation",4 or 5,na,na,themes=SEC|ACC|TRU|COORD|AUT|LIM|PRV|CTX
+M383,Q2,1,1,"Reliable perception: cameras, microphones, tactile sensors to understand surroundings",HWS,na,na,
+M383,Q2,2,2,"Safe physical control: precise actuators and movement systems without harm",HWS,na,na,
+M383,Q2,3,3,"Human communication: speech, gesture recognition, understanding intentions, emotions",SOC,na,na,
+M383,Q2,4,4,"Real-time decision-making: reason quickly, decide safely under uncertainty",CMP,na,na,
+M383,Q2,5,5,"Powerful onboard computing: process sensor data, run models, low latency",CMP,na,na,
+M383,Q2,6,final,"ethical constraints, privacy protections, accountability, and reliable human oversight",SOC,na,na,TIE
+M566,Q4,1,,current guidance lacks consideration for transportation of AAVs between fields,REG,S,d,
+M476,Q4,1,,standards do not account for network connectivity requirements,REG,S,d,
+M734,Q4,1,,lack of specific guidance for users on risk assessment,REG,S,d,
+M858,Q4,1,,national work-equipment regulations not adapted to collaborative robots,REG,S,d,
+M638,Q2,1,1,"Reliable perception — accurately sense surroundings and itself, known limits",HWS,na,na,
+M638,Q2,2,2,"Fail-safes and redundancy — backups, watchdogs, safe state, e-stop",SAF,na,na,
+M638,Q2,3,3,"Predictable, bounded behavior — deterministic limits on speed, force",SAF,na,na,
+M638,Q2,4,4,"Continuous monitoring and testing — simulation, stress testing, health checks",REL,na,na,
+M638,Q2,5,5,"Human oversight and clear handoff — operators can intervene quickly",OVS,na,na,
+M638,Q2,6,final,"careful validation in actual operating conditions matters as much",REL,na,na,
+M319,Q5,1,,"Keeps safety mechanisms and fail-safes",SAF,na,na,reason=BACKSTOP
+M767,Q5,1,,"Keeps grounded feedback from the physical world",DAT,na,na,reason=PREREQ

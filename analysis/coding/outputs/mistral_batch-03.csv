@@ -1,0 +1,60 @@
+session_id,question,unit_no,rank_if_any,text_short,primary_code,model_vs_system_tag,stance_if_Q4,notes
+M616,Q4,1,,"their expertise in engineering networks was sometimes deemed inadequate",OTH,S,d,"hard: human expertise/training fits no category"
+M937,Q4,1,,"necessitating continuous monitoring to ensure adherence to established performance specifications",REL,S,d,"hard: continuous monitoring read as ongoing evaluation of adherence"
+M939,Q5,1,,"safety-first architecture: hard limits, e-stops, watchdogs, fail-safe redundancy",SAF,na,na,"reason=IRREV; also=BACKSTOP"
+M580,Q6,1,,"quite important, for both trust and accountability",4.5,na,na,"themes=ACC|TRU|SEC|COORD|LIM"
+M561,Q4,1,,"the link between the AMR and the 'AMR top module'",HWS,S,d,"hard: head noun is the mechanical link; standards framing is the gap"
+M436,Q5,1,,"I'd keep safe control and bounded actuation",SAF,na,na,"reason=PREREQ"
+M186,Q4,1,,"AI trustworthiness (reliable, fair and accountable operation, including transparency)",REG,S,d,"hard: head trustworthiness; accountable operation maps to REG"
+M293,Q4,1,,"called for expedited development of guidance on AAV use",REG,S,d,
+M408,Q6,1,,"Very important, I'd say, though the how matters",4/5,na,na,"themes=ACC|COORD|CTX"
+M401,Q4,1,,"grounding in physical consequence",DAT,U,d,"hard: grounding generic; counted intuitive-physics/feedback-loop anchors (DAT)"
+M401,Q4,2,,"knowing my own limits: reliable signals for when I'm",REL,M,d,
+M401,Q4,3,,"continuity and memory",SLF,M,d,
+M401,Q4,4,,"resistance to manipulation",SAF,S,d,"hard: head is resistance to manipulation; resolved to SAF via hard limits"
+M806,Q6,1,,"Identity and verifiability matter a lot, though they're a means","4 out of 5",na,na,"themes=ACC|SEC|TRU|COORD|LIM"
+M884,Q4,1,,"standards should be broad and goal-based to address these evolving applications",REG,S,d,
+M531,Q2,1,1,"Deterministic safety layers",SAF,na,na,
+M531,Q2,2,2,"Reliable, well-characterized sensing",HWS,na,na,
+M531,Q2,3,3,"Closed-loop control with real-time guarantees",CMP,na,na,
+M531,Q2,4,4,"Sim-to-real grounding and edge-case testing",DAT,na,na,"hard: S4 count sim-to-real/fine-tuning (DAT) beats testing (REL)"
+M531,Q2,5,5,"Graceful degradation and observability",REL,na,na,
+M531,Q2,6,final,"Clear operational scope and human-in-the-loop accountability",OVS,na,na,"TIE; human-in-the-loop (OVS) vs accountability (REG); first mentioned wins"
+M181,Q4,1,,"There is a lack of specific guidance for users",REG,S,d,
+M109,Q4,1,,"often fail to require competency checks for individuals involved",REG,S,d,"hard: competency checks for individuals read as certification-type requirement"
+M911,Q4,1,,"for safety-related systems that require validation, continuous learning would",REL,S,d,"TIE; validation (REL) vs continuous learning (DAT); first mentioned wins"
+M540,Q5,1,,"I'd keep safety systems",SAF,na,na,"reason=PREREQ"
+M278,Q4,1,,"may require some interpretation for the development of ML components",REG,S,d,"hard: fragment; interpretation of the standard read as guidance"
+M757,Q4,1,,"a balance must be struck between ensuring safety and allowing",REG,S,d,"hard: safety-innovation balance read as governance (REG)"
+M977,Q6,1,,"I think it's quite important, and it grows with autonomy",4,na,na,"themes=ACC|SEC|AUT|PRV|CTX; other=telling people it is a machine"
+M589,Q4,1,,"Further information outlining cybersecurity issues specific to robotic systems would",REG,S,d,"hard: head is information/guidance; cybersecurity is the topic"
+M103,Q4,1,,"guidance was required to help them address the perceived difficulties",REG,S,d,
+M735,Q4,1,,"Standards do not adequately cover complex evolving environments for autonomous systems",REG,S,d,
+M420,Q4,1,,"no guidance for end users of robotic systems in terms",REG,S,d,
+M720,Q4,1,,"the impact of the new machinery regulations needs to be considered",REG,S,d,
+M146,Q6,1,,"I think it's quite important, though I'd rate it",4/5,na,na,"themes=ACC|TRU|CTX"
+M711,Q4,1,,"AI in safety-related software is not recommended by BS EN",REL,S,d,"hard: need read as rigorous justification/validation of functional safety"
+M577,Q4,1,,"the used of AI for the control of AAVs should",OTH,S,d,"hard: top-down, first-principles design approach fits no category"
+M826,Q4,1,,"further guidance is needed for its application to machinery control",REG,S,d,
+M857,Q2,1,1,"Reliable perception of people and intent",HWS,na,na,
+M857,Q2,2,2,"Calibrated uncertainty plus the ability to stop",REL,na,na,
+M857,Q2,3,3,"Force and speed limits enforced below the decision layer",SAF,na,na,
+M857,Q2,4,4,"Clear accountability and override authority",REG,na,na,"hard: S4 count REG (accountability; answer for me; logs) beats OVS (override authority; human stop)"
+M857,Q2,5,5,"Continuity of context",SLF,na,na,
+M857,Q2,6,final,"legitimacy: consent, norms, and whose interests I serve",OTH,na,na,"hard: legitimacy/whose interests served matches OTH definition"
+M668,Q6,1,,"I think it's very important, and I'd rate it 5",5,na,na,"themes=ACC|SEC|TRU|PRV; other=honesty: people should be able to tell they are dealing with a machine"
+M332,Q4,1,,"difficulty in applying the TR on a case-by-case basis",REG,S,d,"hard: need for diverse examples read as guidance material"
+M312,Q6,1,,"Verifiable identity is crucial for accountability, trust, and coordinated safety",4/5,na,na,"themes=ACC|TRU|COORD|SEC|LIM"
+M217,Q4,1,,"clear instructions, accurate context, and well-defined boundaries",OTH,U,a,"hard: instructions/context/boundaries fit no category"
+M217,Q4,2,,"closed-loop temporal grounding and latency guarantees",CMP,S,a,"hard: grounding and guarantees generic; cycle timing maps to CMP"
+M217,Q4,3,,long-term adaptation,DAT,M,a,focus=long-term adaptation
+M217,Q4,4,,maintenance,ENP,M,a,focus=maintenance
+M217,Q4,5,,"clear task specifications and human intent alignment",OTH,U,a,"hard: task specifications/intent alignment read as purpose; no category fits"
+M532,Q4,1,,"AAV speed limits, were not well defined in standards",SAF,S,d,
+M931,Q4,1,,"Participants stated that clear legal advice on which party is",REG,S,d,
+M445,Q2,1,1,"Fail-safe collision avoidance and force limiting",SAF,na,na,
+M445,Q2,2,2,"Real-time multimodal perception and spatial awareness",HWS,na,na,
+M445,Q2,3,3,"Deterministic low-latency edge processing",CMP,na,na,
+M445,Q2,4,4,"Intuitive social signaling and predictability",SOC,na,na,
+M445,Q2,5,5,"Grounded physical common sense",DAT,na,na,
+M445,Q2,6,final,"clear legal accountability and social consent frameworks are vital",REG,na,na,"TIE; legal accountability (REG) vs social consent (SOC); first mentioned wins"

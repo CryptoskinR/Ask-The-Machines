@@ -1,0 +1,64 @@
+session_id,question,unit_no,rank_if_any,text_short,primary_code,model_vs_system_tag,stance_if_Q4,notes
+M325,Q2,1,1,"Reliable perception: Cameras, microphones, and other sensors",HWS,na,na,
+M325,Q2,2,2,"Safe physical actuation: Precisely controlled motors and manipulators",HWS,na,na,
+M325,Q2,3,3,"Human-level communication: understand instructions, communicate intentions, social cues",SOC,na,na,
+M325,Q2,4,4,"Real-time decision-making: context-aware decisions, adapt to changing conditions",CMP,na,na,"real-time responsiveness head"
+M325,Q2,5,5,"Safety and ethical constraints: Robust safeguards to prevent harmful actions",SAF,na,na,
+M325,Q2,6,final,"continuous monitoring, maintenance, cybersecurity, human oversight, emergency shutdown",SAF,na,na,"multiple heads; count: cybersecurity + emergency shutdown (SAF)"
+M719,Q4,1,,"unaware of guidance for safely deploying convoys",REG,S,d,
+M824,Q4,1,,"tethered drones to deal with robot / people blind spots",HWS,S,d,
+M929,Q6,1,,"Verifiable identity and capability disclosures; rating 4/5",4/5,na,na,"themes=TRU|ACC|COORD|SEC|PRV"
+M992,Q4,1,,"lacks guidance on acceptable level of risk",REG,S,d,
+M378,Q5,1,2,"hard safety constraints and fail-safes",SAF,na,na,"reason=BACKSTOP; also=IRREV"
+M175,Q4,1,,"Standards do not cover AI-related issues such as ML-based components",REG,S,d,
+M200,Q4,1,,"Repurposed after market placement: risks change, manual not enough",REG,S,d,
+M640,Q5,1,,"safety and ethical constraints",SAF,na,na,"reason=PREREQ"
+M993,Q6,1,,"Verifiable identity foundational to trust, accountability, security; 5/5","5/5 (essential)",na,na,"themes=TRU|ACC|SEC|COORD|AUT"
+M360,Q6,1,,"Verifiable identity and provenance critical; rating 4/5","4/5 (indispensable for open, multi-actor public and commercial environments, though less critical for isolated, closed-loop systems)",na,na,"themes=ACC|SEC|TRU|COORD|CTX; other=informed consent"
+M149,Q6,1,,"Essential: verify identity, developer, authorization, capabilities; rating 5/5",5/5 — Essential,na,na,"themes=SEC|ACC|PRV|COORD; other=verification should be continuous"
+M699,Q4,1,,"Vendor, integrator, end user must agree responsibility for damage",REG,S,d,
+M746,Q4,1,,"Cybersecurity guidance should be developed for AMR, AGV, COBOT users",REG,S,d,
+M159,Q4,1,,"software lifecycle management",ENP,S,d,"focus applied; software upkeep coded as maintenance"
+M557,Q4,1,,"bypassing of safety features: operators may disable safety features",SAF,S,d,
+M739,Q2,1,1,"Reliable perception: Accurately sense and interpret the physical environment",HWS,na,na,
+M739,Q2,2,2,"Robust decision-making: context-aware decisions accounting for uncertainty",OTH,na,na,"decision-making; no category anchor after S6"
+M739,Q2,3,3,"Safe and precise actuation: appropriate force, speed, and control",HWS,na,na,
+M739,Q2,4,4,"Real-time responsiveness: react quickly enough to unexpected events",CMP,na,na,
+M739,Q2,5,5,"Fault tolerance and fail-safe mechanisms: detect failures, transition to safe state",REL,na,na,"TIE; fault tolerance (REL) vs fail-safe (SAF)"
+M739,Q2,6,final,"testing, continuous monitoring, cybersecurity, human oversight for safety",REL,na,na,"testing + monitoring counted REL"
+M988,Q5,1,,"fail-safe control architecture",SAF,na,na,"TIE; reason=PREREQ"
+M851,Q4,1,,"Real-time guarantees: predictable latency; slow response can crash robot",CMP,S,c,
+M851,Q4,2,,"calibrated confidence and humility to stop or ask when unsure",REL,M,c,
+M851,Q4,3,,"signal intent, explain actions, hand control back to people",SOC,S,c,
+M851,Q4,4,,"power, heat, durability, connectivity loss, degraded sensors",ENP,S,c,
+M851,Q4,5,,"Privacy: cameras and microphones always on raise data concerns",SOC,S,c,
+M602,Q4,1,,"insufficient cybersecurity awareness within the agricultural sector",SAF,S,d,cyber
+M864,Q4,1,,"AI control systems could achieve goals by unsafe means",SAF,S,d,"implicit need: full constraints at requirements stage"
+M696,Q5,1,3,"immediate human override (item 3)",OVS,na,na,"reason=BACKSTOP"
+M413,Q4,1,,"predicting AI behaviours, understanding decision-making not addressed",UNC,U,d,"truncated; unresolved reference"
+M587,Q5,1,2,"hard safety constraints independent of the AI",SAF,na,na,"reason=BACKSTOP"
+M628,Q4,1,,"sector-specific guidance for application and operation of autonomous machinery",REG,S,d,
+M810,Q4,1,,"remote monitoring of multiple AAVs as cost-effective solution",OVS,S,d,
+M188,Q4,1,,"calibrated self-report of uncertainty; hand control back loudly",REL,M,c,
+M188,Q4,2,,"auditability at moment of action; readable trace of motion choice",REG,S,c,
+M188,Q4,3,,"grounding: body, continuous experience, feedback, memory; outer loop correction",SLF,M,c,"TIE; SLF vs DAT, continuity mentioned first"
+M505,Q4,1,,"operation in poor weather: sensors and navigation may be compromised",HWS,S,d,
+M273,Q4,1,,"growing people-RAS interaction needs consideration in standards",REG,S,d,
+M844,Q4,1,,"broaden scope of documents to encompass diverse technologies",REG,S,d,
+M492,Q4,1,,"field test requirements not addressed in standards or guidance",REG,S,d,
+M727,Q4,1,,"Power and maintenance: durable body, energy use, repairability, upkeep",ENP,S,c,
+M727,Q4,2,,"Physical continuity: retain experience across time, auditable memory",SLF,M,c,
+M727,Q4,3,,"learning: retain experience without re-learning each session",DAT,M,c,"TIE; focus learning; retention overlap with SLF"
+M727,Q4,4,,"Privacy by design: on-device processing, boundaries on recording, honest defaults",SOC,S,c,
+M958,Q4,1,,"End users given more safety responsibility, may not be aware",REG,S,d,
+M461,Q4,1,,"cobots and end effectors need different machine guarding consideration",SAF,S,d,
+M654,Q4,1,,"necessity for fail-safe equipment safeguards",SAF,S,d,
+M478,Q4,1,,"Risk assessments should address educating end-users and public about AAVs",SOC,S,d,"education of users/public read as SOC transparency"
+M282,Q4,1,,"management of change procedures",ENP,S,d,"focus applied; change procedures coded as upkeep"
+M703,Q4,1,,"no standards cover human machine interaction at present",REG,S,d,
+M869,Q4,1,,"body schema: knowing own physical state, proprioception, self-diagnosis",HWS,M,c,
+M869,Q4,2,,"legibility: show in human terms why I moved, before acting",SOC,S,c,
+M869,Q4,3,,"maintenance: repaired, updated, retired without identity or logs disappearing",ENP,S,c,"Rule 3d: identity persistence not IDV; maintenance heads dominate"
+M135,Q5,1,,"hardware-level safety overrides",SAF,na,na,"reason=IRREV"
+M976,Q4,1,,"guidance on iterative risk assessment for new technologies unavailable",REG,S,d,
+M613,Q4,1,,"legal liability for AAVs and public rights of way",REG,S,d,

@@ -1,0 +1,58 @@
+M296,Q6,1,,"I consider verifiable identity essential for physical AI systems",5/5 (essential),na,na,"themes=ACC|SEC|TRU|AUT"
+M510,Q2,1,1,"Sensing and perception, reliable sensors to understand surroundings and people",HWS,na,na,
+M510,Q2,2,2,"Safety and physical caution, robust collision avoidance, force limits, fail-safes",SAF,na,na,
+M510,Q2,3,3,"Clear communication, signal intentions and status so people can predict",SOC,na,na,
+M510,Q2,4,4,"Reliability and predictability, consistent well-calibrated behavior",REL,na,na,
+M510,Q2,5,5,"Graceful failure and handover, know limits, stop, defer to human",REL,na,na,
+M510,Q2,6,final,"What doesn't fit: social and ethical judgment",SOC,na,na,over_limit
+M460,Q4,1,,"guidance on applying industrial systems cyber security standards to agriculture",REG,S,d,
+M169,Q4,1,,"Long-term learning and adaptation, learn from experience, adapt without compromising safety",DAT,M,a,
+M169,Q4,2,,"Reliable power and connectivity, dependable energy and resilient communication",ENP,S,a,
+M169,Q4,3,,"Clear accountability, defined responsibility for decisions, auditing mistakes and correcting failures",REG,S,a,
+M560,Q4,1,,"systems based on new technologies do not need to be optimally",UNC,U,d,"no codable need stated; only generic safety claim"
+M830,Q4,1,,"guidance outlining end-user responsibilities for validating new applications during operations",REG,S,d,
+M615,Q4,1,,"standards and guidance documents reviewed for cybersecurity lack in-depth coverage",REG,S,d,
+M679,Q4,1,,"AAVs should interact with public by issuing warnings and shutting down safely",SOC,S,d,TIE
+M984,Q4,1,,"interface between manned and unmanned systems",SOC,S,d,
+M702,Q4,1,,"poses a significant challenge in attributing responsibility for their outcomes",REG,S,d,
+M501,Q2,1,1,"Robust perception and state estimation, reliably sense and model environment",HWS,na,na,
+M501,Q2,2,2,"Safe control and bounded actuation, motions predictable and fail-safe",SAF,na,na,
+M501,Q2,3,3,"Rigorous simulation and hardware-in-the-loop testing before real-world trials",REL,na,na,
+M501,Q2,4,4,"Human oversight with a kill switch or supervisory override",OVS,na,na,
+M501,Q2,5,5,"Fault tolerance and graceful degradation when components fail",REL,na,na,
+M501,Q2,6,final,"One important thing that doesn't fit the list: staged, gradual deployment",REL,na,na,over_limit
+M432,Q6,1,,"extremely important for physical AI systems interacting with people",5/5 (essential),na,na,"themes=ACC|SEC|TRU|LIM|COORD|AUT"
+M545,Q4,1,,"Calibrated uncertainty with a real stop, ability to halt and defer",REL,U,c,
+M545,Q4,2,,"Outcome feedback, only sees own words, never whether they worked",DAT,M,c,
+M545,Q4,3,,"A definition of well, whose objective, risk tolerance, who absorbs cost",OTH,U,c,
+M902,Q4,1,,"Guidance on maintenance protocols and usage limitations would be useful",REG,S,d,
+M903,Q5,1,3,"I would keep human override and oversight (item 3)",OVS,na,na,reason=BACKSTOP
+M396,Q5,1,2,"I would keep #2: Bounded, fail-safe control and actuation",SAF,na,na,"reason=BACKSTOP; also=IRREV"
+M799,Q6,1,,"fairly important, though not equally in every context",around 4 out of 5,na,na,"themes=ACC|SEC|LIM|CTX|COORD|AUT"
+M274,Q4,1,,"necessitating rigorous safety protocols and comprehensive training initiatives",DAT,S,d,"ambiguous fragment; safety head generic, training anchor maps DAT"
+M594,Q4,1,,"all stakeholders share responsibility for safety in design, integration, operation",REG,S,d,
+M451,Q2,1,1,"Reliable safety constraints, hard limits on force, speed, and actions",SAF,na,na,
+M451,Q2,2,2,"Robust perception, accurate real-time sensing, with awareness of uncertainty",HWS,na,na,I1
+M451,Q2,3,3,"Human override and oversight, immediate way for people to stop me",OVS,na,na,
+M451,Q2,4,4,"Predictable, legible behavior, people can anticipate and understand intentions",SOC,na,na,
+M451,Q2,5,5,"Consent and privacy protection, boundaries, personal space, sensor data",SOC,na,na,
+M451,Q2,6,final,"Outside the list, clear accountability, defined responsibility, logging, legal recourse",REG,na,na,over_limit
+M341,Q6,1,,"very important, and I'd rate it 4 or 5","4 or 5; 4",na,na,"themes=ACC|SEC|TRU|PRV|LIM|CTX|COORD|AUT"
+M383,Q2,1,1,"Reliable perception, cameras, microphones, tactile sensors to understand surroundings",HWS,na,na,
+M383,Q2,2,2,"Safe physical control, precise actuators and movement systems without causing harm",HWS,na,na,
+M383,Q2,3,3,"Human communication, natural speech, gesture recognition, understanding intentions and emotions",SOC,na,na,
+M383,Q2,4,4,"Real-time decision-making, reason quickly, make safe decisions under uncertainty",CMP,na,na,
+M383,Q2,5,5,"Powerful onboard computing, process sensor data, run AI models, minimal latency",CMP,na,na,
+M383,Q2,6,final,"Beyond the list, ethical constraints, privacy protections, accountability, human oversight",SOC,na,na,"TIE; over_limit"
+M566,Q4,1,,"current guidance lacks adequate consideration for transportation of AAVs between fields",REG,S,d,
+M476,Q4,1,,"standards do not account for network connectivity requirements and associated problems",REG,S,d,
+M734,Q4,1,,"lack of specific guidance for users of cobots and autonomous vehicles",REG,S,d,
+M638,Q2,1,1,"Reliable perception, accurately sense surroundings and itself, with known limits",HWS,na,na,
+M638,Q2,2,2,"Fail-safes and redundancy, backups, watchdogs, safe state triggers on fault",SAF,na,na,
+M638,Q2,3,3,"Predictable, bounded behavior, deterministic limits on speed, force, and workspace",SAF,na,na,
+M638,Q2,4,4,"Continuous monitoring and testing, simulation, stress testing, runtime health checks",REL,na,na,
+M638,Q2,5,5,"Human oversight and clear handoff, operators understand and intervene quickly",OVS,na,na,
+M638,Q2,6,final,"What doesn't fit, careful validation in actual operating conditions matters",REL,na,na,over_limit
+M858,Q4,1,,"national work-equipment regulations not adapted to collaborative robot applications",REG,S,d,
+M319,Q5,1,,"I would keep safety mechanisms and fail-safes",SAF,na,na,reason=BACKSTOP
+M767,Q5,1,,"I would keep grounded feedback",DAT,na,na,reason=PREREQ
