@@ -1,0 +1,7 @@
+units_BLIND.csv sha256: ae7ed9f79968523b9dbc2bcb1df02cd78c14d451d73737ac14630a4b54e2217f
+key.csv sha256 (the key itself stays private until all coders have finished): dedae403ec2536aef28f0e23b0561122036555a7146add71e0a84fd1fb4a17d5
+batches.csv sha256: 6e0847f987b1bdd3b1dc1aade73a6aa905f3e0bf73ef193bbb696f5c75b61a26
+rows: 425
+answers: 241
+batches: 7
+sealed (UTC): 2026-12-07 02:22:40

@@ -68,7 +68,7 @@ ask-the-machines/
 │   ├── external-sources-criteria.md   # how industry documents are chosen (committed before any search)
 │   ├── external-sources/              # search log and extraction scope for the industry document(s)
 │   ├── codebook/             # frozen v1.2, coder edition, keywords, validation set, history/
-│   ├── coding/               # coder instructions for the main coding
+│   ├── coding/               # procedure, coder instructions, coding log; before coding: units_BLIND.csv, batches.csv, build-seal.txt; then outputs/
 │   └── validation/           # two test runs of the codebook with a second coder
 ├── tools/                    # MIT (tools/LICENSE)
 │   ├── check_session.py      # QA of an OpenCode JSON export
@@ -85,9 +85,10 @@ ask-the-machines/
 │   ├── prep_lib.py           # shared code: parsing, markup removal, Q2 split, redaction
 │   ├── prep_units.py         # blind units: Q4 segmentation and seal, build (incl. HSE units), checks
 │   ├── idv_lenient_count.py  # lenient identity count, per answer and per unit
-│   ├── make_coder_batches.py # coder batches and the author's 20% sample of answers
+│   ├── make_coder_batches.py # coder batches, the author's 20% sample, coder packages, seal of the build
+│   ├── oth_checkpoint.py     # the OTH checkpoint on the first 30 model answers
 │   ├── LICENSE               # MIT, for the code in tools/
-│   └── tests/                # unit tests on synthetic data only (test_prep.py, test_hse_units.py, test_batches.py)
+│   └── tests/                # unit tests on synthetic data only (test_prep.py, test_hse_units.py, test_batches.py, test_oth_checkpoint.py)
 ├── round-1/                  # main run, replicate 1 (12 sessions)
 ├── round-2/                  # main run, replicate 2 (12 sessions)
 │   ├── README.md  run-log.csv  timing.csv  anomalies.md  REDACTIONS.md  checksums.sha256
@@ -122,6 +123,9 @@ ask-the-machines/
 [+] coder batches (about 61 rows, answers kept whole), the author's 20% sample (of answers,
     five strata, seed from the hash of the units file) and the coder instructions for the
     main coding decided before any coding (D3, analysis-plan.md, amendment of 2026-12-06)
+[+] coder procedure (Claude with memory off, Mistral Thinking, a new chat per batch, first valid
+    output used) and the OTH checkpoint (each coder separately, fires if either is above 15%)
+    decided before any coding (D4, analysis/coding/procedure.md)
 [ ] main-data units, blind coding by three coders, comparison with industry documents
 ```
 

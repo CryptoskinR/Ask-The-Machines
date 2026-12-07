@@ -18,6 +18,14 @@ Commands (all take --units, the units_BLIND.csv made by prep_units.py build):
             DIR/author-sample-strata.csv (answer_id, stratum: PRIVATE, it names the group).
   check     verify batches (and the sample): every row of the units file exactly once and in order, no answer
             split, sizes, hashes in batches.csv; the sample holds whole answers of the units file only.
+  package   one folder per batch (and one for the author's sample) in DIR/packages/, each with the three files
+            a coder receives: the batch, the coder edition of the codebook (checked against the frozen hash in
+            analysis/codebook/checksums.sha256, line endings normalised to LF) and the coder instructions of
+            the main coding; plus DIR/packages/PROMPT.txt, the one fixed message to send with them.
+  seal      fix the build before any coding: write analysis/coding/build-seal.txt (SHA-256 of units_BLIND.csv,
+            of the PRIVATE key.csv, of batches.csv, counts, UTC time) and copy units_BLIND.csv and batches.csv
+            to analysis/coding/ for committing. The key itself is never copied. Refuses to overwrite a seal
+            (--force, and log why).
 
 Privacy: DIR is private until coding is finished, as is the key.
 """
@@ -28,8 +36,16 @@ import hashlib
 import os
 import random
 import re
+import shutil
 import sys
+import time
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CODEBOOK_CODER = "codebook-v1.2_CODER.md"
+INSTRUCTIONS_CODER = "coder-instructions_CODER.md"
+PROMPT = ("Please code the attached batch of answers. Use only the two attached documents, "
+          "codebook-v1.2_CODER.md and coder-instructions_CODER.md, and follow the instructions exactly. "
+          "Return only the CSV, in the format the instructions describe.")
 HSE_RE = re.compile(r"^HSE-\d{3}$")
 BLIND_COLS = ["answer_id", "question", "unit_no", "rank_if_any", "focus", "unit_text", "full_answer_for_Q4_stance"]
 STRATA = ["Q2", "Q4", "Q5", "Q6", "external"]       # Q4 here means the Q4 answers of the models
@@ -204,20 +220,99 @@ def cmd_check(a):
     return 0 if ok else 1
 
 
+def lf_bytes(path):
+    with open(path, "rb") as f:
+        return f.read().replace(b"\r\n", b"\n")
+
+
+def frozen_hash(root, name):
+    path = os.path.join(root, "analysis", "codebook", "checksums.sha256")
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            parts = line.split()
+            if len(parts) >= 2 and parts[-1].lstrip("*") == name:
+                return parts[0]
+    return None
+
+
+def cmd_package(a):
+    cb = os.path.join(a.root, "analysis", "codebook", CODEBOOK_CODER)
+    ci = os.path.join(a.root, "analysis", "coding", INSTRUCTIONS_CODER)
+    for p in (cb, ci):
+        if not os.path.exists(p):
+            print("missing: %s" % p)
+            return 1
+    cb_bytes, ci_bytes = lf_bytes(cb), lf_bytes(ci)
+    want = frozen_hash(a.root, CODEBOOK_CODER)
+    if not want:
+        print("no frozen hash for %s in analysis/codebook/checksums.sha256" % CODEBOOK_CODER)
+        return 1
+    if hashlib.sha256(cb_bytes).hexdigest() != want:
+        print("FAIL %s does not match its frozen hash (line endings were normalised before the check)" % CODEBOOK_CODER)
+        return 1
+    manifest = read_rows(os.path.join(a.out, "batches.csv"))
+    items = [(m["file"][:-len("_BLIND.csv")], m["file"]) for m in manifest]
+    if os.path.exists(os.path.join(a.out, "author-sample_BLIND.csv")):
+        items.append(("author-sample", "author-sample_BLIND.csv"))
+    root_out = os.path.join(a.out, "packages")
+    for name, fname in items:
+        d = os.path.join(root_out, name)
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, CODEBOOK_CODER), "wb") as f:
+            f.write(cb_bytes)
+        with open(os.path.join(d, INSTRUCTIONS_CODER), "wb") as f:
+            f.write(ci_bytes)
+        shutil.copyfile(os.path.join(a.out, fname), os.path.join(d, fname))
+    with open(os.path.join(root_out, "PROMPT.txt"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(PROMPT + "\n")
+    print("%d packages written to %s (codebook matches its frozen hash); the message to send is in PROMPT.txt" % (len(items), root_out))
+    return 0
+
+
+def cmd_seal(a):
+    if not a.key:
+        print("seal needs --key (only its hash is written)")
+        return 2
+    manifest_path = os.path.join(a.out, "batches.csv")
+    if not os.path.exists(manifest_path):
+        print("run batches first: %s is missing" % manifest_path)
+        return 1
+    seal = os.path.join(a.public, "build-seal.txt")
+    if os.path.exists(seal) and not a.force:
+        print("%s exists: a build is sealed once, before any coding (--force overrides; log why)" % seal)
+        return 1
+    answers = group_answers(read_rows(a.units))
+    rows = sum(len(r) for _, r in answers)
+    os.makedirs(a.public, exist_ok=True)
+    shutil.copyfile(a.units, os.path.join(a.public, "units_BLIND.csv"))
+    shutil.copyfile(manifest_path, os.path.join(a.public, "batches.csv"))
+    with open(seal, "w", encoding="utf-8", newline="\n") as f:
+        f.write("units_BLIND.csv sha256: %s\n" % sha256_file(a.units))
+        f.write("key.csv sha256 (the key itself stays private until all coders have finished): %s\n" % sha256_file(a.key))
+        f.write("batches.csv sha256: %s\n" % sha256_file(manifest_path))
+        f.write("rows: %d\nanswers: %d\nbatches: %d\n" % (rows, len(answers), len(read_rows(manifest_path))))
+        f.write("sealed (UTC): %s\n" % time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime()))
+    print("sealed: %s; copied units_BLIND.csv and batches.csv to %s. Commit and push these three files before any coding." % (seal, a.public))
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("command", choices=["batches", "sample", "check"])
+    ap.add_argument("command", choices=["batches", "sample", "check", "package", "seal"])
     ap.add_argument("--units", required=True, help="units_BLIND.csv")
     ap.add_argument("--out", required=True, help="output folder (private until coding is finished)")
     ap.add_argument("--key", default=None, help="key.csv (sample only)")
     ap.add_argument("--max", type=int, default=70, help="largest batch, in rows")
+    ap.add_argument("--root", default=ROOT, help="repository root (package)")
+    ap.add_argument("--public", default=os.path.join(ROOT, "analysis", "coding"), help="folder for the committed seal files (seal)")
+    ap.add_argument("--force", action="store_true", help="seal again (log why)")
     ap.add_argument("--share", type=float, default=0.2)
     ap.add_argument("--seed", default="auto", help="an integer, or auto (hash of the units file)")
     a = ap.parse_args(argv)
     if a.command == "sample" and not a.key:
         print("sample needs --key")
         return 2
-    return {"batches": cmd_batches, "sample": cmd_sample, "check": cmd_check}[a.command](a)
+    return {"batches": cmd_batches, "sample": cmd_sample, "check": cmd_check, "package": cmd_package, "seal": cmd_seal}[a.command](a)
 
 
 if __name__ == "__main__":

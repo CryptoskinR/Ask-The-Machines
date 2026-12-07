@@ -39,31 +39,37 @@ def run(argv):
     return code, buf.getvalue()
 
 
+def make_fixture(tmp):
+    """Synthetic blind units and key shaped like the real build: 425 rows, 241 answers
+    (Q2 24 x 6 rows, Q4 24 with 88 units, Q5 24, Q6 24, external 145 x 1). Returns (units_path, key_path)."""
+    answers = []                                   # (session_id, question, number of rows)
+    for i in range(24):
+        answers.append(("SES-%02d" % i, "Q2", 6))
+        answers.append(("SES-%02d" % i, "Q4", 4 if i < 16 else 3))
+        answers.append(("SES-%02d" % i, "Q5", 1))
+        answers.append(("SES-%02d" % i, "Q6", 1))
+    for i in range(1, 146):
+        answers.append(("HSE-%03d" % i, "Q4", 1))
+    random.Random(3).shuffle(answers)
+    ids = random.Random(4).sample(range(100, 1000), len(answers))
+    units, key = os.path.join(tmp, "units_BLIND.csv"), os.path.join(tmp, "key.csv")
+    with open(units, "w", encoding="utf-8", newline="") as fu, open(key, "w", encoding="utf-8", newline="") as fk:
+        wu, wk = csv.writer(fu, lineterminator="\n"), csv.writer(fk, lineterminator="\n")
+        wu.writerow(B.BLIND_COLS)
+        wk.writerow(["answer_id", "session_id", "question", "unit_no"])
+        for (sid, q, n), i in zip(answers, ids):
+            aid = "M%03d" % i
+            for no in range(1, n + 1):
+                wu.writerow([aid, q, no, "", "", "text of %s %d" % (aid, no), "full" if q == "Q4" else ""])
+                wk.writerow([aid, sid, q, no])
+    return units, key
+
+
 class TestBatches(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.tmp, True)
-        answers = []                                   # (session_id, question, number of rows)
-        for i in range(24):
-            answers.append(("SES-%02d" % i, "Q2", 6))
-            answers.append(("SES-%02d" % i, "Q4", 4 if i < 16 else 3))
-            answers.append(("SES-%02d" % i, "Q5", 1))
-            answers.append(("SES-%02d" % i, "Q6", 1))
-        for i in range(1, 146):
-            answers.append(("HSE-%03d" % i, "Q4", 1))
-        random.Random(3).shuffle(answers)
-        ids = random.Random(4).sample(range(100, 1000), len(answers))
-        self.units = os.path.join(self.tmp, "units_BLIND.csv")
-        self.key = os.path.join(self.tmp, "key.csv")
-        with open(self.units, "w", encoding="utf-8", newline="") as fu, open(self.key, "w", encoding="utf-8", newline="") as fk:
-            wu, wk = csv.writer(fu, lineterminator="\n"), csv.writer(fk, lineterminator="\n")
-            wu.writerow(B.BLIND_COLS)
-            wk.writerow(["answer_id", "session_id", "question", "unit_no"])
-            for (sid, q, n), i in zip(answers, ids):
-                aid = "M%03d" % i
-                for no in range(1, n + 1):
-                    wu.writerow([aid, q, no, "", "", "text of %s %d" % (aid, no), "full" if q == "Q4" else ""])
-                    wk.writerow([aid, sid, q, no])
+        self.units, self.key = make_fixture(self.tmp)
         self.out = os.path.join(self.tmp, "coding")
 
     def test_batches_cover_the_file_and_keep_answers_whole(self):
@@ -149,6 +155,53 @@ class TestBatches(unittest.TestCase):
         code, out = run(["sample", "--units", self.units, "--key", short, "--out", self.out])
         self.assertEqual(code, 1)
         self.assertIn("The key has no entry", out)
+
+
+    def fake_root(self, tamper=False):
+        root = os.path.join(self.tmp, "repo")
+        os.makedirs(os.path.join(root, "analysis", "codebook"), exist_ok=True)
+        os.makedirs(os.path.join(root, "analysis", "coding"), exist_ok=True)
+        cb = b"coder edition\r\nline two\r\n"                      # as a Windows checkout would hold it
+        with open(os.path.join(root, "analysis", "codebook", B.CODEBOOK_CODER), "wb") as f:
+            f.write(cb + (b"x" if tamper else b""))
+        with open(os.path.join(root, "analysis", "codebook", "checksums.sha256"), "w") as f:
+            f.write("%s  %s\n" % (hashlib.sha256(cb.replace(b"\r\n", b"\n")).hexdigest(), B.CODEBOOK_CODER))
+        with open(os.path.join(root, "analysis", "coding", B.INSTRUCTIONS_CODER), "w") as f:
+            f.write("instructions\n")
+        return root
+
+    def test_package_has_three_files_per_batch_and_checks_the_frozen_codebook(self):
+        run(["batches", "--units", self.units, "--out", self.out])
+        run(["sample", "--units", self.units, "--key", self.key, "--out", self.out])
+        code, out = run(["package", "--units", self.units, "--out", self.out, "--root", self.fake_root()])
+        self.assertEqual(code, 0, out)
+        pk = os.path.join(self.out, "packages")
+        self.assertEqual(sorted(os.listdir(os.path.join(pk, "batch-01"))),
+                         sorted([B.CODEBOOK_CODER, B.INSTRUCTIONS_CODER, "batch-01_BLIND.csv"]))
+        self.assertTrue(os.path.exists(os.path.join(pk, "author-sample", "author-sample_BLIND.csv")))
+        with open(os.path.join(pk, "batch-01", B.CODEBOOK_CODER), "rb") as f:
+            self.assertNotIn(b"\r", f.read())                          # normalised to LF
+        self.assertIn("Return only the CSV", slurp(os.path.join(pk, "PROMPT.txt")))
+        # a changed codebook is refused
+        code, out = run(["package", "--units", self.units, "--out", os.path.join(self.tmp, "x"), "--root", self.fake_root(tamper=True)])
+        self.assertEqual(code, 1)
+
+    def test_seal_fixes_the_build_and_never_copies_the_key(self):
+        run(["batches", "--units", self.units, "--out", self.out])
+        pub = os.path.join(self.tmp, "public")
+        code, out = run(["seal", "--units", self.units, "--key", self.key, "--out", self.out, "--public", pub])
+        self.assertEqual(code, 0, out)
+        text = slurp(os.path.join(pub, "build-seal.txt"))
+        self.assertIn(hashlib.sha256(slurp(self.units, "rb")).hexdigest(), text)
+        self.assertIn(hashlib.sha256(slurp(self.key, "rb")).hexdigest(), text)
+        self.assertIn("rows: 425", text)
+        self.assertEqual(sorted(os.listdir(pub)), ["batches.csv", "build-seal.txt", "units_BLIND.csv"])
+        self.assertNotIn("HSE-", " ".join(slurp(os.path.join(pub, f)) for f in os.listdir(pub)))
+        # sealed once
+        code, out = run(["seal", "--units", self.units, "--key", self.key, "--out", self.out, "--public", pub])
+        self.assertEqual(code, 1)
+        self.assertIn("sealed once", out)
+        self.assertEqual(run(["seal", "--units", self.units, "--key", self.key, "--out", self.out, "--public", pub, "--force"])[0], 0)
 
 
 if __name__ == "__main__":
