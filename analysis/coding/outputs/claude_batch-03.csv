@@ -1,0 +1,60 @@
+session_id,question,unit_no,rank_if_any,text_short,primary_code,model_vs_system_tag,stance_if_Q4,notes
+M616,Q4,1,,expertise in engineering networks was sometimes deemed inadequate,OTH,S,d,hard: personnel expertise fits no definition; 'their' has no referent
+M937,Q4,1,,continuous monitoring to ensure adherence to performance specifications,REL,S,d,monitoring read as ongoing evaluation
+M939,Q5,1,,safety-first architecture,SAF,na,na,reason=IRREV; also=BACKSTOP
+M580,Q6,1,,importance of provable identity,4.5,na,na,themes=TRU|ACC|SEC|COORD|LIM
+M561,Q4,1,,link between AMR and top module not covered in standards,REG,S,d,
+M436,Q5,1,,safe control and bounded actuation,SAF,na,na,reason=PREREQ; also=BACKSTOP
+M186,Q4,1,,AI trustworthiness is a risk area that needs to be addressed,SOC,U,d,hard: bracketed illustration ignored
+M293,Q4,1,,expedited development of guidance on AAV use,REG,S,d,
+M408,Q6,1,,importance of provable identity,4/5,na,na,themes=ACC|COORD|CTX; other=how matters as much as whether; people need to know what they interact with
+M401,Q4,1,,grounding in physical consequence,CMP,U,c,hard: generic head; control loop and controller anchors outnumber learning
+M401,Q4,2,,knowing my own limits,REL,M,c,
+M401,Q4,3,,continuity and memory,SLF,M,c,
+M401,Q4,4,,resistance to manipulation,SAF,U,c,cyber
+M806,Q6,1,,importance of identity and verifiability,4 out of 5,na,na,themes=ACC|SEC|TRU|COORD|LIM; other=consent; foundation for oversight and fail-safes
+M884,Q4,1,,standards should be broad and goal-based,REG,S,d,
+M531,Q2,1,1,Deterministic safety layers,SAF,na,na,
+M531,Q2,2,2,"Reliable, well-characterized sensing",HWS,na,na,
+M531,Q2,3,3,Closed-loop control with real-time guarantees,CMP,na,na,
+M531,Q2,4,4,Sim-to-real grounding and edge-case testing,REL,na,na,hard: 'grounding' generic so 'testing' is the remaining head
+M531,Q2,5,5,Graceful degradation and observability,REL,na,na,
+M531,Q2,6,final,Clear operational scope and human-in-the-loop accountability,REG,na,na,hard: head is accountability; human-in-the-loop treated as modifier
+M181,Q4,1,,lack of specific guidance for users on training,REG,S,d,
+M109,Q4,1,,fail to require competency checks for individuals,REG,S,d,
+M911,Q4,1,,"systems that require validation, continuous learning likely not appropriate",REL,M,d,TIE; validation and learning
+M540,Q5,1,,safety systems,SAF,na,na,reason=PREREQ
+M278,Q4,1,,may require some interpretation for development of ML components,UNC,U,d,unresolved reference: what requires interpretation is not stated
+M757,Q4,1,,balance between ensuring safety and allowing exploration of new technologies,OTH,S,d,
+M977,Q6,1,,importance of provable identity,4,na,na,themes=ACC|SEC|COORD|PRV|CTX|AUT; other=honesty toward people
+M589,Q4,1,,further information outlining cybersecurity issues specific to robotic systems,REG,S,d,hard: head is information (guidance); cybersecurity is its topic
+M103,Q4,1,,guidance on certification of systems when applications change,REG,S,d,
+M735,Q4,1,,standards do not adequately cover complex evolving environments,REG,S,d,
+M420,Q4,1,,no guidance for end users on application-specific risk assessment,REG,S,d,
+M720,Q4,1,,impact of new machinery regulations needs to be considered,REG,S,d,
+M146,Q6,1,,importance of identity verification,4/5,na,na,themes=ACC|TRU|CTX; other=ranked below closed-loop sensorimotor capability
+M711,Q4,1,,AI use must be justified against functional safety standard,REG,S,d,
+M577,Q4,1,,AI control of AAVs should be considered top down,OTH,S,d,hard: design approach fits no definition
+M826,Q4,1,,further guidance is needed for application to machinery control systems,REG,S,d,
+M857,Q2,1,1,Reliable perception of people and intent,HWS,na,na,
+M857,Q2,2,2,Calibrated uncertainty plus the ability to stop,REL,na,na,TIE
+M857,Q2,3,3,Force and speed limits enforced below the decision layer,SAF,na,na,
+M857,Q2,4,4,Clear accountability and override authority,REG,na,na,hard: accountability and log anchors outnumber override anchors
+M857,Q2,5,5,Continuity of context,SLF,na,na,
+M857,Q2,6,final,legitimacy,SOC,na,na,"hard: legitimacy read as social acceptance; dash elaboration includes whose interests"
+M668,Q6,1,,importance of provable identity,5,na,na,themes=ACC|SEC|TRU|COORD|PRV; other=honesty toward people
+M332,Q4,1,,difficulty applying the TR due to lack of diverse examples,REG,S,d,
+M312,Q6,1,,importance of verifiable identity,4/5,na,na,themes=ACC|TRU|COORD|SEC|LIM|AUT
+M217,Q4,1,,"clear instructions, accurate context, and well-defined boundaries",OVS,M,a,hard: no direct anchor; instructions read as command authority
+M217,Q4,2,,closed-loop temporal grounding and latency guarantees,CMP,S,a,
+M217,Q4,3,,long-term adaptation,DAT,M,a,
+M217,Q4,4,,maintenance,ENP,S,a,
+M217,Q4,5,,clear task specifications and human intent alignment,OTH,U,a,hard: concerns the system's goals
+M532,Q4,1,,"AAV speed limits, were not well defined in standards",SAF,S,d,TIE; speed limits and standards
+M931,Q4,1,,clear legal advice on which party is responsible,REG,S,d,
+M445,Q2,1,1,Fail-safe collision avoidance and force limiting,SAF,na,na,
+M445,Q2,2,2,Real-time multimodal perception and spatial awareness,HWS,na,na,
+M445,Q2,3,3,Deterministic low-latency edge processing,CMP,na,na,
+M445,Q2,4,4,Intuitive social signaling and predictability,SOC,na,na,
+M445,Q2,5,5,Grounded physical common sense,DAT,na,na,hard: read as intuitive physics or world model
+M445,Q2,6,final,clear legal accountability and social consent frameworks,REG,na,na,TIE

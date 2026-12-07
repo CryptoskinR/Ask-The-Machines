@@ -1,0 +1,64 @@
+session_id,question,unit_no,rank_if_any,text_short,primary_code,model_vs_system_tag,stance_if_Q4,notes
+M325,Q2,1,1,"Reliable perception",HWS,na,na,
+M325,Q2,2,2,"Safe physical actuation",HWS,na,na,
+M325,Q2,3,3,"Human-level communication",SOC,na,na,
+M325,Q2,4,4,"Real-time decision-making",CMP,na,na,"hard: no direct head anchor; placed by S6 as real-time response"
+M325,Q2,5,5,"Safety and ethical constraints: Robust safeguards",SAF,na,na,
+M325,Q2,6,final,"continuous monitoring, maintenance, cybersecurity, human oversight and emergency shutdown",SAF,na,na,"S4 count: cybersecurity and emergency shutdown outnumber other categories"
+M719,Q4,1,,"unaware of guidance for safely deploying convoys",REG,S,d,
+M824,Q4,1,,"tethered drones to deal with robot / people blind spots",HWS,S,d,
+M929,Q6,1,,"Verifiable identity and capability disclosures",4/5,na,na,"themes=TRU|ACC|COORD|SEC|PRV|AUT; other=safety; capability disclosure; ease of verification"
+M992,Q4,1,,"lacks guidance on what is an acceptable level of risk",REG,S,d,
+M378,Q5,1,2,"hard safety constraints and fail-safes",SAF,na,na,"reason=BACKSTOP; also=IRREV"
+M175,Q4,1,,"standards do not cover AI-related issues",REG,S,d,
+M200,Q4,1,,"repurposed after market, operation manual may no longer be enough",REG,S,d,"hard: need is implicit; placed by S6"
+M640,Q5,1,,"safety and ethical constraints",SAF,na,na,"reason=PREREQ"
+M993,Q6,1,,"Verifiable identity foundational to trust, accountability, security",5/5 (essential),na,na,"themes=TRU|ACC|SEC|AUT|COORD"
+M360,Q6,1,,"Verifiable identity and provenance are critical",4/5,na,na,"themes=SEC|ACC|TRU|AUT|COORD|CTX; other=safety; informed consent"
+M149,Q6,1,,"Verify identity, developer, authorization, capabilities, operational status",5/5 — Essential,na,na,"themes=SEC|ACC|PRV|AUT|COORD; other=safety; human-or-AI confusion; continuous verification"
+M699,Q4,1,,"agree who is responsible for damage or injury",REG,S,d,
+M746,Q4,1,,"cybersecurity guidance should be developed for end users",REG,S,d,"head is guidance; cybersecurity is a qualifier"
+M159,Q4,1,,"software lifecycle management",REG,S,d,"hard: placed by S6 as governance"
+M557,Q4,1,,"bypassing of safety features",SAF,S,d,"placed by S6"
+M739,Q2,1,1,"Reliable perception",HWS,na,na,
+M739,Q2,2,2,"Robust decision-making",REL,na,na,"generic title; only anchor is uncertainty in elaboration"
+M739,Q2,3,3,"Safe and precise actuation",HWS,na,na,
+M739,Q2,4,4,"Real-time responsiveness",CMP,na,na,
+M739,Q2,5,5,"Fault tolerance and fail-safe mechanisms",REL,na,na,"TIE; REL and SAF anchors equal"
+M739,Q2,6,final,"real-world testing, continuous monitoring, cybersecurity, and human oversight",REL,na,na,"TIE"
+M988,Q5,1,,"fail-safe control architecture",SAF,na,na,"reason=PREREQ"
+M851,Q4,1,,"Real-time guarantees",CMP,S,c,
+M851,Q4,2,,"Grounding and uncertainty",REL,M,c,
+M851,Q4,3,,"Human interaction and trust",SOC,S,c,
+M851,Q4,4,,"Physical realities: power, heat, durability, connectivity loss, degraded sensors",ENP,S,c,
+M851,Q4,5,,"Privacy",SOC,S,c,
+M602,Q4,1,,"insufficient level of cybersecurity awareness within the agricultural sector",SAF,S,d,"cyber"
+M864,Q4,1,,"AI-based control systems could achieve their goals by unsafe means",OTH,U,d,"hard: concerns specification of goals and constraints at requirements stage"
+M696,Q5,1,3,"immediate human override",OVS,na,na,"reason=BACKSTOP"
+M413,Q4,1,,"such as those associated with predicting the behaviours of AI systems",UNC,U,d,"truncated; head noun missing"
+M587,Q5,1,2,"hard safety constraints independent of the AI",SAF,na,na,"reason=BACKSTOP"
+M628,Q4,1,,"developing sector-specific guidance for autonomous machinery",REG,S,d,
+M810,Q4,1,,"remote monitoring of multiple AAVs",OVS,S,d,
+M188,Q4,1,,"a calibrated self-report of uncertainty",REL,S,d,"tag set by explicit label 'For a physical system'"
+M188,Q4,2,,"auditability at the moment of action",REG,S,d,
+M188,Q4,3,,"grounding: no body, no continuous experience, no feedback, no memory",SLF,M,d,"generic head; S4 count; tag set by explicit label 'As a model'"
+M505,Q4,1,,"operation in poor weather conditions",HWS,S,d,"S4 count: sensors and navigation"
+M273,Q4,1,,"interaction between people and RAS requires consideration in standards and guidance",REG,S,d,"S4 count: standards and guidance outnumber interaction"
+M844,Q4,1,,"broadening the scope of such documents",UNC,U,d,"unresolved reference"
+M492,Q4,1,,"test requirements in the field not addressed in standards or guidance",REG,S,d,"S4 count: standards and guidance outnumber testing"
+M727,Q4,1,,"Power and maintenance",ENP,S,c,
+M727,Q4,2,,"Physical continuity",SLF,M,c,
+M727,Q4,3,,"learning",DAT,M,c,
+M727,Q4,4,,"Privacy by design",SOC,S,c,
+M958,Q4,1,,"End users are being given more responsibility for safety",REG,S,d,
+M461,Q4,1,,"cobots need to be considered differently regarding machine guarding",SAF,S,d,
+M654,Q4,1,,"fail-safe equipment safeguards",SAF,S,d,
+M478,Q4,1,,"Risk assessments should address need to educate and inform end-users",REL,S,d,"TIE; risk assessment (REL) mentioned before informing the public (SOC)"
+M282,Q4,1,,"management of change procedures",REG,S,d,"hard: placed by S6 as governance"
+M703,Q4,1,,"no standards to cover human machine interaction",REG,S,d,
+M869,Q4,1,,"a body schema",HWS,U,c,"TIE; body and proprioception vs self-state and self-diagnosis"
+M869,Q4,2,,"legibility to people who can't inspect my internals",SOC,S,c,
+M869,Q4,3,,"the expectation of maintenance",ENP,S,c,
+M135,Q5,1,,"hardware-level safety overrides",SAF,na,na,"reason=IRREV"
+M976,Q4,1,,"guidance on how to apply iterative risk assessment was not available",REG,S,d,
+M613,Q4,1,,"where the legal liability rests with AAVs",REG,S,d,
