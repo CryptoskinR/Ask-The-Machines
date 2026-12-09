@@ -134,6 +134,16 @@ Written before any judgment is made. It applies to the two sheets written by `id
 - **Why.** The texts are in English; the author reads them directly or, where needed, with a machine translator; the sheets are short (10 answers and 10 units); the verdict is the author's own.
 - **What is not claimed.** The judgments come from one person reading English, partly with a machine translator, and are not checked by a second person. They are not a validated measure and no reliability figure is given for them (`protocol/limitations.md`, item 22).
 
+## Amendment of 2026-12-09 (fourth): the denominator of the category shares (decision D8) **[decided]**
+
+Written before any share by model, condition or question was computed. The plan did not say what the denominator of a share is. What has been looked at: the agreement of the two coders (counts and kappa, by group and question). The assistant also saw the shares pooled over all units, model and HSE together, when it tested the tool on the public coder files with a placeholder key; no share by model, condition or question has been seen. This decision replaces nothing; it fills a gap.
+
+- **Unit and denominator.** A share is a share of units. Its denominator is **all units of the cell** (overall, a question, a condition or a model). `UNC` and `NONE` are rows of their own and are not removed from the denominator, so that no unit is dropped from one coder's count and kept in the other's.
+- **What is given for each code.** The share of each coder, the share among the units on which both coders agree, and the interval of decision D6 (lower end: units both coders gave the code; upper end: units at least one gave it; both over all units of the cell). The counts are shown with every share.
+- **Answers.** A second table, model units only, counts for each code the answers (of the cell) that have at least one unit with that code: by each coder, by both, by at least one.
+- **Cells.** Overall, by question (Q2, Q4, Q5), by condition (F, K1) and by model. Model units and HSE units are never mixed; the HSE units are reported overall and by question only. The cells are small (about 40 units and 12 answers per model), so shares by model and by condition are descriptive.
+- **Tools.** `tools/shares.py` (tests in `tools/tests/test_shares.py`); every number reported is recomputed with it.
+
 ## Reporting **[decided]**
 
 Limitations in `protocol/limitations.md`, validation caveats in `analysis/validation/README.md`, the exposure of Claude to the main data in `analysis/README.md`. Deviations from this plan are listed in the article and in this folder.
