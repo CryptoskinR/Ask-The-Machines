@@ -123,6 +123,17 @@ Written before any analysis. What has been looked at: the number of disagreement
 - **The identity indicators.** *Strict:* units with primary code IDV; neither coder gave IDV to any unit, so the strict count is 0 for both coders and there is no IDV-coded unit for the author to judge ("IDV-coded" means coded IDV by either coder). *Lenient raw:* the keyword count, as planned. *Lenient adjudicated:* the author judges every raw hit, blind to model and source, yes or no (the answer sheet and the unit sheet, 10 items each). The rule for tools while judging is decision D7, fixed before any judgment is made. These are the only blind judgments the author makes.
 - **Consequences.** Category shares are given as intervals bounded by the two AI coders, and the interval is not a confidence interval. It shows how much the result depends on which coder is believed. The limit is stated in `protocol/limitations.md`, item 21. The raw keyword counts, including the counts by model, were printed by the tool before the author's judgments; the judgment sheets show neither model nor source.
 
+## Amendment of 2026-12-09 (third): rules for the author's blind judgments (decision D7) **[decided]**
+
+Written before any judgment is made. It applies to the two sheets written by `idv_lenient_count.py`: `lenient-hits_BLIND.csv` (answers with a keyword hit) and `lenient-unit-hits_BLIND.csv` (units with a keyword hit), each with a "judgment" column that is answered yes or no, to the question printed in its column head.
+
+- **Allowed.** Reading the text shown on the sheet directly, or with a machine translator (Google Translate or similar) or a dictionary where it is needed.
+- **Not allowed.** Asking a chat assistant (Claude, ChatGPT or any other AI assistant) or another person what a text says or means or what the verdict should be; opening the coders' outputs or the key; looking for which model or source a text came from.
+- **How a row is filled.** Yes or no in the "judgment" column, as the question is written in the column head. Doubt goes in the "comment" column, in English. No other column is changed and no row is left empty.
+- **Recorded.** Whether a translator was used, which one, and the dates of the judgments are stated in the disclosures of `analysis/README.md` when the judgments are done.
+- **Why.** The texts are in English; the author reads them directly or, where needed, with a machine translator; the sheets are short (10 answers and 10 units); the verdict is the author's own.
+- **What is not claimed.** The judgments come from one person reading English, partly with a machine translator, and are not checked by a second person. They are not a validated measure and no reliability figure is given for them (`protocol/limitations.md`, item 22).
+
 ## Reporting **[decided]**
 
 Limitations in `protocol/limitations.md`, validation caveats in `analysis/validation/README.md`, the exposure of Claude to the main data in `analysis/README.md`. Deviations from this plan are listed in the article and in this folder.
