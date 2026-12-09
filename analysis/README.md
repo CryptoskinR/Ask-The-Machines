@@ -1,6 +1,6 @@
 # analysis/
 
-> **Status:** codebook v1.2 frozen (see `FREEZE.md`). Blind coding of the main sessions has **not started**. Nothing in this folder is a finding about what the models said.
+> **Status:** codebook v1.2 frozen (see `FREEZE.md`). Blind coding of the main sessions by two AI coders is finished (`coding/`); the analysis has **not started**. Nothing in this folder is a finding about what the models said.
 
 This folder holds the instrument that will be used to code the main sessions (`round-1`, `round-2`), the evidence that it was tested before use, and the plan for the analysis. It is added after data collection and before any coding of the main data.
 
@@ -69,6 +69,8 @@ These numbers are **not** a reliability estimate. The author's coding is not gro
 4. **The identity question (Q6) is leading by design**, to measure induced response against spontaneous mention in Q2 and Q4.
 5. **A test run on the real data.** On 2026-11-29 Claude ran the new preparation tools on the 24 main sessions as a functional test (answers, a build with a mechanical draft of the Q4 segmentation, the lenient count) and saw the totals. The outputs were not kept or committed and no number from them is used; the units and the count are produced again from the committed tools (`tools/README-prep.md`).
 6. **Tools in the author's checks.** On 2026-11-29 the author checked a random 20% of the Q4 segmentation. To read the English answers the author used machine translation (Google Translate) and a general-purpose AI assistant (GPT). In one row of the check sheet, remarks that described units of another answer were present (text from such a tool); the author checked that answer again, confirmed its units, and the record was corrected. The verdicts are the author's. The check changed nothing in the segmentation.
+7. **Claude is also a coder.** Claude Sonnet 5.5 is one of the two coders of the main data, besides being a respondent and the project assistant. It ran in a separate account from the assistant, in incognito mode with memory off, in a new chat for every batch (`coding/coding-log.csv`). That keeps it apart from the assistant's conversation; it does not make it a different model (`protocol/limitations.md`, item 20).
+8. **No human coder.** The author's planned 20% sample was dropped before any analysis, with reasons in the amendment of 2026-12-09 (`analysis-plan.md`); see `protocol/limitations.md`, item 19.
 
 ## Check the files
 

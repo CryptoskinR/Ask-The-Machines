@@ -2,6 +2,8 @@
 
 Procedure for the coding of the main data. The plan side is the amendments of 2026-12-06 (D3) and 2026-12-07 (D4) in `../analysis-plan.md`; the tools are described in `../../tools/README-prep.md`. Written before any coding.
 
+**Note of 2026-12-09:** the author's sample (the Author row of the table, step 6 and `author_sample.csv`) is **not carried out**; see the amendment of 2026-12-09 in `../analysis-plan.md`. The text below is left as it was written.
+
 ## Who codes, and with what
 
 | Coder | How | Notes |

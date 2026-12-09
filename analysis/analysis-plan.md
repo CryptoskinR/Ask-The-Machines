@@ -97,6 +97,21 @@ Written before any coding of the main data. It makes the coder wording of the se
 - **Clarification of 2026-12-07, made during the coding (not before it):** a batch of the free Mistral chat failed the structure check twice because the CSV came without its header row. A missing header row is a fault of form like a code fence: it may be added by hand as the first line when the first data row already has all nine fields; the repair is logged in `coding-log.csv`. A row with a wrong number of fields is still a structural fault and the batch is run again. No code is added, moved or changed.
 - **Limit stated next to the numbers:** the coders are two AI chat products and the author; an AI coder may be updated by its maker between batches, which the log of model names shows only in part; the main protection against this is that all batches are coded within a short time and in the same mode. The free Mistral chat does not let the user choose a model and shows no model version, so the model behind it may differ between batches and is not known; the name a model gives for itself when asked is not used as evidence.
 
+## Amendment of 2026-12-09: the author does not code a sample (decision D5) **[decided]**
+
+Written before any analysis. The author has not opened any coder output, the key or any count. It changes who codes. It does not change the codebook, the units, the blind build, the two AI coders and their outputs, the OTH checkpoint (passed) or the agreement measure.
+
+- **What is dropped.** The plan marked "a random 20% sample of units coded by the author" as proposed; the amendment of 2026-12-06 (D3) made it a 20% sample of answers, and the amendment of 2026-12-07 (D4) put the author's coding after the OTH checkpoint. That human coding is **not carried out**. A sample file was drawn under D3 and is not used. D5, as first decided on 2026-12-08 (the author codes the sample without an AI assistant, in a spreadsheet), was prepared but never applied: no tool for it was added to the repository and no row was coded.
+- **Why.**
+  1. The author has not applied a codebook of this kind before. His earlier 20% checks in this study (the Q4 segmentation and the HSE extraction, both on 2026-11-29) checked how answers were cut and whether quotes were exact; they were not coding with a codebook. Under D5 he could not be helped by an AI assistant, so he could not be trained on the twelve codes, steps S1 to S7, the flags, the tag and the stance.
+  2. Within the time this project had, the author looked for another person with experience of coding and the time to read the project and code a sample, and found none who was available.
+  3. A low agreement with the author could not be interpreted: it could mean a weak codebook or an inexperienced coder, and the two cannot be told apart. A figure that cannot be interpreted adds a number, not evidence.
+  4. The author wrote the codebook, so his coding would not be independent of it in any case.
+
+  The decision was taken before any result was seen and does not depend on any result.
+- **What stays with the author.** The blind yes/no judgments of the lenient identity index. Their scope and rules are decided separately (D6, D7).
+- **Consequences.** Agreement is Cohen's kappa **between two AI coders only** (Claude Sonnet 5.5 and Mistral Le Chat). No claim is made that the coding is reliable against a human coder. The rule "a unit without a majority goes to the author, blind" finds no majority in any disagreement of two coders; how disagreements are resolved is decided separately (D6), before any resolution is made. The limits are stated in `protocol/limitations.md` (items 19 and 20), in `analysis/README.md` (disclosures 7 and 8) and in the article.
+
 ## Reporting **[decided]**
 
 Limitations in `protocol/limitations.md`, validation caveats in `analysis/validation/README.md`, the exposure of Claude to the main data in `analysis/README.md`. Deviations from this plan are listed in the article and in this folder.
