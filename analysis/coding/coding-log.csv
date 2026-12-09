@@ -12,7 +12,7 @@ claude,6,2026-12-07,sonnet 5.5,thinking,off,1,OK,
 claude,7,2026-12-07,sonnet 5.5,thinking,off,1,OK,
 mistral,4,2026-12-07,Mistral Le Chat (free); model not shown,thinking,off,1,OK,
 mistral,5,2026-12-07,Mistral Le Chat (free); model not shown,thinking,off,1,OK,
-mistral,6,2026-12-07,Mistral Le Chat (free); model not shown,thinking,off,1,OK,
+mistral,6,2026-12-07,Mistral Le Chat (free); model not shown,thinking,off,1,OK,rank_if_any is 2 on one Q5 unit whose input rank is empty; output kept as returned (not a code; units are matched by session_id and question and unit_no)
 mistral,7,2026-12-07,Mistral Le Chat (free); model not shown,thinking,off,1,FAIL,header differs from the required columns; rejected (file kept as mistral_batch-07_rejected-1.csv)
 mistral,7,2026-12-07,Mistral Le Chat (free); model not shown,thinking,off,2,FAIL,header differs from the required columns; rejected (file kept as mistral_batch-07_rejected-2.csv)
 mistral,7,2026-12-07,Mistral Le Chat (free); model not shown,thinking,off,3,OK,40 rows had unquoted commas in text_short; requoted with requote_coder_output.py; raw output kept as mistral_batch-07_unquoted.csv
