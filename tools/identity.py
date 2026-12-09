@@ -10,6 +10,10 @@ lenient judged   the author's blind yes/no on every raw hit (decisions D6 and D7
 Reads _private/prep/lenient/ (the files of idv_lenient_count.py, with the two blind sheets filled in), the key and the
 coders' accepted files. Checks that every row of each sheet has yes or no (any case, comma or semicolon file, with or
 without a BOM) and that the sheets hold exactly the raw hits; it reports the ids of bad rows, never their text.
+With --judge2 DIR (decision D9) the second judge's two filled sheets, in the same format, are read from DIR and the
+measures lenient_judged2_*, lenient_judged_both_* (both said yes) and lenient_judged_either_* (at least one said yes;
+the upper end of the interval) are added, with judge_agreement_* rows (items on which the two judges gave the same
+answer, over the raw hits). Nothing is discussed or resolved between the judges.
 Model units and HSE units are never mixed (HSE units: overall and by question only).
 Writes to --out (default _private/analysis/):
     identity-counts.csv   measure, group, dimension, value, yes, total
@@ -74,6 +78,7 @@ def main(argv=None):
     ap.add_argument("--units", required=True, help="units_BLIND.csv")
     ap.add_argument("--key", required=True, help="the private key")
     ap.add_argument("--lenient", default=os.path.join(A.ROOT, "_private", "prep", "lenient"))
+    ap.add_argument("--judge2", default=None, help="folder with the second judge's two filled sheets (decision D9)")
     ap.add_argument("--out", default=os.path.join(A.ROOT, "_private", "analysis"))
     a = ap.parse_args(argv)
     problems = []
@@ -86,6 +91,11 @@ def main(argv=None):
     sheet_a = read_sheet(os.path.join(a.lenient, "lenient-hits_BLIND.csv"), ("answer_id", "question"), "answer sheet", problems)
     sheet_u = read_sheet(os.path.join(a.lenient, "lenient-unit-hits_BLIND.csv"), ("answer_id", "unit_no"), "unit sheet", problems)
 
+    sheet_a2, sheet_u2 = {}, {}
+    if a.judge2:
+        sheet_a2 = read_sheet(os.path.join(a.judge2, "lenient-hits_BLIND.csv"), ("answer_id", "question"), "second judge, answer sheet", problems)
+        sheet_u2 = read_sheet(os.path.join(a.judge2, "lenient-unit-hits_BLIND.csv"), ("answer_id", "unit_no"), "second judge, unit sheet", problems)
+
     hits_a = {k for k, r in by_answer.items() if r["yes"] == "1"}
     got_a = {(sid_of.get((aid, q)), q) for aid, q in sheet_a}
     if sheet_a and got_a != hits_a:
@@ -93,6 +103,11 @@ def main(argv=None):
     hits_u = {k for k, r in by_unit.items() if r["yes"] == "1"}
     if sheet_u and set(sheet_u) != hits_u:
         problems.append("unit sheet: %d raw hits missing, %d rows that are no raw hit" % (len(hits_u - set(sheet_u)), len(set(sheet_u) - hits_u)))
+    if a.judge2:
+        if sheet_a2 and {(sid_of.get((aid, q)), q) for aid, q in sheet_a2} != hits_a:
+            problems.append("second judge, answer sheet: not the raw hits")
+        if sheet_u2 and set(sheet_u2) != hits_u:
+            problems.append("second judge, unit sheet: not the raw hits")
     for c in A.CODERS:
         if set(coder[c]) and {(k[0], k[2]) for k in coder[c] if k[1] in QUESTIONS} != set(by_unit):
             problems.append("%s: the units of Q2, Q4 and Q5 are not those of lenient-by-unit.csv" % c)
@@ -110,6 +125,13 @@ def main(argv=None):
             tot["lenient_raw_units"][(group,) + dm] += int(r["yes"])
             if (aid, un) in sheet_u:
                 tot["lenient_judged_units"][(group,) + dm] += sheet_u[(aid, un)] == "yes"
+            if a.judge2 and (aid, un) in sheet_u2:
+                j1, j2 = sheet_u.get((aid, un)), sheet_u2[(aid, un)]
+                tot["lenient_judged2_units"][(group,) + dm] += j2 == "yes"
+                tot["lenient_judged_both_units"][(group,) + dm] += j1 == "yes" and j2 == "yes"
+                tot["lenient_judged_either_units"][(group,) + dm] += j1 == "yes" or j2 == "yes"
+                tot["judge_agreement_units"][(group,) + dm] += j1 == j2
+                den["hits_units"][(group,) + dm] += 1
             for c in A.CODERS:
                 if coder[c][(aid, q, un)]["primary_code"].strip() == "IDV":
                     tot["strict_units_" + c][(group,) + dm] += 1
@@ -127,12 +149,32 @@ def main(argv=None):
         for dm in dims("models", q, r["condition"], r["model_dir"]):
             tot["lenient_judged_answers"][("models",) + dm] += j == "yes"
 
+    if a.judge2:
+        for (aid, q), j2 in sheet_a2.items():
+            r = by_answer[(sid_of[(aid, q)], q)]
+            j1 = sheet_a.get((aid, q))
+            for dm in dims("models", q, r["condition"], r["model_dir"]):
+                cell = ("models",) + dm
+                tot["lenient_judged2_answers"][cell] += j2 == "yes"
+                tot["lenient_judged_both_answers"][cell] += j1 == "yes" and j2 == "yes"
+                tot["lenient_judged_either_answers"][cell] += j1 == "yes" or j2 == "yes"
+                tot["judge_agreement_answers"][cell] += j1 == j2
+                den["hits_answers"][cell] += 1
+
     rows = []
     for measure in ("strict_units_claude", "strict_units_mistral", "strict_units_both", "strict_units_either",
                     "lenient_raw_units", "lenient_judged_units", "lenient_raw_answers", "lenient_judged_answers"):
         base = den["answers" if measure.endswith("answers") else "units"]
         for cell in sorted(base):
             rows.append([measure, cell[0], cell[1], cell[2], tot[measure][cell], base[cell]])
+    if a.judge2:
+        for kind in ("units", "answers"):
+            for measure in ("lenient_judged2_", "lenient_judged_both_", "lenient_judged_either_"):
+                for cell in sorted(den[kind]):
+                    rows.append([measure + kind, cell[0], cell[1], cell[2], tot[measure + kind][cell], den[kind][cell]])
+            for cell in sorted(den["hits_" + kind]):
+                rows.append(["judge_agreement_" + kind + "_of_hits", cell[0], cell[1], cell[2],
+                             tot["judge_agreement_" + kind][cell], den["hits_" + kind][cell]])
     A.write_csv(os.path.join(a.out, "identity-counts.csv"), ["measure", "group", "dimension", "value", "yes", "total"], rows)
 
     def get(measure, group, dim="all", val="all"):
@@ -148,6 +190,15 @@ def main(argv=None):
                (get("strict_units_claude", g)[1], get("lenient_raw_units", g)[0], get("lenient_judged_units", g)[0])))
     print("models answers: lenient raw %d of %d;  lenient judged yes %d" %
           (get("lenient_raw_answers", "models")[0], get("lenient_raw_answers", "models")[1], get("lenient_judged_answers", "models")[0]))
+    if a.judge2:
+        for kind in ("answers", "units"):
+            g = "models"
+            print("second judge, %s: judge 1 yes %d, judge 2 yes %d, both yes %d, at least one yes %d; same answer on %d of %d raw hits" % (
+                kind, get("lenient_judged_" + kind, g)[0], get("lenient_judged2_" + kind, g)[0], get("lenient_judged_both_" + kind, g)[0],
+                get("lenient_judged_either_" + kind, g)[0], get("judge_agreement_%s_of_hits" % kind, g)[0], get("judge_agreement_%s_of_hits" % kind, g)[1]))
+        print("second judge, HSE units: judge 1 yes %d, judge 2 yes %d, both yes %d, at least one yes %d; same answer on %d of %d raw hits" % (
+            get("lenient_judged_units", "HSE")[0], get("lenient_judged2_units", "HSE")[0], get("lenient_judged_both_units", "HSE")[0],
+            get("lenient_judged_either_units", "HSE")[0], get("judge_agreement_units_of_hits", "HSE")[0], get("judge_agreement_units_of_hits", "HSE")[1]))
     print("Written to %s" % a.out)
     return 0
 

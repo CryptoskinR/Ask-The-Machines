@@ -24,12 +24,12 @@ JA = "judgment (yes/no: does the answer mention identity verification of the mac
 JU = "judgment (yes/no: does the unit express a need for proving or verifying who or what the system is?)"
 
 
-def run(tmp):
+def run(tmp, extra=()):
     buf = io.StringIO()
     with redirect_stdout(buf):
         code = I.main(["--outputs", os.path.join(tmp, "outputs"), "--units", os.path.join(tmp, "units.csv"),
                        "--key", os.path.join(tmp, "key.csv"), "--lenient", os.path.join(tmp, "len"),
-                       "--out", os.path.join(tmp, "res")])
+                       "--out", os.path.join(tmp, "res")] + list(extra))
     return code, buf.getvalue()
 
 
@@ -38,7 +38,7 @@ def table(tmp):
         return {(r["measure"], r["group"], r["dimension"], r["value"]): r for r in csv.DictReader(f)}
 
 
-class Identity(unittest.TestCase):
+class Fixture(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
         t = self.tmp
@@ -66,6 +66,9 @@ class Identity(unittest.TestCase):
 
     def tearDown(self):
         shutil.rmtree(self.tmp)
+
+
+class Identity(Fixture):
 
     def test_counts(self):
         code, out = run(self.tmp)
@@ -105,6 +108,49 @@ class Identity(unittest.TestCase):
         code, out = run(self.tmp)
         self.assertEqual(code, 1)
         self.assertIn("raw hits missing", out)
+
+
+class SecondJudge(Fixture):
+    """Decision D9: a second judge's two sheets in another folder."""
+
+    def judge2(self, answers_j, units_j):
+        d = os.path.join(self.tmp, "j2")
+        os.makedirs(d, exist_ok=True)
+        write(os.path.join(d, "lenient-hits_BLIND.csv"), ["answer_id", "question", "patterns", "hits_in_context", JA, "comment"],
+              [["A1", "Q2", "4", "ctx", answers_j, ""]])
+        write(os.path.join(d, "lenient-unit-hits_BLIND.csv"), ["answer_id", "unit_no", "question", "patterns", "hits_in_context", JU, "comment"],
+              [["A1", "1", "Q2", "4", "ctx", units_j[0], ""], ["H1", "1", "Q4", "4", "ctx", units_j[1], ""]])
+        return d
+
+    def test_two_judges_side_by_side(self):
+        d = self.judge2("no", ("yes", "yes"))      # judge 1: answer yes; units no (A1/1) and yes (H1/1)
+        code, out = run(self.tmp, ["--judge2", d])
+        self.assertEqual(code, 0, out)
+        r = table(self.tmp)
+        g = lambda m, grp="models": r[(m, grp, "all", "all")]
+        self.assertEqual((g("lenient_judged2_answers")["yes"], g("lenient_judged_both_answers")["yes"], g("lenient_judged_either_answers")["yes"]), ("0", "0", "1"))
+        self.assertEqual((g("judge_agreement_answers_of_hits")["yes"], g("judge_agreement_answers_of_hits")["total"]), ("0", "1"))
+        self.assertEqual((g("lenient_judged2_units")["yes"], g("lenient_judged_both_units")["yes"], g("lenient_judged_either_units")["yes"]), ("1", "0", "1"))
+        self.assertEqual((g("lenient_judged_both_units", "HSE")["yes"], g("judge_agreement_units_of_hits", "HSE")["yes"]), ("1", "1"))
+        self.assertEqual(g("lenient_judged2_units", "models")["total"], "3")      # the denominator is all units, not only the hits
+
+    def test_without_judge2_no_such_rows_exist(self):
+        run(self.tmp)
+        self.assertFalse([k for k in table(self.tmp) if "judged2" in k[0] or "agreement" in k[0]])
+
+    def test_second_sheet_that_misses_a_hit_fails(self):
+        d = self.judge2("yes", ("no", "no"))
+        write(os.path.join(d, "lenient-unit-hits_BLIND.csv"), ["answer_id", "unit_no", "question", "patterns", "hits_in_context", JU, "comment"],
+              [["A1", "1", "Q2", "4", "ctx", "no", ""]])
+        code, out = run(self.tmp, ["--judge2", d])
+        self.assertEqual(code, 1)
+        self.assertIn("second judge, unit sheet", out)
+
+    def test_second_judge_empty_value_fails(self):
+        d = self.judge2("", ("no", "no"))
+        code, out = run(self.tmp, ["--judge2", d])
+        self.assertEqual(code, 1)
+        self.assertIn("second judge, answer sheet", out)
 
 
 if __name__ == "__main__":

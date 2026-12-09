@@ -144,6 +144,17 @@ Written before any share by model, condition or question was computed. The plan 
 - **Cells.** Overall, by question (Q2, Q4, Q5), by condition (F, K1) and by model. Model units and HSE units are never mixed; the HSE units are reported overall and by question only. The cells are small (about 40 units and 12 answers per model), so shares by model and by condition are descriptive.
 - **Tools.** `tools/shares.py` (tests in `tools/tests/test_shares.py`); every number reported is recomputed with it.
 
+## Amendment of 2026-12-09 (fifth): a second judge for the lenient identity indicator (decision D9) **[decided]**
+
+Written before the second judge has seen anything. What is known: the author's own judgments and the counts that follow from them (8 of 72 model answers, 6 of 256 model units and 1 of 145 HSE units judged yes), and the eight aggregated result tables, which are computed and **not yet published**. The second judge has seen neither.
+
+- **Why.** The strict count is 0 and the lenient judged count rests on one person reading through a machine translator (`protocol/limitations.md`, item 22). A second judge shows how far the judgments depend on who judges.
+- **Who and how.** A person who knows nothing of the study. The judge gets only the two blind sheets (`lenient-hits_BLIND.csv`, `lenient-unit-hits_BLIND.csv`), freshly written with an empty judgment column, and the question printed in each column head. The rules of D7 apply to the judge too: a translator or dictionary is allowed; no chat assistant and no other person; no coder output and no key. The author does not discuss the items with the judge before both judgments are in, and does not show the judge his own.
+- **Reporting.** Both judges are reported side by side. For each of the answer measure and the unit measure: the count of each judge, the count on which both said yes (lower end), the count on which at least one said yes (upper end), and on how many of the raw hits the two judges gave the same answer. No kappa is computed (20 items are too few). Disagreements are **not discussed and not resolved**; they stay in the interval. The author's count stays reported as the author's.
+- **Publication.** `identity-counts.csv` is not published until the second judgment is in. If no second judgment is made, the table is published with the author's judgments alone and limitation 22 stays as written.
+- **What does not change.** The codebook, the coders and their outputs, the other seven tables, decisions D1 to D8.
+- **Tools.** `tools/identity.py --judge2 DIR` (tests in `tools/tests/test_identity.py`); `tools/run_analysis.py` passes the option on. Every number reported is recomputed with them.
+
 ## Reporting **[decided]**
 
 Limitations in `protocol/limitations.md`, validation caveats in `analysis/validation/README.md`, the exposure of Claude to the main data in `analysis/README.md`. Deviations from this plan are listed in the article and in this folder.

@@ -61,6 +61,12 @@ class Runner(unittest.TestCase):
         with open(os.path.join(self.tmp, "out", "summary.txt"), encoding="utf-8") as f:
             self.assertIn("=== identity ===\noutput of identity", f.read())
 
+    def test_judge2_goes_to_identity_only(self):
+        code, out, calls = self.run_with(extra=["--judge2", "j2"])
+        self.assertEqual(code, 0)
+        with_j2 = [c[0] for c in calls if "--judge2" in c[1]]
+        self.assertEqual(with_j2, ["identity"])
+
     def test_stops_at_the_first_failure_and_writes_no_summary(self):
         code, out, calls = self.run_with(fail="sensitivity")
         self.assertEqual(code, 1)

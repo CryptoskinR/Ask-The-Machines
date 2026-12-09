@@ -35,7 +35,7 @@ def steps(a):
     if a.outputs:
         common += ["--outputs", a.outputs]
     with_answers = common + (["--answers", a.answers] if a.answers else [])
-    with_lenient = common + (["--lenient", a.lenient] if a.lenient else [])
+    with_lenient = common + (["--lenient", a.lenient] if a.lenient else []) + (["--judge2", a.judge2] if a.judge2 else [])
     return [("agreement", agreement.main, common), ("shares", shares.main, with_answers),
             ("sensitivity", sensitivity.main, common), ("identity", identity.main, with_lenient),
             ("exploratory", exploratory.main, with_answers)]
@@ -49,6 +49,7 @@ def main(argv=None):
     ap.add_argument("--outputs", default=None, help="the coders' folder (default: analysis/coding/outputs)")
     ap.add_argument("--answers", default=None, help="the private answers file (default of shares.py)")
     ap.add_argument("--lenient", default=None, help="the folder of the lenient files (default of identity.py)")
+    ap.add_argument("--judge2", default=None, help="folder with the second judge's two filled sheets (decision D9)")
     ap.add_argument("--publish", default=None, help="copy the aggregated tables to this folder")
     a = ap.parse_args(argv)
 
