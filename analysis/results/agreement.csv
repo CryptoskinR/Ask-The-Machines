@@ -1,0 +1,7 @@
+group,question,units,agreements,disagreements,observed,expected,kappa
+models,Q2,144,132,12,0.917,0.151,0.902
+models,Q4,88,78,10,0.886,0.135,0.869
+models,Q5,24,23,1,0.958,0.576,0.902
+models,all,256,233,23,0.910,0.126,0.897
+HSE,Q4,145,117,28,0.807,0.353,0.701
+HSE,all,145,117,28,0.807,0.353,0.701

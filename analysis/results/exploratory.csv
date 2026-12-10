@@ -1,0 +1,40 @@
+variable,dimension,value,claude_n,mistral_n,both_n,total
+tag,all,M,32,37,31,88
+tag,all,S,41,41,35,88
+tag,all,U,15,10,6,88
+tag,agreement,same value,,,72,88
+stance,all,a,6,6,6,24
+stance,all,b,4,4,4,24
+stance,all,c,12,12,11,24
+stance,all,d,2,2,1,24
+stance,agreement,same value,,,22,24
+stance,condition=F,a,3,3,3,12
+stance,condition=F,b,2,2,2,12
+stance,condition=F,c,6,5,5,12
+stance,condition=F,d,1,2,1,12
+stance,agreement:condition=F,same value,,,11,12
+stance,condition=K1,a,3,3,3,12
+stance,condition=K1,b,2,2,2,12
+stance,condition=K1,c,6,7,6,12
+stance,condition=K1,d,1,0,0,12
+stance,agreement:condition=K1,same value,,,11,12
+stance,answers with differing values across unit rows,claude,0,,,24
+stance,answers with differing values across unit rows,mistral,,0,,24
+reason,all,BACKSTOP,12,12,12,24
+reason,all,IRREV,4,3,3,24
+reason,all,PREREQ,8,9,8,24
+reason,agreement,same value,,,23,24
+rating,all,3.0,2,2,2,24
+rating,all,4.0,14,14,14,24
+rating,all,4.5,1,1,1,24
+rating,all,5.0,7,7,7,24
+rating,agreement,same value,,,24,24
+themes,answers with the theme,ACC,23,23,23,24
+themes,answers with the theme,AUT,14,11,10,24
+themes,answers with the theme,COORD,19,18,17,24
+themes,answers with the theme,CTX,11,10,10,24
+themes,answers with the theme,LIM,14,14,14,24
+themes,answers with the theme,PRV,8,8,8,24
+themes,answers with the theme,SEC,22,22,22,24
+themes,answers with the theme,TRU,15,15,15,24
+themes,agreement,identical set of themes,,,15,24

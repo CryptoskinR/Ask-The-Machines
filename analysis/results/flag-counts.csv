@@ -1,0 +1,5 @@
+group,flag,on_code,units,claude_n,mistral_n,both_n,either_n
+models,I1,HWS,256,8,8,8,8
+models,cyber,SAF,256,3,2,2,3
+HSE,I1,HWS,145,0,0,0,0
+HSE,cyber,SAF,145,2,2,2,2
