@@ -1,7 +1,7 @@
 {
-  "title": "Ask the Machines: protocol, data and frozen codebook for interviewing AI models about what physical AI needs (pre-analysis release)",
+  "title": "Ask the Machines: interviewing AI models about what physical AI needs. Protocol, data, frozen codebook, coding and results",
   "upload_type": "dataset",
-  "description": "<p>Fixed interview protocol, raw and derived session records from a pilot and two main rounds (several free-tier chat models), a codebook frozen before coding, two validation runs of the codebook with a second coder, the analysis plan and the selection criteria for external sources.</p><p><strong>This release contains no findings.</strong> The 24 main sessions have not been coded. The analysis plan, the frozen codebook (tag <code>codebook-v1.2-frozen</code>, see <code>analysis/FREEZE.md</code>) and the external-source criteria are deposited before coding so that later deviations can be seen.</p><p>Limitations are listed in <code>protocol/limitations.md</code> and <code>analysis/README.md</code>. In particular, the project's Claude assistant read the main sessions before the codebook was written (the codebook was written by a separate session from pilot data only), and Claude Sonnet 5.5 is also one of the respondents.</p><p>Licenses: data, protocol and documentation CC BY 4.0; code in <code>tools/</code> MIT.</p>",
+  "description": "<p>Fixed interview protocol, raw and derived session records from a pilot and two main rounds (six free-tier chat models), a codebook frozen before coding, the blind coding of the 24 main sessions by two AI coders (Claude Sonnet 5.5 and Mistral Le Chat), the analysis plan with its dated amendments, the analysis tools with unit tests, the files that were private until all coding and judgments were finished (key, seed, segmentation, lenient-count sheets and judgments), and the eight aggregated result tables (<code>analysis/results/</code>).</p><p>The tables are <strong>counts and shares of what the models said</strong>, as given by two AI coders. They are not findings about what physical AI needs, and model self-reports are not evidence of internal states.</p><p>Main limits (full list in <code>protocol/limitations.md</code>): no human coded the main data, so agreement is between two AI coders only; the disagreements of the two coders are not resolved and are shown as intervals; the model behind the Mistral coder is not shown by the chat and may have changed between batches; the lenient identity indicator is judged by two people on 20 items, both reading through a machine translator; Claude Sonnet 5.5 is a respondent, a coder (in a separate account, memory off) and the project&#39;s assistant; the external comparison rests on one industry document.</p><p>Version 0.1.0 (10.5281/zenodo.24617970) is the pre-analysis release and contains no findings. Licenses: data, protocol and documentation CC BY 4.0; code in <code>tools/</code> MIT.</p>",
   "creators": [
     {
       "name": "Nazemi, Mohammad M.",
@@ -11,7 +11,7 @@
   "license": "cc-by-4.0",
   "access_right": "open",
   "language": "eng",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "keywords": [
     "physical AI",
     "embodied AI",
@@ -19,6 +19,6 @@
     "self-report",
     "qualitative coding",
     "research protocol",
-    "pre-analysis"
+    "AI coders"
   ]
 }

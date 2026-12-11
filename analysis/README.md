@@ -1,6 +1,6 @@
 # analysis/
 
-> **Status:** codebook v1.2 frozen (see `FREEZE.md`). Blind coding of the main sessions by two AI coders is finished (`coding/`); the analysis has **not started**. Nothing in this folder is a finding about what the models said.
+> **Status (version 1.0.0):** codebook v1.2 frozen (see `FREEZE.md`). Blind coding of the main sessions by two AI coders is finished (`coding/`) and the planned analysis has been run (`results/`). The tables are counts and shares of what two AI coders and two judges gave about what the models said; they are not findings about what physical AI needs. Limits: `../protocol/limitations.md`.
 
 This folder holds the instrument that will be used to code the main sessions (`round-1`, `round-2`), the evidence that it was tested before use, and the plan for the analysis. It is added after data collection and before any coding of the main data.
 
@@ -27,6 +27,8 @@ analysis/
 │   ├── procedure.md                  # how the main coding is run (decision D4): coders, files, steps, what is committed
 │   ├── coding-log.csv                # one line per coding attempt
 │   └── checkpoint-result.md          # the OTH checkpoint: result and the deviation from the planned order
+├── results/                    # the eight aggregated result tables, with a README
+├── unblinded/                  # key, seed, segmentation and lenient sheets, released after all coding and judgments (README inside)
 ├── codebook/
 │   ├── codebook-v1.2.md              # master codebook (12 codes, numbered rules, examples with labels)
 │   ├── codebook-v1.2_CODER.md        # coder edition: same rules and categories, no changelog/pilot results/labels

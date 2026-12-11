@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite it as below."
-title: "Ask the Machines: protocol, data and frozen codebook for interviewing AI models about what physical AI needs (pre-analysis release)"
+title: "Ask the Machines: interviewing AI models about what physical AI needs. Protocol, data, frozen codebook, coding and results"
 type: dataset
 authors:
   - family-names: Nazemi
@@ -8,9 +8,9 @@ authors:
     orcid: "https://orcid.org/0000-0001-6718-915X"
 repository-code: "https://github.com/CryptoskinR/Ask-The-Machines"
 license: CC-BY-4.0
-version: "0.1.0"
-doi: 10.5281/zenodo.24617970
-date-released: "2026-11-28"
+version: "1.0.0"
+doi: 10.5281/zenodo.24617969
+date-released: "2026-12-11"
 keywords:
   - physical AI
   - embodied AI
@@ -20,8 +20,14 @@ keywords:
   - research protocol
 abstract: >-
   Fixed interview protocol, raw and derived session records from pilot and two
-  main rounds (several free-tier chat models), a codebook frozen before coding
-  (analysis/FREEZE.md, tag codebook-v1.2-frozen), validation runs, the analysis
-  plan and the selection criteria for external sources. This release contains no
-  findings: the main sessions have not been coded. Data, protocol and
-  documentation are licensed CC BY 4.0; code in tools/ is MIT.
+  main rounds (six free-tier chat models), a codebook frozen before coding, the
+  blind coding of the 24 main sessions by two AI coders, the analysis plan with
+  its dated amendments, the analysis tools with tests, and the eight aggregated
+  result tables. The tables are counts and shares of what the models said, as
+  given by two AI coders; there is no human coder, disagreements between the
+  coders are not resolved but shown as intervals, and the identity indicator is
+  judged by two people on 20 items. Self-reports of models are data about what
+  models say, not evidence of what they need. Limits are in
+  protocol/limitations.md. Data, protocol and documentation are licensed
+  CC BY 4.0; code in tools/ is MIT. Version 0.1.0 (10.5281/zenodo.24617970) is
+  the pre-analysis release and contains no findings.
