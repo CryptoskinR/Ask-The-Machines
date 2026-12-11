@@ -9,6 +9,7 @@
 - Released after all coding and judgments: the key, the seed, the Q4 segmentation and the lenient-count sheets with both judges' answers (`analysis/unblinded/`). The key matches the hash sealed before coding (`analysis/coding/build-seal.txt`).
 - New limitations 19 to 22 and disclosures 7 to 10 (no human coder; coders not fully independent of the study; disagreements not resolved; two judges, 20 items).
 - Name unified to Mohammad M. Nazemi in `tools/LICENSE`, `CITATION.cff` and `.zenodo.json`.
+- DOI of this version: 10.5281/zenodo.25076375 (all versions: 10.5281/zenodo.24617969).
 
 ## 0.1.0 (2026-11-28): pre-analysis release
 

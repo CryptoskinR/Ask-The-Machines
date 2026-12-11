@@ -23,6 +23,7 @@
 ![type](https://img.shields.io/badge/type-research_protocol_%2B_data-00FF41?style=flat-square&labelColor=0D0D0D) ![protocol](https://img.shields.io/badge/protocol-v2-00FF41?style=flat-square&labelColor=0D0D0D) ![data](https://img.shields.io/badge/data-24_main_sessions-00FF41?style=flat-square&labelColor=0D0D0D) ![analysis](https://img.shields.io/badge/analysis-codebook_v1.2_frozen_coding_pending-00FF41?style=flat-square&labelColor=0D0D0D) ![data_license](https://img.shields.io/badge/data_license-CC_BY_4.0-00FF41?style=flat-square&labelColor=0D0D0D&logo=creativecommons&logoColor=black) ![code_license](https://img.shields.io/badge/code_license-MIT-00FF41?style=flat-square&labelColor=0D0D0D&logo=opensourceinitiative&logoColor=black)
 
 [![DOI](https://img.shields.io/badge/DOI_all_versions-10.5281%2Fzenodo.24617969-00FF41?style=flat-square&labelColor=0D0D0D)](https://doi.org/10.5281/zenodo.24617969)
+[![DOI](https://img.shields.io/badge/DOI_v1.0.0-10.5281%2Fzenodo.25076375-00FF41?style=flat-square&labelColor=0D0D0D)](https://doi.org/10.5281/zenodo.25076375)
 
 </div>
 
@@ -238,10 +239,10 @@ code in tools/                  MIT         (tools/LICENSE)
 Nazemi, M. M. (2026). Ask the Machines: interviewing AI models about what
 physical AI needs. Protocol, data, frozen codebook, coding and results
 (Version 1.0.0) [Dataset]. Zenodo.
-https://doi.org/10.5281/zenodo.24617969
+https://doi.org/10.5281/zenodo.25076375
 ```
 
-> **Note:** This DOI stands for all versions and always leads to the latest one; version 1.0.0 has its own DOI on the Zenodo page. Version 0.1.0 is the pre-analysis release (protocol, data, frozen codebook, plan, criteria; no findings): https://doi.org/10.5281/zenodo.24617970.
+> **Note:** This is the DOI of version 1.0.0. The DOI for all versions, which always leads to the latest one, is https://doi.org/10.5281/zenodo.24617969. Version 0.1.0 is the pre-analysis release (protocol, data, frozen codebook, plan, criteria; no findings): https://doi.org/10.5281/zenodo.24617970.
 
 ---
 
