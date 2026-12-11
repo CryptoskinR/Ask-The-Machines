@@ -124,7 +124,7 @@ ask-the-machines/
     departures from the criteria are in the Deviation log; first extraction
     done (145 units), 20% hand-checked; claims of the comparison narrowed
     (analysis-plan.md, amendment of 2026-11-29)
-[+] tags: codebook-v1.2-frozen (the freeze), v0.1.0-pre-analysis (archived release)
+[+] tags: codebook-v1.2-frozen (the freeze), v0.1.0-pre-analysis (archived release), v1.0.0 (this version)
 [+] tools for unit preparation and the lenient identity count written and tested
     (tools/README-prep.md)
 [+] Q4 cut into 88 units and sealed (analysis/prep/); 20% check done, no change

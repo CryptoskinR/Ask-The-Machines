@@ -18,6 +18,8 @@ Not "what do models need" but: **what do models say when asked what physical AI 
 2. **Lenient, raw:** an automatic count, per answer, of the frozen keyword patterns in `codebook/idv-lenient-keywords.md` on the full text of the answer (Q2 list and final sentence, Q4, Q5; not Q6). Expected to contain many false positives (verify, identify).
 3. **Lenient, adjudicated:** every raw hit and every IDV-coded unit is judged by the author, blind to the model, as "expresses a need for proving or verifying who or what the system is: yes / no". Counts are reported for each of the three.
 
+> Note of 2026-12-10 (added later; the text above is left as written): the adjudication step is settled by decisions D6, D7 and D9 below. The author judged every raw hit, blind, and a second judge did the same. No unit was coded IDV by either coder, so no IDV-coded unit was left to judge.
+
 Q6 is the prompted condition; the comparison is spontaneous mention in Q2 and Q4 against the response to Q6. Q6 is leading by design, so no effect size of the prompt is claimed.
 
 ## Pre-registered sensitivity analyses **[decided]**
@@ -30,6 +32,8 @@ Q6 is the prompted condition; the comparison is spontaneous mention in Q2 and Q4
 - Coders **[proposed]**: (a) a random 20% sample of units coded by the author from the coder edition; (b) a fresh Claude session (new account, no project memory), units blind; (c) Mistral web, Thinking mode (the validation coder). Units anonymised, shuffled, model names removed; the key stays private until all coders finish.
 - Agreement **[decided]**: pairwise Cohen's kappa on the primary code, per question and overall, plus a confusion list. Model-side / system-side tag, stance, Q5 reason and Q6 themes are **exploratory** and reported as counts with agreement, without reliability claims.
 - Disagreements are resolved by majority of the coders that coded the unit; a unit without a majority goes to the author, blind. The resolution rule is applied the same way to every code.
+
+> Note of 2026-12-10 (added later; the text above is left as written): coder (a) and the resolution rule were replaced before the main coding by decisions D3 to D6 below. The main data were coded by (b), a fresh Claude session, and (c), Mistral web, only; the author did not code a sample (D5); disagreements are not resolved (D6).
 
 ## OTH checkpoint **[decided]**
 
