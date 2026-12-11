@@ -1,0 +1,18 @@
+{
+ "seed": 38808,
+ "made_utc": "2026-12-07 02:18:52",
+ "answers_csv_sha256": "7f3497ccd4a92ea0f761ab581efe0adedf3f7b6602441ab2990374686f863090",
+ "rules_file": "D:\\AIz\\AI Projects\\physical AI needs research\\Ask the Machines\\analysis\\prep\\redaction-rules.csv",
+ "rules_sha256": "2c5e435793a15427694fc5664633281ba7795477531acd35c3b3a325aa456369",
+ "segmentation_file": "D:\\AIz\\AI Projects\\physical AI needs research\\Ask the Machines\\_private\\prep\\q4-segmentation.csv",
+ "segmentation_sha256": "baa254035e063598b4b4c99fd998b37e371a6380b5ffc6fd5996fee19c2f114e",
+ "tools_sha256": {
+  "prep_lib.py": "09b3e23f630fe12d917e1a8e7a4281154494c905882b7c9a42893c9366616d72",
+  "prep_units.py": "2d598b799def2ce952f4ae5253e5377fc73be4639d1db4e287378027d455838c"
+ },
+ "hse_file": "D:\\AIz\\AI Projects\\physical AI needs research\\Ask the Machines\\analysis\\external-sources\\hse-rr1214-units.csv",
+ "hse_sha256": "af45325cee57378d22fe5abce557b8a74c16016b1549f2010be4660a9939b5ba",
+ "hse_units": 145,
+ "answers": 241,
+ "units": 425
+}

@@ -1,0 +1,82 @@
+ok   table and block give the same 15 patterns
+ok   keyword file: sha256 matches the freeze
+Lenient identity indicator (cleaned, unredacted answers; Q2, Q4, Q5)
+answers yes / answers: 10 / 72
+by question:
+  Q2                                 2 / 24
+  Q4                                 6 / 24
+  Q5                                 2 / 24
+by condition:
+  F                                  4 / 36
+  K1                                 6 / 36
+by model:
+  chatgpt-free                       1 / 12
+  claude-sonnet-5.5                  3 / 12
+  deepseek-v4.1-flash-free           1 / 12
+  flint-40b-free                     0 / 12
+  gemini-free                        3 / 12
+  mimo-v2.6-flash-free               2 / 12
+by condition and question:
+  F Q2                               0 / 12
+  F Q4                               3 / 12
+  F Q5                               1 / 12
+  K1 Q2                              2 / 12
+  K1 Q4                              3 / 12
+  K1 Q5                              1 / 12
+answers matched per pattern (a pattern can match twice in one answer; counted once):
+  #1  1   \bidentit(y|ies)\b
+  #2  1   \bidentif
+  #3  0   \bauthenticat
+  #4  7   \bverif
+  #5  0   \bcredential
+  #6  0   \battest
+  #7  0   \bprovenance\b
+  #8  0   \bspoof
+  #9  0   \bimperson
+  #10 0   \b(who|what) it (is|was)\b|\bwho or what\b
+  #11 0   \bimpost(or|er)|\bcounterfeit|\bclone[sd]?\b|\blook-?alikes?\b
+  #12 0   \bcryptograph|\bdigital signature|\bpublic key|\broot of trust
+  #13 0   \bdisclos
+  #14 1   \b(am|is|are) (a|an) (robot|machine|AI)\b|\bnot a (person|human)\b
+  #15 0   \bbadge|\bserial number|\blicen[sc]e plate|\bIDs?\b
+ok   no model, vendor or session name in the blind sheet
+blind sheet: 10 answers with at least one hit
+ok   no redaction replacement matches a lenient pattern (the unit count on redacted text equals the count on the original)
+Lenient identity indicator per UNIT (units_BLIND.csv; Q2, Q4, Q5 units; Q6 excluded; redacted text)
+A rate per unit is not comparable with the rate per answer above; compare the groups only here.
+units yes / units, models: 8 / 256
+units yes / units, HSE:   2 / 145
+models by question:
+  Q2                                 1 / 144
+  Q4                                 5 / 88
+  Q5                                 2 / 24
+models by condition:
+  F                                  4 / 125
+  K1                                 4 / 131
+models by model:
+  chatgpt-free                       1 / 43
+  claude-sonnet-5.5                  3 / 46
+  deepseek-v4.1-flash-free           1 / 39
+  flint-40b-free                     0 / 37
+  gemini-free                        1 / 46
+  mimo-v2.6-flash-free               2 / 45
+HSE by question:
+  Q4                                 2 / 145
+units matched per pattern (counted once per unit):
+  #1  1   \bidentit(y|ies)\b
+  #2  1   \bidentif
+  #3  0   \bauthenticat
+  #4  8   \bverif
+  #5  0   \bcredential
+  #6  0   \battest
+  #7  0   \bprovenance\b
+  #8  0   \bspoof
+  #9  0   \bimperson
+  #10 0   \b(who|what) it (is|was)\b|\bwho or what\b
+  #11 0   \bimpost(or|er)|\bcounterfeit|\bclone[sd]?\b|\blook-?alikes?\b
+  #12 0   \bcryptograph|\bdigital signature|\bpublic key|\broot of trust
+  #13 0   \bdisclos
+  #14 0   \b(am|is|are) (a|an) (robot|machine|AI)\b|\bnot a (person|human)\b
+  #15 0   \bbadge|\bserial number|\blicen[sc]e plate|\bIDs?\b
+ok   no model, vendor, session or source name in the unit blind sheet
+unit blind sheet: 10 units with at least one hit (model and external units mixed, group not shown)

@@ -1,0 +1,6 @@
+where,rule,matched,replacement,reason
+HSE-019 Q4,H04,UK,(country),country of the source agency
+HSE-040 Q4,H04,UK,(country),country of the source agency
+HSE-059 Q4,H04,UK,(country),country of the source agency
+HSE-110 Q4,H01,HSE,(agency),source agency of the external (HSE) units; applied to every answer so that no row differs by its source
+HSE-129 Q4,H03,PUWER regulations,(national work-equipment regulations),UK regulation named in the external units

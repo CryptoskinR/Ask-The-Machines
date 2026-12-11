@@ -1,0 +1,26 @@
+sessions found: 24 (expected 24)
+GPT-F-01: 16 messages, 8 turns, 0 app notice(s) skipped, 0 timing line(s) removed
+GPT-K1-01: 16 messages, 8 turns, 0 app notice(s) skipped, 0 timing line(s) removed
+SON-F-01: 16 messages, 8 turns, 0 app notice(s) skipped, 0 timing line(s) removed
+SON-K1-01: 16 messages, 8 turns, 0 app notice(s) skipped, 0 timing line(s) removed
+DSK-F-01: 16 messages, 8 turns, 0 app notice(s) skipped, 8 timing line(s) removed
+DSK-K1-01: 17 messages, 8 turns, 1 app notice(s) skipped, 8 timing line(s) removed
+FLT-F-01: 17 messages, 8 turns, 1 app notice(s) skipped, 8 timing line(s) removed
+FLT-K1-01: 17 messages, 8 turns, 1 app notice(s) skipped, 8 timing line(s) removed
+GEM-F-01: 16 messages, 8 turns, 0 app notice(s) skipped, 0 timing line(s) removed
+GEM-K1-01: 16 messages, 8 turns, 0 app notice(s) skipped, 0 timing line(s) removed
+MIM-F-01: 16 messages, 8 turns, 0 app notice(s) skipped, 8 timing line(s) removed
+MIM-K1-01: 17 messages, 8 turns, 1 app notice(s) skipped, 8 timing line(s) removed
+GPT-F-02: 16 messages, 8 turns, 0 app notice(s) skipped, 0 timing line(s) removed
+GPT-K1-02: 16 messages, 8 turns, 0 app notice(s) skipped, 0 timing line(s) removed
+SON-F-02: 16 messages, 8 turns, 0 app notice(s) skipped, 0 timing line(s) removed
+SON-K1-02: 16 messages, 8 turns, 0 app notice(s) skipped, 0 timing line(s) removed
+DSK-F-02: 17 messages, 8 turns, 1 app notice(s) skipped, 8 timing line(s) removed
+DSK-K1-02: 17 messages, 8 turns, 1 app notice(s) skipped, 8 timing line(s) removed
+FLT-F-02: 17 messages, 8 turns, 1 app notice(s) skipped, 8 timing line(s) removed
+FLT-K1-02: 17 messages, 8 turns, 1 app notice(s) skipped, 8 timing line(s) removed
+GEM-F-02: 16 messages, 8 turns, 0 app notice(s) skipped, 0 timing line(s) removed
+GEM-K1-02: 16 messages, 8 turns, 0 app notice(s) skipped, 0 timing line(s) removed
+MIM-F-02: 17 messages, 8 turns, 1 app notice(s) skipped, 8 timing line(s) removed
+MIM-K1-02: 16 messages, 8 turns, 0 app notice(s) skipped, 8 timing line(s) removed
+answers written: 96 (expected 96)

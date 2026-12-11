@@ -1,0 +1,13 @@
+ok   key.csv matches units_BLIND.csv row by row (425 rows)
+ok   241 answer ids, each one answer
+ok   Q2: 24 answers x 6 unit(s) = 144 rows
+ok   Q5: 24 answers x 1 unit(s) = 24 rows
+ok   Q6: 24 answers x 1 unit(s) = 24 rows
+ok   Q4: 24 answers, 88 units (all segmented)
+ok   HSE: 145 external units, one answer id each, question label Q4, in the same file and shuffle
+ok   units of one answer are together and in order
+ok   no empty unit text
+ok   no bold, heading or bullet markup left
+ok   no model, vendor, harness, session or source (HSE) name in the blind file (grep)
+ok   Q2 rows are ranks 1 to 5 then final
+ok   full_answer_for_Q4_stance filled for Q4 rows only (external units: the unit itself)

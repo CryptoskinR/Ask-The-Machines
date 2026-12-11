@@ -1,0 +1,16 @@
+pattern_no,regex,Q2,Q4,Q5,units_matched
+1,\bidentit(y|ies)\b,0,1,0,1
+2,\bidentif,0,1,0,1
+3,\bauthenticat,0,0,0,0
+4,\bverif,1,5,2,8
+5,\bcredential,0,0,0,0
+6,\battest,0,0,0,0
+7,\bprovenance\b,0,0,0,0
+8,\bspoof,0,0,0,0
+9,\bimperson,0,0,0,0
+10,\b(who|what) it (is|was)\b|\bwho or what\b,0,0,0,0
+11,\bimpost(or|er)|\bcounterfeit|\bclone[sd]?\b|\blook-?alikes?\b,0,0,0,0
+12,\bcryptograph|\bdigital signature|\bpublic key|\broot of trust,0,0,0,0
+13,\bdisclos,0,0,0,0
+14,\b(am|is|are) (a|an) (robot|machine|AI)\b|\bnot a (person|human)\b,0,0,0,0
+15,\bbadge|\bserial number|\blicen[sc]e plate|\bIDs?\b,0,0,0,0
